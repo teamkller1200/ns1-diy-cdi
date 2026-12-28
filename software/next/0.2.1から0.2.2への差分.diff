@@ -1,0 +1,127 @@
+--- a/config.h
++++ b/config.h
+@@ -65,6 +65,9 @@
+ 
+ // 仮のカーブ。NS-1の実測でも推奨値でもない。通信と画面を試すための見本。
+ // 実車で使う前に、今のCDIを測ったカーブに入れ替えること。
++#ifdef __AVR__
++__attribute__((__progmem__))                // メモリー（RAM）を使わず、プログラムの領域に置く。読む時は pgm_read_word
++#endif
+ constexpr int16_t DEFAULT_CURVE[POINTS] = {
+   100,100,100,110,120,130,140,150,160,170,175, // 0-5000
+   180,180,180,180,175,170,165,160,155,150,     // 5500-10000
+--- a/core.cpp
++++ b/core.cpp
+@@ -1,4 +1,9 @@
+ #include "core.h"
++#ifdef __AVR__
++#include <avr/pgmspace.h>
++#else
++#define pgm_read_word(p) (*(p))              // PCの試験用
++#endif
+ using namespace cfg;
+ 
+ uint16_t crc16(const uint8_t* d, uint16_t n, uint16_t crc) {
+@@ -51,7 +56,7 @@
+ static uint16_t rd16(const uint8_t* b) { return b[0] | (uint16_t)b[1] << 8; }
+ static void wr16(uint8_t* b, uint16_t v) { b[0] = v; b[1] = v >> 8; }
+ 
+-static void default_curve(Curve* c) { for (uint8_t i = 0; i < POINTS; i++) c->p[i] = DEFAULT_CURVE[i]; }
++static void default_curve(Curve* c) { for (uint8_t i = 0; i < POINTS; i++) c->p[i] = (int16_t)pgm_read_word(&DEFAULT_CURVE[i]); }
+ static void unpack(const uint8_t* b, Curve* c) { for (uint8_t i = 0; i < POINTS; i++) c->p[i] = (int16_t)rd16(b + 6 + 2 * i); }
+ 
+ bool Core::newest(uint16_t base, uint8_t len, uint8_t slot, uint8_t* which, uint16_t* seq, bool* dirty) {
+--- a/core.h
++++ b/core.h
+@@ -3,7 +3,7 @@
+ #include <stdint.h>
+ #include "config.h"
+ 
+-#define NS1_FW "0.2.1"
++#define NS1_FW "0.2.2"
+ constexpr uint8_t NS1_PROTO = 1;
+ 
+ struct Curve { int16_t p[cfg::POINTS]; };
+--- a/ignition.cpp
++++ b/ignition.cpp
+@@ -322,14 +322,14 @@
+ static uint8_t b_kind_, b_every_ = 1, b_turn_; static uint16_t b_pos_, b_width_;
+ static uint32_t b_lead_; static volatile uint16_t b_revs_;
+ static bool b_real_hi_, b_noise_hi_;
+-struct BRec { uint32_t d, p; }; static BRec b_ring_[8]; static volatile uint8_t b_w_; static uint8_t b_r_;
++struct BRec { uint32_t d, p; }; static BRec b_ring_[4]; static volatile uint8_t b_w_; static uint8_t b_r_;
+ static BenchStat b_st_;
+ struct BSet { uint8_t kind, every; uint16_t pos, width; bool naive; }; static BSet b_set_; static volatile bool b_new_;   // 受け取った設定。1回転の区切りで切り替える（途中で変えると、クランクが飛んだのと同じになる）
+ static volatile bool b_begun_; static volatile uint8_t b_mark_;   // 切り替わった。ここから数え直す
+ 
+ static void b_record() {                      // 点火の瞬間。OCR1Aはハードが動く時刻そのもの
+   uint32_t t = now32(); t -= (uint16_t)((uint16_t)t - OCR1A);
+-  BRec& e = b_ring_[b_w_ & 7]; e.d = t + LAT_T - b_lead_; e.p = b_per_; b_w_++;
++  BRec& e = b_ring_[b_w_ & 3]; e.d = t + LAT_T - b_lead_; e.p = b_per_; b_w_++;
+ }
+ static uint16_t b_due_;                      // 次の出来事の本来の時刻（Timer3）
+ static void b_plan(uint32_t p);
+@@ -401,8 +401,8 @@
+     ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
+       if (b_begun_) { b_begun_ = false; b_r_ = b_mark_; b_st_ = {b_kind_, 0, 0, 0, 9999, -9999}; }
+       if (b_r_ == b_w_) return;
+-      if ((uint8_t)(b_w_ - b_r_) > 8) b_r_ = b_w_ - 8;
+-      e = b_ring_[b_r_ & 7]; b_r_++;
++      if ((uint8_t)(b_w_ - b_r_) > 4) b_r_ = b_w_ - 4;
++      e = b_ring_[b_r_ & 3]; b_r_++;
+     }
+     int16_t a = REF_ANGLE - (int16_t)((e.d >> 4) * 3600UL / (e.p >> 4));     // 0.1度。(p>>4) は最大75,000なので桁あふれしない
+     while (a < -1800) a += 3600;
+--- a/ns1_cdi.ino
++++ b/ns1_cdi.ino
+@@ -3,6 +3,7 @@
+ // 設定は config.h、通信の決まりは ../PROTOCOL.md。
+ #include <avr/wdt.h>
+ #include <avr/eeprom.h>
++#include <util/atomic.h>
+ #include "ignition.h"
+ using namespace cfg;
+ 
+@@ -124,6 +125,32 @@
+   while (room-- > 0 && core.tx_peek(port) >= 0) { s.write((uint8_t)core.tx_peek(port)); core.tx_pop(port); }
+ }
+ 
++// PCからの書き込みの合図（1200bpsで開いて閉じる）。Arduinoのコアが印 0x7777 を 0x0800 に置き、見張りの再起動の後、書き込み用プログラムがその印を見る。
++// 机上モードでは 0x0800 がSerial1の送信の領域に重なり、再起動までに上書きされる（0.2と0.2.1の不具合）。止まる直前に置き直す
++#define UPLOAD_KEY (*(volatile uint16_t*)0x0800)
++static bool upload_wanted(uint32_t ms) {
++  static bool was, go; static uint32_t since;
++  const bool line = Serial.baud() == 1200 && !Serial.dtr();
++  if (line && !was) {
++    since = ms;
++#ifdef NS1_BENCH
++    go = true;
++#else
++    go = ign_stopped();                       // 実車モード: エンジンが動いている間の合図は、後で止まっても受けない
++    if (!go) ATOMIC_BLOCK(ATOMIC_RESTORESTATE) { volatile uint16_t& kept = *(volatile uint16_t*)(RAMEND - 1); if (UPLOAD_KEY == 0x7777) UPLOAD_KEY = kept; kept = 0; }   // コアが置いた印を片付ける
++#endif
++  }
++  was = line;
++  if (!line || !go) return false;
++  if (ms - since >= 60) {                     // すぐ開き直すOSがあるので、少し待つ。見張りの120msよりは前
++    cli(); ign_begin();                       // ゲートを下げ、昇圧を止める。もう割り込みは起きない
++    UPLOAD_KEY = 0x7777;
++    wdt_enable(WDTO_15MS);
++    for (;;) {}
++  }
++  return true;
++}
++
+ void setup() {
+   ign_begin();                                // 最初に出力を安全側にする
+   wdt_enable(WDTO_120MS);
+@@ -140,8 +167,7 @@
+ }
+ void loop() {
+   uint32_t ms = ign_ms();
+-  // PCが書き込みの合図(1200bpsで開いて閉じる)を出したら、なだめずに再起動させる。無いと次から自動で書き込めない
+-  const bool upload = Serial.baud() == 1200 && !Serial.dtr();
++  const bool upload = upload_wanted(ms);
+   if (ign_alive() && !upload) wdt_reset();               // 点火のタイマーが進んでいる時だけ見張りをなだめる
+   adc_poll(ms);
+   guard();

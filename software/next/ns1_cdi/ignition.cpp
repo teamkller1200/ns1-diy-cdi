@@ -322,14 +322,14 @@ static volatile uint16_t b_rpm_; static uint32_t b_wait_, b_per_;
 static uint8_t b_kind_, b_every_ = 1, b_turn_; static uint16_t b_pos_, b_width_;
 static uint32_t b_lead_; static volatile uint16_t b_revs_;
 static bool b_real_hi_, b_noise_hi_;
-struct BRec { uint32_t d, p; }; static BRec b_ring_[8]; static volatile uint8_t b_w_; static uint8_t b_r_;
+struct BRec { uint32_t d, p; }; static BRec b_ring_[4]; static volatile uint8_t b_w_; static uint8_t b_r_;
 static BenchStat b_st_;
 struct BSet { uint8_t kind, every; uint16_t pos, width; bool naive; }; static BSet b_set_; static volatile bool b_new_;   // 受け取った設定。1回転の区切りで切り替える（途中で変えると、クランクが飛んだのと同じになる）
 static volatile bool b_begun_; static volatile uint8_t b_mark_;   // 切り替わった。ここから数え直す
 
 static void b_record() {                      // 点火の瞬間。OCR1Aはハードが動く時刻そのもの
   uint32_t t = now32(); t -= (uint16_t)((uint16_t)t - OCR1A);
-  BRec& e = b_ring_[b_w_ & 7]; e.d = t + LAT_T - b_lead_; e.p = b_per_; b_w_++;
+  BRec& e = b_ring_[b_w_ & 3]; e.d = t + LAT_T - b_lead_; e.p = b_per_; b_w_++;
 }
 static uint16_t b_due_;                      // 次の出来事の本来の時刻（Timer3）
 static void b_plan(uint32_t p);
@@ -401,8 +401,8 @@ void ign_bench_poll() {
     ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
       if (b_begun_) { b_begun_ = false; b_r_ = b_mark_; b_st_ = {b_kind_, 0, 0, 0, 9999, -9999}; }
       if (b_r_ == b_w_) return;
-      if ((uint8_t)(b_w_ - b_r_) > 8) b_r_ = b_w_ - 8;
-      e = b_ring_[b_r_ & 7]; b_r_++;
+      if ((uint8_t)(b_w_ - b_r_) > 4) b_r_ = b_w_ - 4;
+      e = b_ring_[b_r_ & 3]; b_r_++;
     }
     int16_t a = REF_ANGLE - (int16_t)((e.d >> 4) * 3600UL / (e.p >> 4));     // 0.1度。(p>>4) は最大75,000なので桁あふれしない
     while (a < -1800) a += 3600;

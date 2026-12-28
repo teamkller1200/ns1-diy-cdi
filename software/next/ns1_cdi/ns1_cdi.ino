@@ -3,6 +3,7 @@
 // 設定は config.h、通信の決まりは ../PROTOCOL.md。
 #include <avr/wdt.h>
 #include <avr/eeprom.h>
+#include <util/atomic.h>
 #include "ignition.h"
 using namespace cfg;
 
@@ -124,6 +125,32 @@ template <class S> static void pump(S& s, uint8_t port) {        // 送れる分
   while (room-- > 0 && core.tx_peek(port) >= 0) { s.write((uint8_t)core.tx_peek(port)); core.tx_pop(port); }
 }
 
+// PCからの書き込みの合図（1200bpsで開いて閉じる）。Arduinoのコアが印 0x7777 を 0x0800 に置き、見張りの再起動の後、書き込み用プログラムがその印を見る。
+// 机上モードでは 0x0800 がSerial1の送信の領域に重なり、再起動までに上書きされる（0.2と0.2.1の不具合）。止まる直前に置き直す
+#define UPLOAD_KEY (*(volatile uint16_t*)0x0800)
+static bool upload_wanted(uint32_t ms) {
+  static bool was, go; static uint32_t since;
+  const bool line = Serial.baud() == 1200 && !Serial.dtr();
+  if (line && !was) {
+    since = ms;
+#ifdef NS1_BENCH
+    go = true;
+#else
+    go = ign_stopped();                       // 実車モード: エンジンが動いている間の合図は、後で止まっても受けない
+    if (!go) ATOMIC_BLOCK(ATOMIC_RESTORESTATE) { volatile uint16_t& kept = *(volatile uint16_t*)(RAMEND - 1); if (UPLOAD_KEY == 0x7777) UPLOAD_KEY = kept; kept = 0; }   // コアが置いた印を片付ける
+#endif
+  }
+  was = line;
+  if (!line || !go) return false;
+  if (ms - since >= 60) {                     // すぐ開き直すOSがあるので、少し待つ。見張りの120msよりは前
+    cli(); ign_begin();                       // ゲートを下げ、昇圧を止める。もう割り込みは起きない
+    UPLOAD_KEY = 0x7777;
+    wdt_enable(WDTO_15MS);
+    for (;;) {}
+  }
+  return true;
+}
+
 void setup() {
   ign_begin();                                // 最初に出力を安全側にする
   wdt_enable(WDTO_120MS);
@@ -140,8 +167,7 @@ void setup() {
 }
 void loop() {
   uint32_t ms = ign_ms();
-  // PCが書き込みの合図(1200bpsで開いて閉じる)を出したら、なだめずに再起動させる。無いと次から自動で書き込めない
-  const bool upload = Serial.baud() == 1200 && !Serial.dtr();
+  const bool upload = upload_wanted(ms);
   if (ign_alive() && !upload) wdt_reset();               // 点火のタイマーが進んでいる時だけ見張りをなだめる
   adc_poll(ms);
   guard();

@@ -7,7 +7,7 @@
 | 同じ `.hex` に含まれるUSBの処理 | ArduinoCore-avr の USBCore、CDC（© 2010-2011 Peter Barrett） | 下の文面 |
 | 同じ `.hex` に含まれるCの標準ライブラリ | avr-libc | [BSD-3-Clause](LICENSES/avr-libc-BSD-3-Clause.txt) |
 
-`.hex` は、このリポジトリのソースとArduinoCore-avr 1.8.6から `software/tools/build_avr.sh` で作り直せます（0.2は `software/next/0.2から0.2.1への差分.diff` を逆に当ててから）。コアを変えて組み直すこともできます。
+`.hex` は、このリポジトリのソースとArduinoCore-avr 1.8.6から `software/tools/build_avr.sh` で作り直せます（0.2は `software/next/` の2つの差分を、新しい方から逆に当ててから）。コアを変えて組み直すこともできます。
 
 `software/test/sim_engine.c` 自体はMITですが、simavr（GPL-3.0以降）とつないで作った実行ファイルを配る時はGPL-3.0以降の条件になります。
 

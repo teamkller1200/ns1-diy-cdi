@@ -28,12 +28,14 @@
 | | 状態 |
 |---|---|
 | 回路 | 計算と、回路図と配線図の機械照合だけ。**実物は未確認** |
-| プログラム0.2 | PC上の模擬エンジンで合格。実物のPro Micro単体でも、USBだけの試験に合格（内蔵の模擬信号で、点火時期は計算値とタイマーで確認） |
-| プログラム0.2.1（最新） | 0.2の異常の記録だけを直した版。PC上の模擬では合格、**実物はまだ** |
+| プログラム0.2.2（最新） | PC上の模擬エンジンで合格。実物のPro Micro単体でも、USBだけの試験に全項目合格（内蔵の模擬信号で、点火時期は計算値とタイマーで確認。12Vも火花もまだ）。火花テストはこの版で |
+| プログラム0.2（前の版） | 実物のPro Micro単体で、USBだけの試験に合格。点火の判断は0.2.2と同じで、異常の記録とPCからの書き込みに不具合がある |
 | プログラム0.1（控え） | 使わない |
 | 橋渡し（XIAO ESP32C3） | PC上の試験とコンパイルの確認だけ。**実物は未確認** |
 | スマホの画面 | 模擬CDIと、模擬のBluetoothで確認。**本物のBluetoothとiPhoneは未確認** |
 | 火花、12V、実車の波形、車体の配線 | **すべて未確認** |
+
+**0.2を書き込んだ後は、PCから自動で書き込み直せません。** 次に書き込む時は、RSTとGNDを2回続けて短絡し、8秒以内に書き込みます。0.2.2で直しました（[やり方](software/next/実物での試し方.md)）。
 
 くわしい数字は [software/README.md](software/README.md) と [software/next/README.md](software/next/README.md) にあります。
 
@@ -42,7 +44,7 @@
 | やりたいこと | 読む物 |
 |---|---|
 | 部品をそろえて組む | [部品リストと作り方](hardware/部品リストと作り方.md)（高圧の扱いを先に） |
-| どこに何をつなぐか | [CDI配線図.pdf](hardware/CDI配線図.pdf)（22ページ、段階ごと） |
+| どこに何をつなぐか | [CDI配線図.pdf](hardware/CDI配線図.pdf)（23ページ、段階ごと） |
 | 回路 | [CDI回路図.png](hardware/CDI回路図.png)、[部品の余裕チェック](hardware/部品の余裕チェック.md) |
 | ピンと時間の決まり | [回路とプログラムの約束事](hardware/回路とプログラムの約束事.md) |
 | プログラムを書き込む、試す | [software/README.md](software/README.md) |
@@ -66,12 +68,12 @@ Ubuntu 24.04で確認しています。
 sudo apt install gcc-avr avr-libc arduino-core-avr g++ clang lld
 cd software
 sh tools/build_avr.sh /tmp/ns1/0.1                              # 0.1（控え）
-SRC=$PWD/next/ns1_cdi sh tools/build_avr.sh /tmp/ns1/0.2.1        # 0.2.1の机上モード
+SRC=$PWD/next/ns1_cdi sh tools/build_avr.sh /tmp/ns1/0.2.2        # 0.2.2の机上モード
 sh tools/build_web.sh                                            # スマホの画面
 g++ -std=c++17 -I ns1_cdi test/test_core.cpp ns1_cdi/core.cpp -o /tmp/ns1/core && /tmp/ns1/core
 ```
 
-できた `ns1_cdi.hex` は、載せてある0.1と0.2.1の `.hex` と1バイトも違わないはずです。0.2は `software/next/0.2から0.2.1への差分.diff` を逆に当てると作れます（gcc-avr 7.3.0、Arduino AVR core 1.8.6）。
+できた `ns1_cdi.hex` は、載せてある0.1と0.2.2の `.hex` と1バイトも違わないはずです。0.2は `software/next/` の `0.2.1から0.2.2への差分.diff`、`0.2から0.2.1への差分.diff` の順に逆に当てると作れます（gcc-avr 7.3.0、Arduino AVR core 1.8.6）。
 
 模擬エンジンの試験には、[simavr 1.6](https://github.com/buserror/simavr) に `software/test/simavr-1.6-ns1.patch` を当てて作った `libsimavr.a` と、`libsimavr-dev`、`libelf-dev` が要ります。
 

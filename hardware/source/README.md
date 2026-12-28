@@ -8,7 +8,7 @@
 | `sim/` | ngspiceでの計算。点火コイルの値は仮定、ICは簡略化したモデル |
 
 ## 作り直し方
-Ubuntu 24.04で確認。フォルダーごと別の場所に写してから動かすと、元のファイルを上書きしない。
+Ubuntu 24.04で確認。リポジトリごと別の場所に写してから動かすと、元のファイルを上書きしない。
 
 ```sh
 sudo apt install fonts-ipafont-gothic ngspice g++

@@ -2,7 +2,7 @@
 import sys, weasyprint
 from layout import *; from render2 import *; from PIL import Image
 o=build(load(sys.argv[1])); err=check(o); S,left=stages(o); assert not left
-import ext
+import ext, xiao
 NEW=ext.add(o); err+=check(o)
 hole=lambda c:f'{c[0]}-{c[1]}'
 pinat={(x,y):(ref,nm) for ref,nm,x,y,n in o.pins}
@@ -48,7 +48,7 @@ for s,pv,cur in STAGES:
             a,L=draw(o,ZR,pvv,c2,s,JP,lambda i,K:True,lambda x,y:x>=ZC[0],1.15,.95); note(L,f'{s}{kind}拡大'); zm=frame(a,ZR,True,132,236,1.0)
         figs.append((kind,c,full,zm,c2))
     secs.append((s,figs,cur[0][0],cur[-1][0]))
-CSS='''@page{size:A4;margin:9mm 10mm 9mm;@bottom-right{content:counter(page) " / " counter(pages);font-size:8pt;color:#666}@bottom-left{content:"NS-1用 自作CDI 配線図 v1.4";font-size:8pt;color:#666}}
+CSS='''@page{size:A4;margin:9mm 10mm 9mm;@bottom-right{content:counter(page) " / " counter(pages);font-size:8pt;color:#666}@bottom-left{content:"NS-1用 自作CDI 配線図 v1.5";font-size:8pt;color:#666}}
 body{font-family:IPAPGothic;font-size:9.4pt;line-height:1.5;color:#111;margin:0}h1{font-size:17pt;margin:0 0 2mm}h2{font-size:13.5pt;margin:0 0 1.5mm}.pg{break-before:page}p{margin:1mm 0}ul,ol{margin:1mm 0;padding-left:5.5mm}li{margin:.5mm 0}
 .two{columns:2;column-gap:5mm}.three{columns:3;column-gap:4mm}table{border-collapse:collapse;width:100%;font-size:7.7pt;line-height:1.25}td,th{border-bottom:.4px solid #bbb;padding:.55mm 1mm;text-align:left;vertical-align:top}tr{break-inside:avoid}b{border-bottom:1px solid #e0a030}td b{border:0}.n{font-weight:bold;white-space:nowrap;width:6mm}h3{font-size:10pt;margin:1.5mm 0 .8mm;break-after:avoid}.w{border:1.2px solid #b3261e;padding:1.5mm 3mm;margin:1.5mm 0}svg{display:block;margin:0 auto}.hv{color:#d21f1f;font-weight:bold}.side{display:flex;gap:4mm;align-items:flex-start}.side>.l{flex:0 0 130mm}.side>.l svg{margin:0}.side>.r{flex:1}.m{font-weight:bold;white-space:nowrap;width:6mm}'''
 def ph(ref):
@@ -83,8 +83,8 @@ def realf(m):
 c0=[c for c in o.E['LINK_GNDL'][0][1:3]]
 TIPS={1:'部品を全部付け終わってから始めます。U1とPro Microはまだ挿しません。',
 2:'<span class=hv>赤とピンクの線は最大250V</span>です。1本ずつ引いて、隣の列にはんだがはみ出していないか確かめます。空いている穴のランドも使わないでください。',
-3:'サイリスタと手動ボタンの線です。',4:'ピックアップ、ストップ入力、カーブ切替、電源電圧の読み取りの線です。',5:'BLEモジュールと車体に付ける前の部品です。火花を試すだけなら不要です。',
-6:'メーターを付けるときだけ要ります。J8のX4とX5はBluetooth基板（XIAO）のD4とD5へ、J7はメーターへつなぎます。前の版から増えたのは、この線122〜128と、R43、R44、R45、J7、J8だけです。点線の曲がり方は目安です。'}
+3:'サイリスタと手動ボタンの線です。',4:'ピックアップ、ストップ入力、カーブ切替、電源電圧の読み取りの線です。',5:'Bluetooth基板と、車体に付ける前の部品です。火花を試すだけなら不要です。Bluetooth基板のつなぎ方は22ページです。',
+6:'メーターを付けるときだけ要ります。J8のX4とX5はBluetooth基板（XIAO）のD4とD5へ（次のページの図）、J7はメーターへつなぎます。前の版から増えたのは、この線122〜128と、R43、R44、R45、J7、J8だけです。点線の曲がり方は目安です。'}
 html=f'''<!doctype html><html lang=ja><meta charset=utf-8><title>NS-1用 自作CDI 配線図</title><style>{CSS}</style>
 <h1>NS-1用 自作CDI 配線図</h1>
 <p>回路図は読めなくて大丈夫です。穴の番号どおりに部品を挿し、裏で番号どおりに線をつなげば完成します。</p>
@@ -97,7 +97,7 @@ html=f'''<!doctype html><html lang=ja><meta charset=utf-8><title>NS-1用 自作C
 <h3>進め方</h3>
 <ol><li>3〜4ページの表の順に、部品を全部挿してはんだ付けする。余った足は2mmくらい残して切る。</li>
 <li>5ページから、段階ごとに裏の線をつなぐ。1つの段階が終わったら、「部品リストと作り方」の同じ段階の確認をしてから次へ進む。</li></ol>
-<div class=pg><h2>表の拡大図（23〜36列）</h2><p>Pro MicroとJ4〜J8は、<b>穴のすぐ上</b>の字がその穴の名前です。J4は27列の21〜24段、J5は27列の18〜20段、J6は28列の14〜17段、メーター用のJ7は36列の15〜18段、J8は25段の26〜27列です。TP1、TP2、TPGは測定用の輪です。</p>{T2}</div>
+<div class=pg><h2>表の拡大図（23〜36列）</h2><p>Pro MicroとJ4〜J8は、<b>穴のすぐ上</b>の字がその穴の名前です。J4は27列の21〜24段、J5は27列の18〜20段、J6は28列の14〜17段、メーター用のJ7は36列の15〜18段、J8は25段の26〜27列です。J4からBluetooth基板へのつなぎ方は22ページです。TP1、TP2、TPGは測定用の輪です。</p>{T2}</div>
 <div class=pg><h2>部品を挿す場所</h2><p>上から順に、背の低い物から付けます。抵抗、C9、L1と「C」の小さいコンデンサ（C1〜C3以外）は、どちら向きでも同じです。</p>
 <div class=two>
 <h3>1. 寝かせて付ける抵抗</h3>{tab(Rh)}
@@ -126,6 +126,7 @@ for s,figs,n0,n1 in secs:
             h2=head if not full else f'{SN(s)} {KN[kind]}の拡大図（23〜36列、裏から見た図）'
             tb=''.join(row(t) for t in c) if not full else ''.join(row(t,'m',False) for t in c2)
             html+=f'<div class=pg><h2>{h2}</h2>'+(f'<p>{tip}{HAN}</p>' if not full else '')+f'<div class=side><div class=l>{zm}</div><div class=r><h3>{"線の一覧" if not full else "この図に出てくる線"}</h3><table>{tb}</table></div></div></div>'
+html+=xiao.page(o)
 html+=f'''<div class=pg><h2>原寸の図</h2><p>100%で印刷すると基板と同じ大きさ（95×72mm）になります。裏の図は裸線だけで、被覆線は省いてあります。</p><h3>表</h3>{realf(False)}<h3>裏（裸線を全部付けたところ）</h3>{realf(True)}
 <svg width="60mm" height="8mm" viewBox="0 0 60 8"><path d="M5 2V5H55V2" fill="none" stroke="#111" stroke-width=".3"/><text x="30" y="4.3" font-size="2.6" text-anchor="middle" font-family="IPAGothic">50mm（印刷の大きさの確認用）</text></svg></div></html>'''
 print("重なりの残り(裏)",[b for b in BAD if b[0][0]!="表"])

@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "config.h"
 
-#define NS1_FW "0.2.1"
+#define NS1_FW "0.2.2"
 constexpr uint8_t NS1_PROTO = 1;
 
 struct Curve { int16_t p[cfg::POINTS]; };

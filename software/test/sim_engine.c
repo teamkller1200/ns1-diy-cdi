@@ -142,6 +142,18 @@ int main(int c, char** v) {
     noise_per_rev = 1; noise_at = 316; s = nsp; run(1); hi = -99; for (int i = s; i < nsp; i++) if (sp[i].adv > hi) hi = sp[i].adv; CHECK(hi < 25.2 && nsp - s > 30, "そこにD4の直前のノイズが続いても最大%.1f度（%d回点火）", hi, nsp - s); noise_per_rev = 0;
     no_trail = 0; run(.5); CHECK(fabs(sp[nsp - 1].adv - curve(4000)) < .3, "D7が戻ればカーブに戻る"); rpm = 9000; run(.5); no_trail = 1; s = nsp; r0 = revs; run(.3); int a = nsp - s; long ra = revs - r0; run(7); s = nsp; run(.5); CHECK(a > ra * .3 && nsp == s, "9000回転で消えると、上限が下がるにつれて間引く（最初の0.3秒は%ld回転で%d回、7秒後は%d回）", ra, a, nsp - s);
     while (rpm > 4500) { rpm *= .995; run(.01); } run(.2); s = nsp; run(.3); CHECK(nsp - s > 15, "上限より下がれば点火を再開（%d回）", nsp - s); (void)k;
+  } else if (!strcmp(T, "touch") || !strcmp(T, "touchrun")) {   // PCからの書き込みの合図（1200bpsで開いて閉じる）。USBは無いので、コアの割り込みがすることをメモリーに直接書く
+    const int run_ = !strcmp(T, "touchrun"); uint8_t *D = avr->data, *u = D + (strtol(getenv("LINEINFO"), 0, 16) & 0xffff); uint16_t* key = (uint16_t*)(D + 0x800); uint32_t old; memcpy(&old, u, 4); CHECK(old == 57600, "通信の設定の場所が合っている（%u）", old);
+    #define TOUCH(on) do { uint32_t b_ = on ? 1200 : 115200; memcpy(u, &b_, 4); u[7] = on ? 0 : 1; if (on) { *(uint16_t*)(D + 0xAFE) = *key; *key = 0x7777; } } while (0)
+    #define WATCH(sec) do { rs = 0; double t_ = now_s(); while (now_s() - t_ < sec && !rs) { uint16_t k_ = *key; int g_ = gate, h_ = hv; uint32_t pc_ = avr->pc; step(); if (pc_ > 0x200 && avr->pc == 0) { rs = 1; rkey = k_; rg = g_; rh = h_; rt = (now_s() - t_) * 1000; } } } while (0)
+    int rs = 0, rg = 0, rh = 0; uint16_t rkey = 0; double rt = 0;
+    if (!run_) {
+      cmd("G,1,6000"); run(1); TOUCH(1); run(.03); TOUCH(0); int s = nsp; WATCH(.5); CHECK(!rs && nsp - s > 40, "30msだけの合図（OSの設定の途中）では止まらない（点火%d回）", nsp - s);
+      for (int k = 0; k < 8; k++) { run(.0137 * k); TOUCH(1); WATCH(.3); CHECK(rs && rkey == 0x7777 && !rg && rh, "合図 %d回目: %.0f msで再起動、印=%04X、ゲート%s、昇圧%s", k + 1, rt, rkey, rg ? "HIGH" : "LOW", rh ? "停止" : "動作"); TOUCH(0); *key = 0; run(.3); cmd("G,2,6000"); run(.7); }
+    } else {
+      rpm = 600; run(1); rpm = 6000; run(.6); int s = nsp; TOUCH(1); WATCH(.5); CHECK(!rs && nsp - s >= 49, "実車モードで点火中に合図が来ても止まらない（0.5秒に%d回）", nsp - s); CHECK(*key != 0x7777, "印も残さない（%04X）", *key);
+      rpm = 0; WATCH(4); CHECK(!rs, "そのまま止まっても再起動しない（USBを抜いて走った時）"); rpm = 600; run(1); s = nsp; run(.5); CHECK(nsp > s, "次の始動もできる"); rpm = 0; TOUCH(0); run(3); TOUCH(1); WATCH(.3); CHECK(rs && rkey == 0x7777 && !rg && rh, "止まっている時に改めて合図が来れば、書き込みに入る（%.0f ms、印=%04X）", rt, rkey);
+    }
   } else if (!strcmp(T, "faultlamp") && NXT) {   // 「D7なし」の記録: 本当に来ない時だけ付き、Xで消え、来ないままならまた付く
     no_trail = 1; rpm = 600; run(2.5); CHECK(last_fault() & 512, "D7なしで回し続けると付く"); cmd("X,1"); run(1.2); CHECK(last_fault() & 512, "回っている間は、Xで消してもまた付く");
     rpm = 0; run(2.5); cmd("X,2"); run(1); CHECK(!(last_fault() & 512), "止まった後は、Xで消えたまま（異常%04X）", last_fault());

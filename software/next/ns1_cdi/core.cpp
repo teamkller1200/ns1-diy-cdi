@@ -1,4 +1,9 @@
 #include "core.h"
+#ifdef __AVR__
+#include <avr/pgmspace.h>
+#else
+#define pgm_read_word(p) (*(p))              // PCの試験用
+#endif
 using namespace cfg;
 
 uint16_t crc16(const uint8_t* d, uint16_t n, uint16_t crc) {
@@ -51,7 +56,7 @@ constexpr uint16_t EE_SEL = EE_BASE + 2 * SLOTS * REC;
 static uint16_t rd16(const uint8_t* b) { return b[0] | (uint16_t)b[1] << 8; }
 static void wr16(uint8_t* b, uint16_t v) { b[0] = v; b[1] = v >> 8; }
 
-static void default_curve(Curve* c) { for (uint8_t i = 0; i < POINTS; i++) c->p[i] = DEFAULT_CURVE[i]; }
+static void default_curve(Curve* c) { for (uint8_t i = 0; i < POINTS; i++) c->p[i] = (int16_t)pgm_read_word(&DEFAULT_CURVE[i]); }
 static void unpack(const uint8_t* b, Curve* c) { for (uint8_t i = 0; i < POINTS; i++) c->p[i] = (int16_t)rd16(b + 6 + 2 * i); }
 
 bool Core::newest(uint16_t base, uint8_t len, uint8_t slot, uint8_t* which, uint16_t* seq, bool* dirty) {
