@@ -1,0 +1,77 @@
+--- a/simavr/sim/avr_timer.c
++++ b/simavr/sim/avr_timer.c
+@@ -116,6 +116,10 @@
+ {
+ 	avr_t * avr = p->io.avr;
+ 
++	// NS-1: only the PWM modes touch the pin at BOTTOM (datasheet 14.8.3, table 14-1). In normal mode an overflow does nothing.
++	if (p->wgm_op_mode_kind == avr_timer_wgm_normal || p->wgm_op_mode_kind == avr_timer_wgm_ctc)
++		return;
++
+ 	// check output compare mode and set/clear pins
+ 	uint8_t mode = avr_regbit_get(avr, p->comp[comp].com);
+ 	avr_irq_t * irq = &p->io.irq[TIMER_IRQ_OUT_COMP + comp];
+@@ -720,14 +720,14 @@
+ 		cp[compi] = avr_regbit_get(avr, p->comp[compi].interrupt.raised);
+ 
+ 	// write the value
+-    // avr_core_watch_write(avr, addr, v); // This raises flags instead of clearing it.
+-
+-	// clear any interrupts & flags
+-	avr_clear_interrupt_if(avr, &p->overflow, ov);
+-	avr_clear_interrupt_if(avr, &p->icr, ic);
+-
++	// Datasheet: a flag is cleared by writing a one to ITS bit. Leave the others alone.
++	if (v & (p->overflow.raised.mask << p->overflow.raised.bit))
++		avr_clear_interrupt_if(avr, &p->overflow, ov);
++	if (v & (p->icr.raised.mask << p->icr.raised.bit))
++		avr_clear_interrupt_if(avr, &p->icr, ic);
+ 	for (int compi = 0; compi < AVR_TIMER_COMP_COUNT; compi++)
+-		avr_clear_interrupt_if(avr, &p->comp[compi].interrupt, cp[compi]);
++		if (v & (p->comp[compi].interrupt.raised.mask << p->comp[compi].interrupt.raised.bit))
++			avr_clear_interrupt_if(avr, &p->comp[compi].interrupt, cp[compi]);
+ }
+ 
+ static void
+--- a/simavr/sim/avr_ioport.c
++++ b/simavr/sim/avr_ioport.c
+@@ -74,6 +74,8 @@
+  	}
+ }
+ 
++int avr_ioport_writing;	// NS-1の試験用: いまの足の変化がPORTへの書き込みによるものか
++
+ static void
+ avr_ioport_write(
+ 		struct avr_t * avr,
+@@ -85,8 +87,10 @@
+ 
+ 	D(if (avr->data[addr] != v) printf("** PORT%c(%02x) = %02x\r\n", p->name, addr, v);)
+ 	avr_core_watch_write(avr, addr, v);
++	avr_ioport_writing++;
+ 	avr_raise_irq(p->io.irq + IOPORT_IRQ_REG_PORT, v);
+ 	avr_ioport_update_irqs(p);
++	avr_ioport_writing--;
+ }
+ 
+ /*
+--- a/simavr/cores/sim_mega32u4.c
++++ b/simavr/cores/sim_mega32u4.c
+@@ -347,6 +347,17 @@
+ 					.raised = AVR_IO_REGBIT(TIFR1, OCF1B),
+ 					.vector = TIMER1_COMPB_vect,
+ 				}
++			},
++			[AVR_TIMER_COMPC] = {	// NS-1: 1.6 leaves out timer 1's third compare unit (datasheet 14.10)
++				.r_ocr = OCR1CL,
++				.r_ocrh = OCR1CH,
++				.com = AVR_IO_REGBITS(TCCR1A, COM1C0, 0x3),
++				.com_pin = AVR_IO_REGBIT(PORTB, 7),
++				.interrupt = {
++					.enable = AVR_IO_REGBIT(TIMSK1, OCIE1C),
++					.raised = AVR_IO_REGBIT(TIFR1, OCF1C),
++					.vector = TIMER1_COMPC_vect,
++				}
+ 			}
+ 		}
+ 	},

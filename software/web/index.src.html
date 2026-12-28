@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ecebe6"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101112">
+<title>NS-1 CDI調整</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ecebe6,#101112);--card:light-dark(#fff,#1b1d1f);--ink:light-dark(#17181a,#f1f0ec);--sub:light-dark(#5a5c60,#a9abae);--line:light-dark(#cfcec8,#34373a);--hot:light-dark(#c93a06,#ff6a2b);--hotbg:light-dark(#d63f08,#e84a10);--red:light-dark(#b3180f,#ff6b5e);--sel:light-dark(#f6d9cb,#40261a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+/* 手袋用: 主なボタンは高さ100px以上（iPhoneで約16mm）、ほかも72px以上、間は14px以上。長押し、選択リスト、小さい印は使わない */
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:760px;margin:auto;padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left))}header{display:flex;gap:12px;align-items:center;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:0}main{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+h1{font-size:20px;line-height:1.2;margin:0;flex:1}h2{font-size:34px;line-height:1.1;margin:0}
+p{margin:8px 0}.s{font-size:16px;color:var(--sub)}
+button{font:inherit;font-weight:700;color:inherit;min-height:72px;padding:10px 18px;border:2px solid var(--line);border-radius:18px;background:var(--card);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button:active:not(:disabled){background:var(--sel);border-color:var(--hot);color:var(--ink);transform:scale(.97)}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.card{background:var(--card);border-radius:16px;padding:14px;margin:0 0 14px}.col{display:grid;gap:16px}.big{min-height:100px;font-size:22px;line-height:1.3;width:100%}
+#cur{display:block;width:100%;height:260px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.abc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.abc button{min-height:128px;padding:8px 2px;line-height:1.3}.abc b{display:block;font-size:52px;line-height:1.05}.abc span{font-size:16px;font-weight:400;color:var(--sub)}
+.abc button[aria-pressed=true]{background:var(--hotbg);border-color:var(--hotbg);color:#fff;opacity:1}.abc button[aria-pressed=true] span{color:#fff}
+textarea{font:inherit;color:inherit;width:100%;min-height:128px;padding:12px;border:2px solid var(--line);border-radius:16px;background:var(--card);resize:none;display:block;margin:0 0 16px}
+.go{background:var(--hotbg);border-color:var(--hotbg);color:#fff}#chg{white-space:pre-line;font-weight:700;font-size:22px;margin:0 0 14px}#cancel{margin-top:12px}.lb{font-weight:700;margin:0 0 8px}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}.bar{display:flex;gap:14px;align-items:center;margin:0 0 14px}.bar h2{font-size:26px;flex:1}
+.ride{width:100%;min-height:92px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px}.ride b{font-size:24px}.ride span{font-weight:400;color:var(--sub);text-align:right}
+progress{width:100%;height:20px;accent-color:var(--hot)}.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:0 0 14px}.kv div{background:var(--card);border-radius:16px;padding:12px 14px}.kv b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.plot{display:block;width:100%;height:220px;touch-action:pan-y;user-select:none;-webkit-user-select:none}.ph button{min-height:72px!important;min-width:72px}.ph .seg{gap:14px!important}.ph .big{font-size:25px!important;min-height:0}.ph .st{grid-template-columns:72px 1fr 72px!important}.ph .st>:first-child{grid-column:1/-1}.ph li{grid-template-columns:1fr auto 80px!important}
+.msg{padding:14px;border-radius:14px;background:var(--sel);margin:0 0 14px;outline:2px solid var(--red)}
+</style></head><body>
+<header><h1>NS-1 CDI調整</h1><button id="conn">接続中…</button></header>
+<main id="vcdi">
+<div id="connbox" class="card" hidden><div class="col"><button id="cSim">模擬CDI</button><button id="cBle">Bluetooth</button><button id="cUsb">USB（PC）</button></div><p class="s" id="connHelp"></p></div>
+<div id="alert" class="msg" role="alert" hidden></div>
+<div class="card"><h2 id="title">カーブ</h2><p class="s" id="read" style="min-height:22px"></p><svg id="cur" role="img" aria-label="点火カーブ"></svg></div>
+<div id="pre" class="abc"></div>
+<p class="s" id="note" role="status"></p>
+<div id="r1"><textarea id="paste" aria-label="変更を貼る欄" placeholder="ここに変更を貼る" hidden></textarea><button id="look" class="big">コピーした変更を貼る</button></div>
+<p id="pasteS" role="status"></p>
+<div id="r2" hidden><p id="chg"></p><p class="lb">保存する場所</p><div id="dst" class="abc"></div><p class="s" id="dstS"></p><div class="col"><button id="save" class="go big">保存して使う</button><button id="cancel" class="big">やめる</button></div></div>
+<div id="nav" class="nav"><button class="big" data-v="log">ログ</button><button class="big" data-v="met">メーター</button></div>
+</main>
+<main id="vlog" hidden><div class="bar"><button data-back>戻る</button><h2>走行ログ</h2></div>
+<p id="logS" role="status"></p><div id="rides" class="col"></div><button id="more" class="big" style="margin-top:16px" hidden>もっと前を見る</button></main>
+<main id="vride" hidden><div class="bar"><button data-back>戻る</button><h2 id="rT"></h2></div>
+<div id="rL" class="card"><p id="rP" role="status"></p><progress id="rB" max="1" value="0"></progress></div>
+<div id="rV" hidden><div class="kv" id="rK"></div>
+<div class="card"><p class="lb">回転数</p><p class="s" id="rR"></p><svg class="plot" id="p1" role="img" aria-label="回転数の移り変わり"></svg></div>
+<div class="card" id="c2"><p class="lb">速度（km/h）</p><svg class="plot" id="p2" role="img" aria-label="速度の移り変わり"></svg></div>
+<div class="card"><p class="lb">回転域ごとの時間（秒）</p><svg class="plot" id="p3" role="img" aria-label="回転域ごとの時間"></svg></div>
+<div class="card" id="rF"></div>
+<p id="rS" role="status"></p><div class="col"><button id="copy" class="big go">Claude用のまとめをコピー</button><button id="csv" class="big">全部をファイルに書き出す</button></div>
+<textarea id="sumT" aria-label="まとめ" readonly hidden style="margin-top:16px;min-height:220px"></textarea></div></main>
+<main id="vmet" hidden><div class="bar"><button data-back>戻る</button><h2>メーター</h2></div><p class="s" id="metS"></p><div id="phone"></div></main>
+<script>
+{
+const WASM='@@WASM@@';
+const $=i=>document.getElementById(i), N=31, STEP=500, NAME=['A','B','C'];
+const FAULT={1:'走行中にピックアップの信号が切れた',2:'点火の基準がノイズで乱れた',4:'保存データが壊れていた。残っている方か見本カーブで動いている',8:'使用中のカーブが壊れたので見本カーブに替えた',16:'12Vが低いので点火を止めている',32:'電源が切れずに再起動した',64:'割り込みが遅れて点火を1回やめた',128:'コンデンサの電圧が高すぎて昇圧を止めた',256:'停止入力が入っている',512:'後から来るパルス(D7)が来ていない',1024:'サイリスタが切れず充電できない'};
+const ERR={1:'命令の形が違う',2:'カーブの番号が違う',3:'上限か下限を超えている',4:'隣との段差が急すぎる',5:'エンジンが動いているか、止まって2秒たっていない',6:'照合の値が合わない',7:'仮置きが消えている',8:'保存した後の読み返しが合わない',9:'前の保存がまだ終わっていない',10:'電圧が低い',11:'CDIが知らない命令'};
+const store={get(k){try{return JSON.parse(localStorage.getItem('ns1cdi.'+k))}catch{return null}},set(k,v){try{localStorage.setItem('ns1cdi.'+k,JSON.stringify(v))}catch{}}};
+const deg=v=>(v/10).toFixed(1);
+let ready=false, info=null, slots=[null,null,null], active=0, live=null, busy=false, link=null, kind='sim', lastRx=0, pos=null, stopAt=0, plan=null, dst=1, manual=false;   // manual = ボタンから貼れない時だけ欄を出す。plan = 貼った変更 {p:新しい31点, src:元, all:全部入れ替え}
+
+// ---- 通信の決まり（PROTOCOL.md） ----
+const crc=b=>{let c=0xFFFF;for(const x of b){c^=x<<8;for(let i=0;i<8;i++)c=c&0x8000?(c<<1^0x1021)&0xFFFF:c<<1&0xFFFF}return c};
+const hex=v=>v.toString(16).toUpperCase().padStart(4,'0');
+const frame=s=>'$'+s+'*'+hex(crc(new TextEncoder().encode(s)))+'\n';
+const hash=p=>hex(crc(p.flatMap(v=>[v&255,v>>8&255])));
+let buf='', rid=1; const wait=new Map();
+function feed(s){if(phone&&view==='met')phone.feed(s);buf+=s;let i;while((i=buf.indexOf('\n'))>=0){const l=buf.slice(0,i).trim();buf=buf.slice(i+1);const m=/\$([^$*]*)\*([0-9A-F]{4})$/.exec(l);if(m&&hex(crc(new TextEncoder().encode(m[1])))===m[2])got(m[1].split(','))}if(buf.length>4000)buf=''}
+function got(f){
+  lastRx=performance.now();
+  if(f[0][0]==='M'){if(f[0]==='MD')hasMeter=true;return}
+  if(f[0]==='T'){const n=f.slice(1);live={ms:+n[0],rpm:+n[1],adv:+n[2],slot:+n[3],st:+n[4],fault:parseInt(n[5],16),bat:+n[6],cap:+n[7],miss:+n[8],noise:+n[9]};onLive();return}
+  if(f[0]==='D'){const d=dump.get(f[1]);if(d)d.push(f);return}
+  const w=wait.get(f[1]);if(w){wait.delete(f[1]);w(f)}
+}
+const dump=new Map();let hasMeter=false,hasLog=false;
+let chain=Promise.resolve();
+function ask(cmd,rest='',ms=1200,tries=3,sink=null){       // 返事が来るまで次を送らない
+  const run=async()=>{
+    for(let k=0;k<tries;k++){
+      const id=String(rid=rid%65000+1), l=link;if(sink){sink.length=0;dump.set(id,sink)} if(!l)throw Error('CDIにつながっていない');
+      const p=new Promise(r=>{wait.set(id,r);setTimeout(()=>{if(wait.delete(id))r(null)},ms)});
+      await l.send(frame(cmd+','+id+rest)); const f=await p;if(sink)dump.delete(id); if(f){if(f[0]==='E'){const e=Error(ERR[f[2]]||'理由'+f[2]);e.code=+f[2];e.at=+f[3];throw e}return f}
+    } throw Error('CDIから返事がない');
+  };
+  const r=chain.then(run);chain=r.catch(()=>{});return r;
+}
+async function readSlot(i){const f=await ask('R',','+i);const p=f.slice(4).map(Number);if(p.length!==N||hash(p)!==f[3])throw Error('カーブの読み取りが合わない');slots[i]=p;return p}
+async function readAll(){
+  const f=await ask('I');info={ver:+f[2],mode:f[4],min:+f[5],max:+f[6],slope:+f[7],n:+f[9],step:+f[10],slots:+f[11]};
+  if(info.ver!==1||info.n!==N||info.step!==STEP)throw Error('CDIのプログラムとこの画面の版が違う');
+  for(let i=0;i<info.slots;i++)await readSlot(i);active=+f[12];
+}
+
+// ---- つなぐ相手 ----
+let sim=null;
+const inOrder=f=>{let q=Promise.resolve();return t=>{const r=q.then(()=>f(t));q=r.catch(()=>{});return r}};   // カーブ・ログ・メーターの行が途中で混ざらないように1つずつ送る
+async function simLink(){
+  if(!sim){const b=Uint8Array.from(atob(WASM),c=>c.charCodeAt(0));const {instance}=await WebAssembly.instantiate(b,{});sim=instance.exports;
+    const ee=()=>new Uint8Array(sim.memory.buffer,sim.sim_ee(),1024);const s=store.get('ee');ee().fill(255);if(s&&s.length===1024)ee().set(s);
+    sim.sim_boot();sim.sim_ride(1,1,1);{const n=Math.floor(Date.now()/1000);sim.sim_ride(0,1,1);sim.sim_ride(520,7,n-93600);sim.sim_ride(780,11,n-7800)}const met=fakeMeter(s=>{for(const c of s)sim.sim_mrx(c.charCodeAt(0))});let t=performance.now(),d='';
+    setInterval(()=>{const n=performance.now(),ms=Math.min(500,Math.round(n-t));t=n;sim.sim_tick(ms);let c,o='';while((c=sim.sim_tx())>=0)o+=String.fromCharCode(c);if(o&&kind==='sim')feed(o);let m='';while((c=sim.sim_mtx())>=0)m+=String.fromCharCode(c);if(m)met(m);const j=Array.from(ee()),q=j.join();if(d&&d!==q)store.set('ee',j);d=q},40)}
+  return {name:'模擬CDI',send:async s=>{for(const c of s){sim.sim_rx(c.charCodeAt(0));if(c==='\n')sim.sim_tick(1)}},close(){}}
+}
+// 模擬メーター: メーターの画面を試すためだけの、ごく簡単な相手。本物の動きは「NS-1メーター試運転」の方
+function fakeMeter(out){
+  const c={1:1,2:0,3:8500,4:12000,5:110,6:115,7:152,8:1750,9:1,11:15,12:47,13:180};let odo=254378,trip=123,peak=11240,left=96,runs=[[2,8.21,15.9],[1,8.64,17.2]],b='';const now=()=>Math.floor((Date.now()/1000-new Date().getTimezoneOffset()*60)/60);
+  setInterval(()=>{if(kind==='sim')out(frame(['MD,d',0,odo,trip,peak,1,0,runs.length,runs[0]?.[0]||0,c[1],c[2],now()%1440,38,72,left,0].join()))},200);
+  const one=f=>{const n=f[1],ok='MA,'+n;switch(f[0]){case'MG':return`MV,${n},1,${[1,2,3,4,5,6,7,8,9].map(k=>c[k])},0,${c[11]},${c[12]},${c[13]}`;case'MF':left=c[13];return ok;case'MR':{const r=runs[+f[2]];return r?`MR,${n},${f[2]},${r[0]},${now()-1440*r[0]},${r[1]*1000|0},${r[2]*1000|0}`:`ME,${n},3`}case'MS':if(+f[2]===10)odo=+f[3];else if(+f[2]===14)left=+f[3];else c[+f[2]]=+f[3];return ok;case'MT':trip=0;return ok;case'MP':peak=0;return ok;case'MX':runs=+f[2]?runs.filter(r=>r[0]!==+f[2]):[];return ok;case'MC':return ok}return`ME,${n},11`};
+  return s=>{b+=s;let i;while((i=b.indexOf('\n'))>=0){const m=/\$(M[^$*]*)\*/.exec(b.slice(0,i));b=b.slice(i+1);if(m)out(frame(one(m[1].split(','))))}}
+}
+async function seed(){   // 模擬CDIだけ: 切り替えが見て分かるように、BとCに違う見本を入れておく
+  if(new Set(slots.map(hash)).size>1)return;
+  const mk=f=>slots[0].map((v,i)=>Math.max(info.min,Math.min(info.max,v+f(i*STEP))));
+  for(const[i,p]of[[1,mk(r=>r>=4500&&r<=7000?10:r===4000||r===7500?5:0)],[2,mk(r=>r>=9000?-10:r>=8000?-5:0)]]){await ask('W',','+i+','+p.join(','));await ask('K',','+i+','+hash(p),4000,2);await readSlot(i)}
+}
+const NUS=n=>`6e40000${n}-b5a3-f393-e0a9-e50e24dcca9e`;
+async function bleLink(){
+  const dev=await navigator.bluetooth.requestDevice({filters:[{services:[NUS(1)]}]});
+  const g=await dev.gatt.connect(),s=await g.getPrimaryService(NUS(1)),rx=await s.getCharacteristic(NUS(2)),tx=await s.getCharacteristic(NUS(3)),td=new TextDecoder();
+  tx.addEventListener('characteristicvaluechanged',e=>feed(td.decode(e.target.value)));await tx.startNotifications();
+  const l={name:dev.name||'Bluetooth',send:inOrder(async t=>{const b=new TextEncoder().encode(t);for(let i=0;i<b.length;i+=20){const c=b.slice(i,i+20);await(rx.writeValueWithResponse?rx.writeValueWithResponse(c):rx.writeValue(c))}}),close(){dev.gatt.disconnect()}};
+  dev.addEventListener('gattserverdisconnected',()=>{if(link===l)lost()});return l;
+}
+async function usbLink(){
+  const p=await navigator.serial.requestPort();await p.open({baudRate:38400});await p.setSignals?.({dataTerminalReady:true});
+  const w=p.writable.getWriter(),r=p.readable.getReader(),td=new TextDecoder();
+  const l={name:'USB',send:t=>w.write(new TextEncoder().encode(t)),async close(){try{await r.cancel();w.releaseLock();await p.close()}catch{}}};
+  (async()=>{try{for(;;){const{value,done}=await r.read();if(done)break;if(link===l)feed(td.decode(value))}}catch{}r.releaseLock();if(link===l)lost()})();return l;
+}
+function lost(){ready=false;hasLog=false;show('cdi');link=null;live=null;$('conn').textContent='つなぎ直す';say('CDIとの接続が切れました。CDIは保存済みのカーブで点火を続けます。');draw()}
+async function connect(k){
+  if(busy)return;const old=link;
+  ready=false;try{$('conn').textContent='接続中…';const l=await(k==='ble'?bleLink():k==='usb'?usbLink():simLink());if(old&&old!==l)old.close();link=l;kind=k;buf='';live=null;
+    await readAll();if(k==='sim')await seed();hasLog=await ask('LI',','+Math.floor(Date.now()/1000)).then(()=>true,()=>false);ready=true;$('conn').textContent=l.name;$('connbox').hidden=true;say('');was='';
+  }catch(e){if(e.name==='NotFoundError'){$('conn').textContent=link?link.name:'つなぐ';return}$('conn').textContent='つなぐ';say('つなげませんでした: '+e.message+'。')}
+  draw();
+}
+const hasBle=!!navigator.bluetooth,hasUsb='serial'in navigator,framed=(()=>{try{return window.top!==window}catch{return true}})();
+$('cBle').disabled=framed||!hasBle;$('cUsb').disabled=framed||!hasUsb;
+$('connHelp').textContent=framed?'別のページの枠の中では、BluetoothにもUSBにもつなげません。ここでは模擬CDIで試せます。':hasBle||hasUsb?'CDIの電源を入れてから選んでください。':'このブラウザはBluetoothに対応していません。iPhoneなら、Bluefyというブラウザアプリか、Safariの拡張機能beacioを使います。';
+$('conn').onclick=()=>{$('connbox').hidden=!$('connbox').hidden};
+$('cSim').onclick=()=>connect('sim');$('cBle').onclick=()=>connect('ble');$('cUsb').onclick=()=>connect('usb');
+function say(t){$('alert').textContent=t;$('alert').hidden=!t}
+
+// ---- 表示 ----
+let was='',faultOn=false;
+function onLive(){
+  if(live.rpm>0)stopAt=0;else if(!stopAt)stopAt=performance.now();
+  if(!busy&&live.slot!==active&&slots[live.slot]){active=live.slot;draw()}      // ハンドルのボタンで切り替わった時
+  const f=live.fault&~32;if(f){say('CDIからの知らせ: '+Object.keys(FAULT).filter(k=>f&k).map(k=>FAULT[k]).join('、')+'。');faultOn=true}else if(faultOn){say('');faultOn=false}
+  const k=[live.rpm>0,busy].join();if(k!==was){was=k;buttons()}
+}
+setInterval(()=>{if(live&&performance.now()-lastRx>1500){live=null;was='';buttons()}},500);
+const S=(t,a,x='')=>`<${t} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(' ')}>${x}</${t}>`;
+function buttons(){
+  const run=live&&live.rpm>0;
+  $('pre').innerHTML=slots.map((p,i)=>p?`<button data-u="${i}" aria-pressed="${i===active}" ${i===active||busy||!ready||!live||run?'disabled':''}><b>${NAME[i]}</b><span>${i===active?'使用中':'最大'+deg(Math.max(...p))+'度'}</span></button>`:'').join('');
+  const can=ready&&live&&!run&&!busy;$('save').disabled=!can;$('look').disabled=!ready||busy;$('look').textContent=manual?'今のカーブと重ねて見る':'コピーした変更を貼る';$('paste').hidden=!manual;
+  $('dst').innerHTML=NAME.map((n,i)=>`<button data-u="${i}" aria-pressed="${i===dst}" ${busy?'disabled':''}><b>${n}</b><span>${i===active?'使用中':i===dst?'ここに保存':''}</span></button>`).join('');$('dstS').textContent=`${NAME[dst]}の今の中身は消えます。`;
+  $('cancel').disabled=busy;$('save').textContent=run?'エンジンを止めると保存できます':'保存して使う';
+  $('note').textContent=busy?'CDIに書いています…':!link||!live||!ready?'CDIにつながると選べます。':run?'エンジンを止めると切り替えられます。':kind==='sim'?'模擬CDIの見本カーブです。NS-1の実際の値じゃないです。':'';
+}
+function draw(){
+  buttons();const p=slots[active],el=$('cur'),w=el.clientWidth;if(!p||!w)return;
+  const H=260,L=32,B=26,T=18,x1=w-8,hi=Math.max(info.max,...p,...(plan?plan.p:[])),X=i=>L+(x1-L)*i/(N-1),Y=v=>H-B-(H-B-T)*v/(hi+10);let h='';
+  for(let v=0;v<=hi;v+=50)h+=S('line',{x1:L,x2:x1,y1:Y(v),y2:Y(v),stroke:'var(--line)'})+S('text',{x:L-6,y:Y(v)+5,'text-anchor':'end','font-size':15,fill:'var(--sub)'},v/10);
+  for(let i=0;i<N;i+=w>520?2:6)h+=S('text',{x:X(i),y:H-5,'text-anchor':i?i===N-1?'end':'middle':'start','font-size':15,fill:'var(--sub)'},i/2);
+  const D=q=>'M'+q.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('L'),q=plan?plan.p:p,o=plan?slots[plan.src]:null;
+  h+=S('path',{d:D(q),fill:'none',stroke:'var(--hot)','stroke-width':4,'stroke-linejoin':'round','stroke-linecap':'round'});
+  if(o){h+=S('path',{d:D(o),fill:'none',stroke:'var(--ink)','stroke-width':2,'stroke-dasharray':'5 4'});q.forEach((v,i)=>{if(v!==o[i])h+=S('circle',{cx:X(i),cy:Y(v),r:5,fill:'var(--hot)'})})}
+  if(pos!=null)h+=S('line',{x1:X(pos),x2:X(pos),y1:T,y2:H-B,stroke:'var(--ink)','stroke-width':1.5})+S('circle',{cx:X(pos),cy:Y(q[pos]),r:7,fill:'var(--hot)',stroke:'var(--card)','stroke-width':2.5});
+  el.innerHTML=h;el._i=px=>Math.max(0,Math.min(N-1,Math.round((px-L)/(x1-L)*(N-1))));
+  $('title').textContent=plan?NAME[plan.src]+'からの変更':'カーブ'+NAME[active];$('read').textContent=pos!=null?`${(pos*STEP).toLocaleString()}回転で ${o&&o[pos]!==q[pos]?deg(o[pos])+'度 → ':''}${deg(q[pos])}度`:plan?`実線が新しいカーブ、点線が今の${NAME[plan.src]}`:'縦は点火時期（上死点前の度）、横は千回転';$('pre').hidden=!!plan;$('r1').hidden=!!plan;$('r2').hidden=!plan;
+}
+{const el=$('cur');let on=false;const mv=e=>{if(on&&el._i){pos=el._i(e.clientX-el.getBoundingClientRect().left);draw()}};el.onpointerdown=e=>{on=true;el.setPointerCapture(e.pointerId);mv(e)};el.onpointermove=mv;el.onpointerup=el.onpointercancel=()=>{on=false}}
+$('pre').onclick=async e=>{
+  const b=e.target.closest('button');if(!b||busy)return;const u=+b.dataset.u;busy=true;say('');buttons();
+  try{const left=2300-(performance.now()-stopAt);if(left>0)await new Promise(r=>setTimeout(r,left));   // CDIは止まって2秒たつまで受け付けない
+    await readSlot(u);await ask('S',','+u,2500);const f=await ask('I');if(+f[12]!==u)throw Error('CDIの返事が違う');active=u}
+  catch(x){say('切り替えできませんでした: '+x.message+'。')}
+  busy=false;draw();
+};
+// ---- 貼った変更 ----
+const sgn=v=>(v>0?'+':'-')+(Math.abs(v)/10).toFixed(1);
+function parse(t){
+  t=t.replace(/[０-９．＋－：，]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[−–—]/g,'-').replace(/[〜～]/g,'~');
+  const hd=/NS1-CURVE[ \t]*(ALL\b|[ABC]\b)?/i.exec(t),w=(hd&&hd[1]||'').toUpperCase(),body=hd?t.slice(hd.index+hd[0].length):t;
+  if(w==='ALL'){const v=(body.match(/\d+(?:\.\d+)?/g)||[]).map(x=>Math.round(x*10));if(v.length!==N)throw Error(`数値が${v.length}個でした。31個必要です`);return check({p:v,src:active,all:true})}
+  const src=w?NAME.indexOf(w):active,o=slots[src],p=o.slice(),bs=/base\s*=\s*([0-9A-F]{4})/i.exec(body);
+  if(bs&&bs[1].toUpperCase()!==hash(o))throw Error(`今の${NAME[src]}とは違うカーブに対する変更です`);
+  let n=0;for(const l of body.split('\n')){const m=/^\s*[-*・]?\s*(\d{1,5})\s*(?:[-~]\s*(\d{1,5}))?\s*(?:回転|rpm)?\s*:?\s*([+-]\d+(?:\.\d+)?)\s*(?:度|°)?\s*$/i.exec(l);if(!m)continue;n++;const a=+m[1],b=+(m[2]||m[1]);for(let i=0;i<N;i++)if(i*STEP>=Math.min(a,b)&&i*STEP<=Math.max(a,b))p[i]+=Math.round(m[3]*10)}
+  if(!n)throw Error('変更の行（例: 5000-6000 +0.5）が見つかりません');
+  const far=p.findIndex((v,i)=>Math.abs(v-o[i])>10);if(far>=0)throw Error(`${far*STEP}回転が1.0度を超えて動くので止めました`);
+  if(p.every((v,i)=>v===o[i]))throw Error('カーブが変わらない内容です');
+  return check({p,src});
+}
+function check(x){x.p.forEach((v,i)=>{if(v<info.min||v>info.max)throw Error(`${i*STEP}回転の${deg(v)}度は、CDIの範囲（${deg(info.min)}〜${deg(info.max)}度）の外です`);if(i&&Math.abs(v-x.p[i-1])>info.slope)throw Error(`${(i-1)*STEP}〜${i*STEP}回転の段差が急すぎます`)});return x}
+$('look').onclick=async()=>{
+  if(!manual){$('pasteS').textContent='';try{$('paste').value=await navigator.clipboard.readText()}catch{manual=true;$('pasteS').textContent='このブラウザではボタンから貼れないので、上の欄に貼ってください。';buttons();$('paste').focus();return}}
+  look()};
+$('paste').addEventListener('paste',()=>setTimeout(look,0));      // 欄に貼った時は、もう1回押さなくても重ねて見せる
+$('dst').onclick=e=>{const b=e.target.closest('button');if(b&&!busy){dst=+b.dataset.u;buttons()}};
+function look(){if(!ready||busy||plan)return;try{plan=parse($('paste').value)}catch(e){$('pasteS').textContent=e.message+'。';return}
+  $('paste').blur();
+  $('pasteS').textContent='';pos=null;const o=slots[plan.src],g=[];plan.p.forEach((v,i)=>{const d=v-o[i],l=g[g.length-1];if(d)l&&l.b===i-1&&l.d===d?l.b=i:g.push({a:i,b:i,d})});
+  $('chg').textContent=plan.all?'31点を全部入れ替えます。1.0度の制限は外れています。':g.map(q=>`${(q.a*STEP).toLocaleString()}${q.b>q.a?'〜'+(q.b*STEP).toLocaleString():''}回転 ${sgn(q.d)}度`).join('\n');
+  dst=[1,2,0].map(k=>(plan.src+k)%3).find(i=>i!==active&&i!==plan.src);
+  draw();window.scrollTo({top:0})}
+$('cancel').onclick=()=>{plan=null;pos=null;draw()};
+$('save').onclick=async()=>{
+  if(!plan||busy)return;const x=plan,d=dst,o=hash(slots[x.src]);busy=true;say('');buttons();
+  try{const left=2300-(performance.now()-stopAt);if(left>0)await new Promise(r=>setTimeout(r,left));
+    if(hash(await readSlot(x.src))!==o)throw Error('CDIの中のカーブが変わっていました。もう一度重ねて見てください');
+    if((await ask('W',','+d+','+x.p.join(',')))[2]!==hash(x.p))throw Error('送った中身が途中で変わりました');
+    try{await ask('K',','+d+','+hash(x.p),4000,2)}catch(e){if(e.code!==7)throw e}      // 返事だけ届かなかった時は、次の読み返しで分かる
+    if((await readSlot(d)).some((v,i)=>v!==x.p[i]))throw Error('保存されたカーブが違います');
+    if(d!==active){await ask('S',','+d,2500);if(+(await ask('I'))[12]!==d)throw Error('保存はできましたが、切り替えができませんでした');active=d}
+    plan=null;pos=null;$('paste').value='';$('pasteS').textContent=`${NAME[d]}に保存して、使い始めました。`}
+  catch(e){say('書き換えを止めました: '+e.message+'。');try{await readAll()}catch{}}
+  busy=false;draw();window.scrollTo({top:0});
+};
+/*@@PHONE@@*/
+// ---- 画面の切り替え。最初はカーブとA/B/Cと貼り付けだけ。ログとメーターは下のボタンから ----
+let view='cdi',phone=null;
+function show(v){if(phone&&view==='met'&&v!=='met')phone.close();view=v;for(const k of['cdi','log','ride','met'])$('v'+k).hidden=k!==v;window.scrollTo({top:0});if(v==='cdi')draw()}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;show(v);if(v==='log')listRides(true);else openMeter()};
+for(const b of document.querySelectorAll('[data-back]'))b.onclick=()=>{stopRead=true;show(view==='ride'?'log':'cdi')};
+function openMeter(){
+  phone=phone||NS1Phone($('phone'),t=>link?link.send(t):Promise.reject(Error('つながっていない')));
+  $('metS').textContent=!link?'先に、前の画面の右上からつないでください。':kind==='sim'?'模擬のメーターです。数字は見本です。':kind==='usb'?'メーターは、XIAO（橋渡し）につながっている時だけ使えます。':'';if(link)phone.open();
+}
+// ---- 走行ログ（形は LOG_FORMAT.md） ----
+let rides=[],stopRead=false,cur=null;const p2=n=>String(n).padStart(2,'0'),hms=s=>`${Math.floor(s/60)}分${p2(Math.floor(s)%60)}秒`,r1=(x,d=1)=>(Math.floor(x*10**d+.5)/10**d).toFixed(d);
+const when=(e,y)=>{const d=new Date(e*1000);return(y?`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`:`${d.getMonth()+1}/${d.getDate()}`)+` ${y?p2(d.getHours()):d.getHours()}:${p2(d.getMinutes())}`};
+const lname=r=>r.epoch?when(r.epoch):`${r.ride}番（時刻なし）`;
+async function listRides(first){
+  $('more').hidden=true;if(first){rides=[];$('rides').innerHTML=''}
+  if(!ready){$('logS').textContent='CDIにつながると見られます。';return}
+  if(!hasLog){$('logS').textContent=kind==='usb'?'Pro MicroのUSBにはログがありません。XIAOのUSBにつないでください。':'この橋渡しにはログ機能が入っていません。XIAOのプログラムを新しくしてください。';return}
+  $('logS').textContent='読んでいます…';
+  try{const n=+(await ask('LI',','+Math.floor(Date.now()/1000)))[3];for(let k=rides.length,e=Math.min(n,k+6);k<e;k++){const f=(await ask('LL',','+k,2500)).slice(2).map(Number);rides.push({ride:f[0],boot:f[1],first:f[2],last:f[3],used:f[4],start:f[5],end:f[6],epoch:f[7],cut:f[8]})}
+    const by={};for(const r of rides)if(r.epoch)by[r.boot]=r.epoch-Math.floor(r.start/1000);for(const r of rides)if(!r.epoch&&by[r.boot])r.epoch=by[r.boot]+Math.floor(r.start/1000);
+    $('logS').textContent=!n?'まだ記録がありません。エンジンをかけると、自動で残ります。':kind==='sim'?'見本の記録です。本物の走行ではありません。':'';$('more').hidden=rides.length>=n;
+    $('rides').innerHTML=rides.map((r,i)=>`<button class="ride" data-i="${i}"><b>${lname(r)}</b><span>${hms((r.end-r.start)/1000)}${r.cut?'<br>頭は消えています':''}</span></button>`).join('')
+  }catch(e){$('logS').textContent='ログを読めませんでした: '+e.message+'。'}
+}
+$('more').onclick=()=>listRides(false);
+$('rides').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const r=rides[+b.dataset.i];stopRead=false;cur=null;show('ride');$('rT').textContent=(kind==='sim'?'見本 ':'')+lname(r);$('rV').hidden=true;$('rL').hidden=false;$('rB').value=0;$('rP').textContent='読んでいます…';$('rS').textContent='';$('sumT').hidden=true;
+  try{const v=await fetchRide(r,p=>{$('rB').value=p});if(!v)return;const d=decode(v);if(!d.t.length)throw Error('中身が空でした');cur={r,d,s:summary(d,r)};$('rL').hidden=true;$('rV').hidden=false;drawRide()}
+  catch(x){if(!stopRead)$('rP').textContent='読めませんでした: '+x.message+'。戻って、もう一度選んでください。'}};
+async function fetchRide(r,prog){
+  const out=new Uint8Array((r.last-r.first)*4096+4096).fill(255);let end=0;
+  for(let q=r.first;q<=r.last;q++){let n=0,stall=0;const base=(q-r.first)*4096;
+    for(;;){if(stopRead)return null;const got=[],n0=n,f=await ask('LR',`,${q},${n},8`,3000,3,got);
+      for(const d of got)if(+d[2]===n){const b=atob(d[3]);for(let i=0;i<b.length;i++)out[base+n++]=b.charCodeAt(i)}
+      prog((base+n)/((r.last-r.first)*4096+r.used));if(n>=+f[3])break;stall=n===n0?stall+1:0;if(stall>5)throw Error('途中で届かなくなりました')}
+    end=base+n}
+  return out.subarray(0,end)
+}
+function decode(v){
+  const o={t:[],rpm:[],adv:[],cap:[],slot:[],st:[],fault:[],bat:[],miss:[],noise:[],spd:[],odo:[]},g=(i,n)=>{let x=0;while(n--)x=x*256+v[i+n];return x};let t=0,t0=null,S=[0,0,0,0,0],spd=null,odo=null;
+  for(let s=0;s+32<=v.length;s+=4096){if(g(s,4)!==0x31474C4E||g(s+30,2)!==crc(v.subarray(s,s+30)))continue;t=g(s+20,4);t0??=g(s+16,4);const e=Math.min(v.length,s+4096);
+    for(let a=s+32;a+3<=e;){const n=v[a];if(!n||n>250||a+n+3>e||g(a+1+n,2)!==crc(v.subarray(a,a+n+1)))break;
+      for(let i=a+1;i<=a+n;){const k=v[i];if(k<240){const w=g(i+1,4);t+=k;o.t.push((t-t0)/1000);o.rpm.push(w&16383);o.adv.push((w>>>14&255)/10);o.cap.push(w>>>22);o.slot.push(S[0]&3);o.st.push(S[0]>>2);o.fault.push(S[1]);o.bat.push(S[2]/1000);o.miss.push(S[3]);o.noise.push(S[4]);o.spd.push(spd);o.odo.push(odo);i+=5}
+        else if(k===0xF1){S=[v[i+1],g(i+2,2),g(i+4,2),g(i+6,2),g(i+8,2)];i+=10}else if(k===0xF2){t+=g(i+1,4);i+=5}else if(k===0xF3){const x=g(i+2,4)|0;if(v[i+1]===1)spd=x<0?null:x/10;else if(v[i+1]===2)odo=x/10;i+=6}else if(k===0xF4)i+=9;else break}
+      a+=n+3}}
+  return o
+}
+const FN=[[1,'走行中に信号切れ'],[2,'ノイズを拾った'],[4,'保存データの破損'],[8,'カーブの破損'],[16,'電圧不足'],[32,'電源が切れずに再起動'],[64,'割り込みの遅れ'],[128,'コンデンサの過電圧'],[256,'停止入力'],[512,'D7のパルスなし'],[1024,'SCRが切れず充電できない']];
+const mm=(a,f)=>a.reduce((x,y)=>f(x,y));
+function bins(d){const B={};let j=0;for(let i=1;i<d.t.length;i++){const dt=d.t[i]-d.t[i-1];if(dt>0&&dt<.5&&d.rpm[i]>0){const k=Math.floor(d.rpm[i]/500),b=B[k]??=[0,0,0,9999,0,0,[]];b[0]+=dt;b[1]+=d.adv[i];b[2]++;b[3]=Math.min(b[3],d.cap[i]);b[4]+=Math.max(0,d.miss[i]-d.miss[i-1]);b[5]+=Math.max(0,d.noise[i]-d.noise[i-1]);while(d.t[j]<d.t[i]-.3)j++;const w=d.t[i]-d.t[j];if(w>.15&&d.rpm[j]>0)b[6].push((d.rpm[i]-d.rpm[j])/w)}}return B}
+function events(d){const o=[];let pf=0;d.fault.forEach((f,i)=>{for(const[m,n]of FN)if(f&m&&!(pf&m))o.push([d.t[i],d.rpm[i],n]);pf=f});return o}
+function summary(d,r){                              // tools/ns1_log.py の summary() と同じ文になる
+  const run=d.rpm.map((v,i)=>v>0?i:-1).filter(i=>i>=0);if(!run.length)return'点火の記録がありません';const n=d.t.length,pick=a=>run.map(i=>a[i]),use={};for(const i of run){const k='ABC?'[d.slot[i]];use[k]=(use[k]||0)+1}
+  const sp=d.spd.filter(x=>x!=null),od=d.odo.filter(x=>x!=null),o=['NS-1 走行ログのまとめ（NS1-LOG 1）',`開始 ${r.epoch?when(r.epoch,1):'時刻なし'}、長さ ${hms(d.t[n-1]-d.t[0])}${r.cut?'、頭の方は消えている':''}${kind==='sim'?'（見本の記録。本物の走行ではない）':''}`,
+    'カーブ '+Object.keys(use).sort().map(k=>`${k} ${Math.floor(100*use[k]/run.length+.5)}%`).join('、'),`最高 ${mm(pick(d.rpm),Math.max)}回転${sp.length?`、最高速 ${r1(mm(sp,Math.max))}km/h`:''}${od.length?`、距離 ${r1(od[od.length-1]-od[0])}km`:''}`,`電池 ${r1(mm(pick(d.bat),Math.min))}〜${r1(mm(pick(d.bat),Math.max))}V`,'','回転域ごと: 回転,秒,点火時期の平均,強い加速(回転/秒 上位1割の平均),点火前コンデンサ最低V,読み落とし,ノイズ'];
+  const B=bins(d);for(const k of Object.keys(B).map(Number).sort((a,b)=>a-b)){const b=B[k];const u=b[6].filter(x=>x>0).sort((x,y)=>y-x).slice(0,Math.max(1,Math.floor(b[6].length/10)));o.push(`${k*500},${r1(b[0])},${r1(b[1]/b[2])},${u.length?Math.floor(u.reduce((x,y)=>x+y,0)/u.length/10+.5)*10:0},${b[3]},${b[4]},${b[5]}`)}
+  const P=[];let s=0,lo=0;for(let i=1;i<=n;i++){if(i===n||d.rpm[i]<d.rpm[s]*.97||d.t[i]-d.t[i-1]>.5||d.rpm[i]===0){if(d.rpm[s]-d.rpm[lo]>=3000&&d.t[s]-d.t[lo]<15)P.push([lo,s]);lo=s=Math.min(i,n-1)}else if(d.rpm[i]>d.rpm[s])s=i;if(i<n&&d.rpm[i]<d.rpm[lo])lo=s=i}
+  const rate=([a,b])=>(d.rpm[b]-d.rpm[a])/Math.max(.05,d.t[b]-d.t[a]);P.sort((x,y)=>rate(y)-rate(x));if(P.length)o.push('','3000回転以上続けて伸びた所（速い順に6つまで）: 時刻,始め→終わり,秒');for(const[a,b]of P.slice(0,6))o.push(`${hms(d.t[a])},${d.rpm[a]}→${d.rpm[b]},${r1(d.t[b]-d.t[a],2)}`);
+  const F=events(d);o.push('','異常の始まり: '+(F.length?'':'なし'),...F.slice(0,20).map(f=>`${hms(f[0])},${f[1]}回転,${f[2]}`));return o.join('\n')
+}
+let rpos=null;
+function line(el,d,a,at){
+  const w=el.clientWidth;if(!w)return;const H=220,L=46,x1=w-10,Tp=12,Bt=26,n=d.t.length,T=d.t[n-1]||1,top=mm(a.map(x=>x||0),Math.max)*1.05||1,step=[5,10,20,50,1000,2000,3000,5000].find(q=>top/q<=5)||5000,X=t=>L+(x1-L)*t/T,Y=v=>H-Bt-(H-Bt-Tp)*v/top;let h='';
+  for(let v=0;v<=top;v+=step)h+=S('line',{x1:L,x2:x1,y1:Y(v),y2:Y(v),stroke:'var(--line)'})+S('text',{x:L-6,y:Y(v)+5,'text-anchor':'end','font-size':14,fill:'var(--sub)'},v.toLocaleString());
+  const ts=[5,10,30,60,120,300,600,1200,1800,3600].find(q=>T/q<=4)||7200;for(let t=0;t<=T;t+=ts)h+=S('text',{x:X(t),y:H-6,'text-anchor':t?'middle':'start','font-size':14,fill:'var(--sub)'},ts<60?t+'秒':t/60+(t?'分':''));
+  const px=Math.max(1,Math.floor(x1-L));let p='',i=0,gap=true;for(let c=0;c<px;c++){let lo=Infinity,hi=-1;while(i<n&&X(d.t[i])-L<c+1){const v=a[i++];if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v)}}if(hi<0){if(i<n&&d.t[i]-(d.t[i-1]||0)>1)gap=true;continue}p+=`${gap?'M':'L'}${L+c} ${Y(hi).toFixed(1)}`+(hi>lo?`L${L+c} ${Y(lo).toFixed(1)}`:'');gap=false}
+  h+=S('path',{d:p,fill:'none',stroke:'var(--hot)','stroke-width':1.6,'stroke-linejoin':'round'});
+  if(at!=null&&a[at]!=null)h+=S('line',{x1:X(d.t[at]),x2:X(d.t[at]),y1:Tp,y2:H-Bt,stroke:'var(--ink)','stroke-width':1.5})+S('circle',{cx:X(d.t[at]),cy:Y(a[at]),r:6,fill:'var(--hot)',stroke:'var(--card)','stroke-width':2.5});
+  el.innerHTML=h;el._t=q=>Math.max(0,Math.min(T,(q-L)/(x1-L)*T))
+}
+function drawRide(){
+  if(!cur||view!=='ride')return;const{d,r}=cur,n=d.t.length,sp=d.spd.some(x=>x!=null),i=rpos,od=d.odo.filter(x=>x!=null);
+  $('rK').innerHTML=[['長さ',hms(d.t[n-1])],['最高回転',mm(d.rpm,Math.max).toLocaleString()],...(sp?[['最高速',r1(mm(d.spd.map(x=>x||0),Math.max))+' km/h']]:[]),...(od.length?[['距離',r1(od[od.length-1]-od[0])+' km']]:[])].map(([a,b])=>`<div><span class="s">${a}</span><b>${b}</b></div>`).join('');
+  $('rR').textContent=i==null?'触ると、その時の値が出ます。':`${hms(d.t[i])}: ${d.rpm[i].toLocaleString()}回転、点火 ${d.adv[i].toFixed(1)}度${d.spd[i]!=null?`、${d.spd[i].toFixed(0)}km/h`:''}、電池 ${d.bat[i].toFixed(1)}V`;
+  line($('p1'),d,d.rpm,i);$('c2').hidden=!sp;if(sp)line($('p2'),d,d.spd,i);
+  {const B=bins(d),el=$('p3'),w=el.clientWidth,H=220,L=46,x1=w-10,K=Object.keys(B).map(Number),a=Math.floor(mm(K,Math.min)/2),z=Math.floor(mm(K,Math.max)/2),sec=[];for(let k=a;k<=z;k++)sec.push((B[2*k]?.[0]||0)+(B[2*k+1]?.[0]||0));const top=mm(sec,Math.max)*1.12||1,bw=(x1-L)/sec.length,Y=v=>H-26-(H-26-14)*v/top;let h='';const step=[1,2,5,10,20,50,100,200,500,1000,2000].find(q=>top/q<=5)||5000;for(let v=0;v<=top;v+=step)h+=S('line',{x1:L,x2:x1,y1:Y(v),y2:Y(v),stroke:'var(--line)'})+S('text',{x:L-6,y:Y(v)+5,'text-anchor':'end','font-size':14,fill:'var(--sub)'},v);
+   sec.forEach((v,j)=>{const x=L+j*bw+1,ww=Math.max(2,bw-2),y=Y(v),hh=H-26-y,rr=Math.min(4,ww/2,hh);if(v>0)h+=S('path',{d:`M${x} ${H-26}V${y+rr}Q${x} ${y} ${x+rr} ${y}H${x+ww-rr}Q${x+ww} ${y} ${x+ww} ${y+rr}V${H-26}Z`,fill:'var(--hot)'},`<title>${((a+j)*1000).toLocaleString()}回転台 ${v.toFixed(0)}秒</title>`);if(sec.length<9||j%2===0)h+=S('text',{x:x+ww/2,y:H-6,'text-anchor':'middle','font-size':14,fill:'var(--sub)'},(a+j)+(j===sec.length-1||j===sec.length-2&&sec.length>8&&sec.length%2===0?'千':''))});el.innerHTML=h}
+  const F=events(d);$('rF').innerHTML=`<p class="lb">異常</p>`+(F.length?F.slice(0,8).map(f=>`<p>${hms(f[0])}、${f[1].toLocaleString()}回転: ${f[2]}</p>`).join(''):'<p>記録なし</p>');
+}
+for(const id of['p1','p2']){const el=$(id);let on=false;const mv=e=>{if(!on||!cur||!el._t)return;const t=el._t(e.clientX-el.getBoundingClientRect().left),a=cur.d.t;let l=0,h=a.length-1;while(l<h){const m=l+h>>1;a[m]<t?l=m+1:h=m}rpos=l;drawRide()};el.onpointerdown=e=>{on=true;el.setPointerCapture(e.pointerId);mv(e)};el.onpointermove=mv;el.onpointerup=el.onpointercancel=()=>{on=false}}
+$('copy').onclick=async()=>{if(!cur)return;try{await navigator.clipboard.writeText(cur.s);$('rS').textContent='コピーしました。Claudeとの会話に貼ってください。'}catch{$('sumT').hidden=false;$('sumT').value=cur.s;$('rS').textContent='このブラウザではボタンからコピーできないので、下の文を選んでコピーしてください。';$('sumT').focus();$('sumT').select()}};
+const toCsv=d=>'t_s,rpm,adv_deg,curve,state,fault,bat_v,cap_v,miss,noise,speed_kmh,odo_km\r\n'+d.t.map((t,i)=>[t.toFixed(2),d.rpm[i],d.adv[i].toFixed(1),'ABC?'[d.slot[i]],d.st[i],hex(d.fault[i]),d.bat[i].toFixed(1),d.cap[i],d.miss[i],d.noise[i],d.spd[i]==null?'':d.spd[i].toFixed(1),d.odo[i]==null?'':d.odo[i].toFixed(1)].join()).join('\r\n')+'\r\n';
+$('csv').onclick=async()=>{if(!cur)return;const{r,d}=cur,name='ns1-log-'+(r.epoch?when(r.epoch,1).replace(/[-:]/g,'').replace(' ','-'):'no'+r.ride)+'.csv',data=toCsv(d);
+  try{const f=new File([data],name,{type:'text/csv'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);$('rS').textContent=name+' を書き出しました。'}
+  catch(e){if(e.name!=='AbortError')$('rS').textContent='書き出せませんでした。まとめのコピーを使ってください。'}};
+new ResizeObserver(drawRide).observe($('vride'));
+new ResizeObserver(draw).observe($('vcdi'));
+connect('sim');
+}
+</script></body></html>

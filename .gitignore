@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.o
+*.elf
+.DS_Store
+Thumbs.db
+.vscode/
+# 試験の結果（自分のPro Microの記録）
+bench_check_*.json
+ns1-log-*.csv
+# 図と計算の作り直しで出る物
+hardware/source/*.png
+hardware/source/p*.svg
+hardware/source/sim/*.cir
+hardware/source/sim/*.txt

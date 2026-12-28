@@ -1,0 +1,6 @@
+# XIAO ESP32C3（4MB）用。無線での更新はしないので、残りを走行ログに使う。Arduino IDEはこのファイルを自動で使う
+# Name,   Type, SubType, Offset,   Size
+nvs,      data, nvs,     0x9000,   0x5000
+otadata,  data, ota,     0xe000,   0x2000
+app0,     app,  ota_0,   0x10000,  0x1C0000
+ridelog,  data, 0x40,    0x1D0000, 0x230000

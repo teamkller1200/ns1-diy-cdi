@@ -1,0 +1,33 @@
+--- a/core.h
++++ b/core.h
+@@ -3,7 +3,7 @@
+ #include <stdint.h>
+ #include "config.h"
+ 
+-#define NS1_FW "0.2"
++#define NS1_FW "0.2.1"
+ constexpr uint8_t NS1_PROTO = 1;
+ 
+ struct Curve { int16_t p[cfg::POINTS]; };
+--- a/tracker.h
++++ b/tracker.h
+@@ -58,7 +58,8 @@
+   Act act;            // 基準にしたD4で返した答え
+ 
+   void clear() { have = seen = any7 = near = defer = redo = false; period = prev = p7 = q7 = 0; out = rej = bad = alt = skip = lost7 = wait = strike = 0; cand = 0; act = A_NONE; }
+-  void reset() { clear(); noisy = false; sus = hold = both = 0; if (absent < NO_D7) absent = 0; margin = margin_for(cfg::ADV_MAX); cap = P_MIN; state = ST_STOP; }
++  // 「D7なし」は、知らせたら数え直す（記録はXで消すまで残る）。まだ知らせていない途中の数は残す（短いキックを繰り返しても気づけるように）
++  void reset() { clear(); noisy = false; sus = hold = both = 0; if (absent >= NO_D7) absent = 0; margin = margin_for(cfg::ADV_MAX); cap = P_MIN; state = ST_STOP; }
+   void unlock() { clear(); state = ST_SYNC; }
+   bool limp() const { return state == ST_RUN && lost7 >= LIMP_AFTER; }
+   static constexpr uint8_t NO_D7 = 8;                     // D7が1つも来ないままD4がこれだけ来たら「D7なし」を知らせる
+@@ -119,7 +120,8 @@
+     c0 = c1; c1 = t;
+    
+     if (state == ST_STOP || state == ST_LOST) { state = ST_SYNC; have = false; c0 = t; if (!absent) t7 = t; }
+-    if (absent < NO_D7 - 1 || t - t7 > NO_D7_TIME) { if (absent < NO_D7) absent++; }   // 知らせるだけ。D7が来れば0に戻る
++    const uint32_t g = c1 - c0;                           // 止まっている時のぽつぽつとしたノイズ（0.3秒より空く = 200回転より遅い）は数えない
++    if (g >= P_MIN && g <= P_MAX >> 1 && absent < NO_D7 && (absent < NO_D7 - 1 || t - t7 > NO_D7_TIME)) absent++;   // 知らせるだけ。D7が来れば0に戻る
+     if (state != ST_RUN) return A_NONE;                   // 判断はD7が来た時にする
+     const uint32_t dt = t - last;
+     uint32_t win = part(period, lost7 ? F_LIMP : margin); win += win >> 1;   // 点火までは10度以上あるので、間に合う
