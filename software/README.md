@@ -15,7 +15,7 @@ Pro Micro（ATmega32U4、5V/16MHz）用。ピンと時間は `../hardware/回路
 | 場所 | 中身 |
 |---|---|
 | `ns1_cdi/` | 点火プログラム0.1（控え）。Arduino IDEで `ns1_cdi.ino` を開く。**設定は全部 `config.h`** |
-| `web/ns1-cdi.html` | スマホの画面。最初の画面は今のカーブの表示、A/B/Cの選択、変更の貼り付け。下のボタンから走行ログとメーターの画面へ。この1ファイルで動く（元は `index.src.html`。`tools/build_web.sh` で作り直す） |
+| `web/ns1-cdi.html` | スマホの画面。開くとつなぐ相手を選び、つながるとカーブの表示、A/B/Cの選択、変更の貼り付け。下の3つのボタンでカーブ、ログ、メーターを切り替える。ログ以外はスクロールなしの1画面。この1ファイルで動く（元は `index.src.html`。`tools/build_web.sh` で作り直す） |
 | `tools/ns1_curve.py` | PCからUSBでカーブを読み書きする道具（要 pyserial） |
 | `tools/ns1_log.py` | XIAOのUSBから走行ログを取り出し、CSVとまとめを作る道具（要 pyserial） |
 | `bridge/ns1_ble_bridge/` | XIAO ESP32C3のプログラム。CDI・スマホ・PC・メーターの橋渡しと走行ログ |
@@ -28,7 +28,7 @@ Pro Micro（ATmega32U4、5V/16MHz）用。ピンと時間は `../hardware/回路
 ## 今すぐできる: Pro Microだけで動かす（部品なし）
 1. 0.2系の机上モードを書き込む。実物のPro Microで試験に合格したのは `next/ns1_cdi_bench_0.2.2.hex`（書き込み方は `next/実物での試し方.md`）。Arduino IDEなら `next/ns1_cdi/ns1_cdi.ino`（0.2.2）を開き、ボードを「SparkFun Pro Micro 5V/16MHz」にする（最初から机上モード。「Arduino Micro」でも動くはず）
 2. 今のカーブを見る: `python tools/ns1_curve.py COM番号 show`
-3. PCのChromeかEdgeで `ns1-cdi.html` を開き、「模擬CDI」→「USB（PC）」でPro Microを選ぶと、カーブの表示と選択を試せる（道具と画面は同時に使えない）
+3. PCのChromeかEdgeで `ns1-cdi.html` を開き、「USB」でPro Microを選ぶと、カーブの表示と選択を試せる（道具と画面は同時に使えない）
 
 机上モードはD4とD7を見ないので、作った基板に挿したまま使える。12Vがつながっていない時は昇圧しない。**点火コイルをつないで火花を飛ばす間はUSBをつながない**（[部品リストと作り方](../hardware/部品リストと作り方.md)の約束）。
 
@@ -87,7 +87,8 @@ Arduino IDEで「esp32 by Espressif」3.3.x を入れ、`bridge/ns1_ble_bridge/n
 ## 点火マップの直し方
 感じたことと回転数から変更を決め、下の短い形で書く（人が書いてもAIに書かせてもいい）。書き込みは2通り。
 
-- **スマホ（Bluetooth）**: 下の形の変更をコピー → 「コピーした変更を貼る」（ボタンから貼れないブラウザでは欄が出るので、そこに貼る）→ 今のカーブと重ねて見る → 保存して使う。ボタンは手袋用に大きくしてある。画面に触れて反応する手袋が要る
+- **スマホ（Bluetooth）**: 下の形の変更をコピー → 「コピーした変更を貼る」（ボタンから貼れないブラウザでは欄が出るので、そこに貼る）→ 今のカーブと重ねて見る → 「Bに保存して使う」（保存先は選べる）。ボタンはどれも手袋用に縦横72px（iPhoneで約11〜12mm）以上。画面に触れて反応する手袋が要る
+- 上の帯に、つながっているか、エンジンが回っているか、電池の電圧、異常が出る。切れたら「つなぎ直す」1回で戻る
 - **PC（USB）**: `python tools/ns1_curve.py COM5 write B --from A "5000-6000 +0.5"` → `use B`
 
 貼る形（前後に普通の文があってもいい。`A` は元にするプリセット、省くと使用中のもの。`base=照合値` を足すと、違うカーブなら断る）:
@@ -117,12 +118,13 @@ Arduino IDEで「esp32 by Espressif」3.3.x を入れ、`bridge/ns1_ble_bridge/n
 - 乱れの試験 `test/test_tracker.cpp`: 14種類（一瞬で回転を飛ばす、空吹かし、D7やD4の途切れ、ノイズ、その混合、D7なし）を各3,000通り。乱れが消えた後に違う回転数で固まったもの、点火が戻らないもの、どちらも0
 - 防ぎきれないもの: 本物のパルスの直前（1/8回転以内）に入るノイズ。違う角度の点火が、同じ位置のノイズなら3回まで、でたらめな位置なら1通りで最多9回。D4とD7の両方にノイズが入り続けると、もっと増える
 - 保存中の電源断71通り、でたらめな受信300万文字
-- 画面 ⇔ 20バイトに切る にせのBluetooth ⇔ 同じプログラム、で切り替えと保存まで通し。PC用の道具も同じプログラムにつないで読み書きと拒否を確認
+- 画面 ⇔ 20バイトに切る にせのBluetooth ⇔ 同じプログラム、で切り替えと保存、接続が切れた時とつなぎ直しまで通し。PC用の道具も同じプログラムにつないで読み書きと拒否を確認
 - 使用量: 実車モード flash 18,642/28,672、RAM 1,715/2,560バイト（動作中の空き 最小約340バイト）
 
 橋渡しとログ（PCの上）
 - `test/test_log.cpp`: 1時間の走行を別に書いた読み手で全点一致、満杯で60周、電源断6,000回、書き込みが化けるフラッシュ、でたらめな受信200万文字
 - 画面 ⇔ にせのBluetooth ⇔ 本物の橋渡し ⇔ simavrのCDI、で記録から取り出し・グラフ・書き出しまで通し。PCの道具とまとめが一致
+- `test/test_fit.js`: ログ以外の画面が、縦向きのiPhone SEから16 Pro Maxの大きさまで（ブラウザのバーを引いた目安の375x548〜440x760）、知らせが出た時も1画面に収まり、ボタンが72px以上。iPhoneの実物とBluefyでは未確認
 - Espressif公式コア3.3.4のヘッダーとライブラリで、文法・型・リンクまで通した（Ubuntuのコンパイラー。約655KB、区画1,835KB）
 
 実物のPro Micro単体（机上モード、2026-12-29）
@@ -154,4 +156,4 @@ Arduino IDEで「esp32 by Espressif」3.3.x を入れ、`bridge/ns1_ble_bridge/n
 - Pro Microの書き込み用プログラムは、5Vが約2.6V以下まで一瞬落ちて戻る再起動だと8秒待つことがある（標準のもののソースで確認。互換機のものは未確認）。C1の470µFとD8はこれを防ぐ役目も持つ
 
 ## 試験のやり直し
-`sh tools/test_avr.sh`（simavr 1.6には`test/simavr-1.6-ns1.patch`が要る）、`g++ -std=c++17 -O2 -I ns1_cdi test/test_tracker.cpp`、`g++ -std=c++17 -I ns1_cdi test/test_core.cpp ns1_cdi/core.cpp`、`node test/test_page.js 模擬器 elf`、`python3 test/test_curve_tool.py 模擬器 elf`、`test/test_log.cpp`、`test/bridge_host.cpp`＋`test/test_log_tool.py`、`tools/check_esp32.sh`
+`sh tools/test_avr.sh`（simavr 1.6には`test/simavr-1.6-ns1.patch`が要る）、`g++ -std=c++17 -O2 -I ns1_cdi test/test_tracker.cpp`、`g++ -std=c++17 -I ns1_cdi test/test_core.cpp ns1_cdi/core.cpp`、`node test/test_page.js 模擬器 elf`、`node test/test_fit.js`、`python3 test/test_curve_tool.py 模擬器 elf`、`test/test_log.cpp`、`test/bridge_host.cpp`＋`test/test_log_tool.py`、`tools/check_esp32.sh`

@@ -1,58 +1,111 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ecebe6"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101112">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f5"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#030304">
 <title>NS-1 CDI調整</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ecebe6,#101112);--card:light-dark(#fff,#1b1d1f);--ink:light-dark(#17181a,#f1f0ec);--sub:light-dark(#5a5c60,#a9abae);--line:light-dark(#cfcec8,#34373a);--hot:light-dark(#c93a06,#ff6a2b);--hotbg:light-dark(#d63f08,#e84a10);--red:light-dark(#b3180f,#ff6b5e);--sel:light-dark(#f6d9cb,#40261a)}
+/* 数字の字: Carlito Bold（© 2010-2013 tyPoland Lukasz Dziedzic、SIL OFL 1.1、全文は LICENSES/OFL-1.1.txt）から数字と英字だけを抜き出したもの。メーターの画面と同じ字 */
+@font-face{font-family:"NS1 Num";font-weight:700;font-display:block;src:url(data:font/woff2;base64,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) format("woff2")}
+/* 色はメーターの標準モード（scene.cpp）と同じ。光っている＝今の状態、暗い灰色＝光っていない側。色が付くのはランプ、進み遅れ、異常だけ */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f5,#030304);--ink:light-dark(#0b0c0e,#f7f7f5);--sub:light-dark(#555a61,#9ea2a7);--unlit:light-dark(#b9bdc3,#3e4044);--dim:light-dark(#8a8f96,#6d7177);--line:light-dark(#d8dbdf,#25272a);--face:light-dark(#fff,#0d0e10);--press:light-dark(#dfe2e5,#2a2c30);
+--green:light-dark(#0f8a43,#2fdf6b);--amber:light-dark(#a86200,#ffb400);--red:light-dark(#c4121c,#ff3b2e);--blue:light-dark(#1d62d1,#4a90ff);--bar:light-dark(#3b3f45,#b2b4b8);--glow:light-dark(transparent,rgb(255 255 255/.16));
+--num:"NS1 Num","Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
-/* 手袋用: 主なボタンは高さ100px以上（iPhoneで約16mm）、ほかも72px以上、間は14px以上。長押し、選択リスト、小さい印は使わない */
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
-header,main{max-width:760px;margin:auto;padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left))}header{display:flex;gap:12px;align-items:center;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:0}main{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
-h1{font-size:20px;line-height:1.2;margin:0;flex:1}h2{font-size:34px;line-height:1.1;margin:0}
-p{margin:8px 0}.s{font-size:16px;color:var(--sub)}
-button{font:inherit;font-weight:700;color:inherit;min-height:72px;padding:10px 18px;border:2px solid var(--line);border-radius:18px;background:var(--card);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-button:active:not(:disabled){background:var(--sel);border-color:var(--hot);color:var(--ink);transform:scale(.97)}
-button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-.card{background:var(--card);border-radius:16px;padding:14px;margin:0 0 14px}.col{display:grid;gap:16px}.big{min-height:100px;font-size:22px;line-height:1.3;width:100%}
-#cur{display:block;width:100%;height:260px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.abc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.abc button{min-height:128px;padding:8px 2px;line-height:1.3}.abc b{display:block;font-size:52px;line-height:1.05}.abc span{font-size:16px;font-weight:400;color:var(--sub)}
-.abc button[aria-pressed=true]{background:var(--hotbg);border-color:var(--hotbg);color:#fff;opacity:1}.abc button[aria-pressed=true] span{color:#fff}
-textarea{font:inherit;color:inherit;width:100%;min-height:128px;padding:12px;border:2px solid var(--line);border-radius:16px;background:var(--card);resize:none;display:block;margin:0 0 16px}
-.go{background:var(--hotbg);border-color:var(--hotbg);color:#fff}#chg{white-space:pre-line;font-weight:700;font-size:22px;margin:0 0 14px}#cancel{margin-top:12px}.lb{font-weight:700;margin:0 0 8px}
-.nav{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}.bar{display:flex;gap:14px;align-items:center;margin:0 0 14px}.bar h2{font-size:26px;flex:1}
-.ride{width:100%;min-height:92px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px}.ride b{font-size:24px}.ride span{font-weight:400;color:var(--sub);text-align:right}
-progress{width:100%;height:20px;accent-color:var(--hot)}.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:0 0 14px}.kv div{background:var(--card);border-radius:16px;padding:12px 14px}.kv b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
-.plot{display:block;width:100%;height:220px;touch-action:pan-y;user-select:none;-webkit-user-select:none}.ph button{min-height:72px!important;min-width:72px}.ph .seg{gap:14px!important}.ph .big{font-size:25px!important;min-height:0}.ph .st{grid-template-columns:72px 1fr 72px!important}.ph .st>:first-child{grid-column:1/-1}.ph li{grid-template-columns:1fr auto 80px!important}
-.msg{padding:14px;border-radius:14px;background:var(--sel);margin:0 0 14px;outline:2px solid var(--red)}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none;background:var(--bg)}
+/* 手袋用: 主なボタンは高さ84px以上、ほかも72px以上、間は14px以上。長押し、選択リスト、小さい印は使わない */
+/* 縦に3段: 状態の帯、中身、下のボタン。中身のうちカーブだけが、余った高さに合わせて伸び縮みする。だから知らせが出ても1画面に収まる。送れるのはログの2つの画面だけ */
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.5 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;}
+header,main,.dock{width:100%;max-width:760px;margin:0 auto;flex:none;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header{padding-top:calc(8px + env(safe-area-inset-top))}main{flex:1 1 0;padding-top:12px;padding-bottom:12px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}main>*{flex:none}#vlog,#vride{display:block}
+h1,h2,p,ul,ol{margin:0;padding:0}ul{list-style:none}.s{font-size:15px;color:var(--sub)}
+button{font:inherit;font-weight:700;color:inherit;min-height:72px;min-width:72px;padding:8px 14px;border:2px solid var(--unlit);border-radius:4px;background:var(--face);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .1s ease-out}
+button:active:not(:disabled){background:var(--press);color:var(--ink);transform:scale(.97)}
+button:disabled{color:var(--dim);border-color:var(--line);cursor:default}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.big{display:block;width:100%;min-height:84px;font-size:20px;line-height:1.3}.big small{display:block;font-size:15px;font-weight:400;color:var(--sub)}
+.go:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--bg)}.go:not(:disabled) small{color:inherit;opacity:.8}
+.col{display:grid;gap:14px}.num{font-family:var(--num);font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 0 7px var(--glow)}
+/* 一番上: 今の状態。押すと、つなぐ相手を選ぶ */
+#conn{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;padding:6px 14px}
+#lamp{width:16px;height:16px;border-radius:50%;border:2px solid var(--dim)}#lamp[data-c]{background:var(--c);border-color:var(--c);box-shadow:0 0 9px color-mix(in srgb,var(--c) 55%,transparent)}
+[data-c=g]{--c:var(--green)}[data-c=a]{--c:var(--amber)}[data-c=r]{--c:var(--red)}
+#conn b,#conn small{display:block;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#conn small{font-size:15px;font-weight:400;color:var(--sub)}#ch{font-size:15px;color:var(--sub)}
+.msg{border-left:6px solid var(--c);background:var(--face);padding:10px 14px;margin:0 0 14px;white-space:pre-line}.msg svg{width:26px;height:26px;float:left;margin:0 10px 0 0;color:var(--c)}
+/* カーブ */
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;min-height:54px}
+h2{font-size:24px;line-height:1.25}#title{font-size:17px;color:var(--sub);line-height:1}#title b{font-size:60px;line-height:.9;color:var(--ink);margin-left:8px;vertical-align:-3px}
+.read{text-align:right;line-height:1.15}.read span{display:block;font-size:15px;color:var(--sub)}.read b{font-size:32px}.read small{font-size:17px;font-weight:700;color:var(--sub);margin-left:3px;font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+.curve{display:block;width:100%;flex:1 1 0;min-height:0;max-height:400px;margin-top:8px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+svg text{font-family:var(--num);font-weight:700}
+.sweep{stroke-dasharray:1;animation:sweep .45s cubic-bezier(.3,0,.2,1)}@keyframes sweep{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.sweep{animation:none}button{transition:none}}
+.abc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.abc button{min-height:104px;padding:6px 2px;line-height:1.25}.abc b{display:block;font:700 46px/1 var(--num)}.abc span{display:block;font-size:14px;font-weight:400;color:var(--sub);min-height:35px;display:grid;align-content:center}.abc button:disabled span{color:inherit}
+#pre button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}#pre button[aria-pressed=true] span{color:inherit;font-weight:700}#pre button.wait{border-color:var(--ink);color:var(--ink)}
+#note{min-height:24px;margin:8px 0}#pasteS:not(:empty){margin:12px 0;padding-left:14px;border-left:6px solid var(--c)}
+.none .top,.none .curve{display:none}
+/* 変更の確認 */
+#vplan .top{min-height:38px;align-items:center}.lb.two{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.lb .s{font-weight:400}
+#dst button{min-height:84px}#dst b{font-size:36px}#dst span{min-height:20px}#dst button[aria-pressed=true]{border:4px solid var(--ink)}#dst button[aria-pressed=true] span{color:var(--ink);font-weight:700}
+#chg{margin:8px 0 0;border-top:1px solid var(--line);flex:0 1 auto;min-height:44px;overflow-y:auto}#chg.many{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}#chg.many li{font-size:14px;padding:2px 0}#chg.many b{font-size:17px}#chg li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}#chg b{font-size:21px}#chg .up{color:var(--amber)}#chg .dn{color:var(--blue)}
+.lb{font-weight:700;margin-top:10px}
+.dock{background:var(--bg);border-top:1px solid var(--line);padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom));display:grid;gap:14px}
+#tabs{grid-template-columns:repeat(3,minmax(0,1fr))}#tabs button{padding:8px 0;white-space:nowrap;border-color:transparent;background:none;color:var(--sub);position:relative}#tabs button[aria-current]{color:var(--ink)}#tabs button[aria-current]::before{content:"";position:absolute;left:12%;right:12%;top:-9px;height:5px;background:var(--ink)}
+#act{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}#act .msg{grid-column:1/-1;margin:0}#act button{min-height:84px}
+textarea{font:inherit;color:inherit;width:100%;min-height:132px;padding:12px;border:2px solid var(--unlit);border-radius:4px;background:var(--face);resize:none;display:block;margin:12px 0 14px}
+#fb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-weight:400;border:0;border-left:6px solid var(--c);border-radius:0;padding:6px 14px;margin:0 0 12px;line-height:1.4}#fb svg{width:28px;height:28px;flex:none;color:var(--c)}#fb span{flex:1}#fb small{color:var(--sub);font-size:15px}
+#flist li{padding:7px 0;border-bottom:1px solid var(--line);line-height:1.4}#flist.many li{font-size:14px;padding:3px 0}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:14px}#conS{font-size:15px;line-height:1.45}
+.fill{flex:1 1 0;min-height:96px}.push{margin-top:auto}
+/* 背の低い画面（iPhone SEなど）と、キーボードが出ている間 */
+@media(max-height:679px){.msg,#pasteS{font-size:15px;line-height:1.45}#phone dl{font-size:15px;gap:0 16px;line-height:1.3}body:has(#vmet:not([hidden]) #phone:not([hidden])>:is([data-k=msg],[data-k=run]):not([hidden])) header{display:none}header{padding-top:calc(4px + env(safe-area-inset-top))}main{padding-top:8px;padding-bottom:8px}.msg,#fb{margin-bottom:8px}.top{min-height:44px}#title b{font-size:48px}.read b{font-size:28px}.abc button{min-height:88px}.abc b{font-size:36px}.abc span{min-height:34px;line-height:1.2}#note{margin:6px 0}#pasteS:not(:empty){margin:8px 0}.big{min-height:72px}#act button{min-height:72px}#dst button{min-height:72px}#dst b{font-size:30px}#chg li{padding:2px 0}body.plan header{display:none}}
+@media(max-height:719px){#vcdi.told .top,#vcdi.told #note{display:none}#vcdi.told #pre{margin-bottom:10px}}
+body.kb .fill{min-height:64px}
+body.kb header,body.kb #vput h2,body.kb #vput>.s{display:none}body.kb textarea{margin-top:0}
+/* ログ */
+.bar{display:flex;gap:14px;align-items:center;margin:0 0 14px}.bar h2{flex:1}
+.ride{width:100%;min-height:84px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px}.ride b{font:700 28px/1.1 var(--num)}.ride span{font-weight:400;color:var(--sub);text-align:right;font-size:16px}
+progress{width:100%;height:12px;accent-color:var(--ink);margin-top:10px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin:0 0 14px}.kv div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:4px 0}.kv b{font-size:27px;line-height:1.2}.kv small{font-size:14px;color:var(--sub);margin-left:3px}
+section.p{margin-top:26px}section.p p{min-height:24px}.plot{display:block;width:100%;height:220px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#rF li{padding:6px 0;border-bottom:1px solid var(--line)}
+/* メーターの画面（中身は meter_phone.js のまま、色と、一度にどれを見せるかだけここで決める） */
+#phone{--bg:light-dark(#f3f4f5,#030304);--card:var(--face);--ink:light-dark(#0b0c0e,#f7f7f5);--sub:light-dark(#555a61,#9ea2a7);--line:light-dark(#d8dbdf,#25272a);--hot:light-dark(#0b0c0e,#f7f7f5);--sel:light-dark(#dfe2e5,#2a2c30);--red:light-dark(#c4121c,#ff3b2e);--good:light-dark(#0f8a43,#2fdf6b);font-size:17px;gap:0}
+#phone section{background:none;border-radius:0;padding:0;gap:10px}#phone>.msg,#phone>[data-k=run]{order:-2;border-radius:0;outline:0;border-left:6px solid var(--red);background:var(--face)}#phone>[data-k=run]{padding:10px 14px;border-color:var(--amber);margin-bottom:12px}
+#phone button{min-height:72px;min-width:72px;border:2px solid var(--unlit);border-radius:4px;background:var(--face)}#phone button:disabled{opacity:1;color:var(--dim);border-color:var(--line)}#phone button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}#phone button[aria-pressed=true]:disabled{background:var(--unlit);color:var(--bg)}
+#phone li button[data-h]{background:var(--red);border-color:var(--red);color:light-dark(#fff,#030304)}
+#phone .two,#phone .seg{gap:14px}#phone .big{font-size:28px;min-height:0;display:block}#phone .big small{display:inline}#phone .n,#phone dd,#phone li b{font-family:var(--num)}#phone .n b{font-size:22px}#phone .st{grid-template:auto auto/72px 1fr 72px;gap:0 14px}#phone .st>button{grid-row:1/3}#phone .st>:first-child{grid-column:2;grid-row:1;text-align:center;font-size:15px;color:var(--sub);align-self:end}#phone .st>output{grid-column:2;grid-row:2;align-self:start;font-size:24px;line-height:1.15}#phone .st>output br{display:none}#phone .st>:nth-child(2){grid-column:1}#phone .st>:nth-child(4){grid-column:3}
+#phone section{display:none}#phone[data-p=home] section:nth-of-type(5),#phone[data-p=dim] section:nth-of-type(5),#phone[data-p=trip] section:nth-of-type(1),#phone[data-p=fuel] section:nth-of-type(2),#phone[data-p=run] section:nth-of-type(3),#phone[data-p=cdi] section:nth-of-type(4),#phone[data-p=set] section:nth-of-type(6){display:grid}
+#phone[data-p=home] section:nth-of-type(5)>:nth-child(n+3),#phone[data-p=dim] section:nth-of-type(5)>:nth-child(-n+2),#phone summary{display:none}#phone details>div{margin:0;gap:12px}#phone:not([data-last]) [data-k=odof],#phone:not([data-last]) [data-k=clear]{display:none!important}#phone[data-p=set] [data-k=lock]:empty{display:none}#phone [data-k=msg],#phone [data-k=run]{font-size:15px;line-height:1.4;padding:8px 14px;margin:0 0 10px}#phone dl{gap:2px 16px;font-size:16px}#phone li{padding:7px 0;line-height:1.3}
+#menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}#menu button{padding:4px 2px;line-height:1.3}#menu small,#mbar small{display:block;font-size:14px;font-weight:400;color:var(--sub)}#mbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:auto;padding-top:10px}#mbar button{line-height:1.3}#phone li{grid-template-columns:1fr auto 84px}#phone li b{font-size:28px}#phone input{border-radius:4px;border-color:var(--unlit);background:var(--face)}
 </style></head><body>
-<header><h1>NS-1 CDI調整</h1><button id="conn">接続中…</button></header>
+<header><h1 hidden>NS-1 CDI調整</h1><button id="conn"><i id="lamp"></i><span><b id="cn">接続中…</b><small id="cs"></small></span><span id="ch">変更</span></button></header>
+<main id="vcon" hidden><h2 id="conT">CDIにつなぐ</h2><p id="conS" class="msg" data-c="a" role="status" style="margin:12px 0 0" hidden></p>
+<div class="col" style="margin-top:12px"><button id="cBle" class="big go"></button><div class="pair"><button id="cUsb" class="big"></button><button id="cSim" class="big">見本で試す<small>CDIなしで触れます</small></button></div></div><p class="s" id="connHelp" style="margin-top:14px"></p></main>
 <main id="vcdi">
-<div id="connbox" class="card" hidden><div class="col"><button id="cSim">模擬CDI</button><button id="cBle">Bluetooth</button><button id="cUsb">USB（PC）</button></div><p class="s" id="connHelp"></p></div>
-<div id="alert" class="msg" role="alert" hidden></div>
-<div class="card"><h2 id="title">カーブ</h2><p class="s" id="read" style="min-height:22px"></p><svg id="cur" role="img" aria-label="点火カーブ"></svg></div>
+<div role="alert"><button id="fb" hidden></button><div id="alert" class="msg" data-c="r" hidden></div></div><button id="re" class="big go" style="margin-bottom:10px" hidden>つなぎ直す</button>
+<div class="top"><h2 id="title">カーブ</h2><p class="read" id="read"></p></div><svg id="cur" class="curve" role="img" aria-label="点火カーブ"></svg>
 <div id="pre" class="abc"></div>
 <p class="s" id="note" role="status"></p>
-<div id="r1"><textarea id="paste" aria-label="変更を貼る欄" placeholder="ここに変更を貼る" hidden></textarea><button id="look" class="big">コピーした変更を貼る</button></div>
-<p id="pasteS" role="status"></p>
-<div id="r2" hidden><p id="chg"></p><p class="lb">保存する場所</p><div id="dst" class="abc"></div><p class="s" id="dstS"></p><div class="col"><button id="save" class="go big">保存して使う</button><button id="cancel" class="big">やめる</button></div></div>
-<div id="nav" class="nav"><button class="big" data-v="log">ログ</button><button class="big" data-v="met">メーター</button></div>
+<p id="pasteS" role="status"></p><button id="look" class="big">コピーした変更を貼る</button>
 </main>
-<main id="vlog" hidden><div class="bar"><button data-back>戻る</button><h2>走行ログ</h2></div>
-<p id="logS" role="status"></p><div id="rides" class="col"></div><button id="more" class="big" style="margin-top:16px" hidden>もっと前を見る</button></main>
+<main id="vflt" hidden><h2>CDIの異常</h2><ul id="flist" style="margin:8px 0 12px"></ul><button id="fback" class="big push">戻る</button></main>
+<main id="vput" hidden><h2>変更を貼る</h2><p class="s">このブラウザではボタンから読めないので、下の欄に貼ってください。貼ると、そのまま確認に進みます。</p>
+<textarea id="paste" class="fill" style="max-height:260px" aria-label="変更を貼る欄" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="NS1-CURVE A&#10;5000-6000 +0.5"></textarea><p id="putS" class="msg" data-c="a" role="alert" hidden></p>
+<div class="pair push" style="grid-auto-columns:auto;grid-template-columns:1fr 2.2fr"><button id="back2" class="big">やめる</button><button id="look2" class="big go">今のカーブと重ねて見る</button></div></main>
+<main id="vplan" hidden><div class="top"><h2 id="planT"></h2><p class="read" id="read2"></p></div><p class="s" id="planL"></p><svg id="cur2" class="curve" role="img" aria-label="今のカーブと新しいカーブ"></svg>
+<ul id="chg"></ul><p class="lb two"><span>保存先</span><span class="s" id="dstS"></span></p><div id="dst" class="abc"></div></main>
+<main id="vlog" hidden><h2>走行ログ</h2><p id="logS" role="status" style="margin:6px 0 14px"></p><button id="logC" class="big go" hidden>CDIにつなぐ</button><div id="rides" class="col"></div><button id="more" class="big" style="margin-top:14px" hidden>もっと前を見る</button></main>
 <main id="vride" hidden><div class="bar"><button data-back>戻る</button><h2 id="rT"></h2></div>
-<div id="rL" class="card"><p id="rP" role="status"></p><progress id="rB" max="1" value="0"></progress></div>
+<div id="rL"><p id="rP" role="status"></p><progress id="rB" max="1" value="0"></progress></div>
 <div id="rV" hidden><div class="kv" id="rK"></div>
-<div class="card"><p class="lb">回転数</p><p class="s" id="rR"></p><svg class="plot" id="p1" role="img" aria-label="回転数の移り変わり"></svg></div>
-<div class="card" id="c2"><p class="lb">速度（km/h）</p><svg class="plot" id="p2" role="img" aria-label="速度の移り変わり"></svg></div>
-<div class="card"><p class="lb">回転域ごとの時間（秒）</p><svg class="plot" id="p3" role="img" aria-label="回転域ごとの時間"></svg></div>
-<div class="card" id="rF"></div>
-<p id="rS" role="status"></p><div class="col"><button id="copy" class="big go">Claude用のまとめをコピー</button><button id="csv" class="big">全部をファイルに書き出す</button></div>
-<textarea id="sumT" aria-label="まとめ" readonly hidden style="margin-top:16px;min-height:220px"></textarea></div></main>
-<main id="vmet" hidden><div class="bar"><button data-back>戻る</button><h2>メーター</h2></div><p class="s" id="metS"></p><div id="phone"></div></main>
+<div class="col"><button id="copy" class="big go">Claude用のまとめをコピー</button><p id="rS" role="status" hidden></p><textarea id="sumT" aria-label="まとめ" readonly hidden style="margin:0;min-height:220px"></textarea><button id="csv" class="big" style="min-height:72px;font-size:17px">全部をファイルに書き出す</button></div>
+<section class="p" id="rF"></section>
+<section class="p"><p class="lb">回転数</p><p class="s" id="rR"></p><svg class="plot" id="p1" role="img" aria-label="回転数の移り変わり"></svg></section>
+<section class="p" id="c2"><p class="lb">速度（km/h）</p><svg class="plot" id="p2" role="img" aria-label="速度の移り変わり"></svg></section>
+<section class="p"><p class="lb">回転域ごとの時間（秒）</p><svg class="plot" id="p3" role="img" aria-label="回転域ごとの時間"></svg></section></div></main>
+<main id="vmet" hidden><h2 id="metT">メーター</h2><p id="metS" class="s" role="status" style="margin:4px 0 10px"></p><button id="metC" class="big go" hidden>CDIにつなぐ</button><div id="phone" data-p="home"></div><div id="menu"></div><div id="mbar" hidden><button id="mb">戻る</button><button id="mp">前へ</button><button id="mn"></button></div><style id="mpg"></style></main>
+<div id="act" class="dock" hidden><p id="planS" class="msg" data-c="r" role="alert" hidden></p><button id="cancel">やめる</button><button id="save" class="go"></button></div>
+<nav id="tabs" class="dock" aria-label="画面"><button data-v="cdi">カーブ</button><button data-v="log">ログ</button><button data-v="met">メーター</button></nav>
 <script>
 {
 const WASM='@@WASM@@';
@@ -61,7 +114,7 @@ const FAULT={1:'走行中にピックアップの信号が切れた',2:'点火�
 const ERR={1:'命令の形が違う',2:'カーブの番号が違う',3:'上限か下限を超えている',4:'隣との段差が急すぎる',5:'エンジンが動いているか、止まって2秒たっていない',6:'照合の値が合わない',7:'仮置きが消えている',8:'保存した後の読み返しが合わない',9:'前の保存がまだ終わっていない',10:'電圧が低い',11:'CDIが知らない命令'};
 const store={get(k){try{return JSON.parse(localStorage.getItem('ns1cdi.'+k))}catch{return null}},set(k,v){try{localStorage.setItem('ns1cdi.'+k,JSON.stringify(v))}catch{}}};
 const deg=v=>(v/10).toFixed(1);
-let ready=false, info=null, slots=[null,null,null], active=0, live=null, busy=false, link=null, kind='sim', lastRx=0, pos=null, stopAt=0, plan=null, dst=1, manual=false;   // manual = ボタンから貼れない時だけ欄を出す。plan = 貼った変更 {p:新しい31点, src:元, all:全部入れ替え}
+let ready=false, info=null, slots=[null,null,null], active=0, live=null, busy=false, link=null, kind='sim', lastRx=0, pos=null, stopAt=0, plan=null, dst=1;   // plan = 貼った変更 {p:新しい31点, src:元, all:全部入れ替え}
 
 // ---- 通信の決まり（PROTOCOL.md） ----
 const crc=b=>{let c=0xFFFF;for(const x of b){c^=x<<8;for(let i=0;i<8;i++)c=c&0x8000?(c<<1^0x1021)&0xFFFF:c<<1&0xFFFF}return c};
@@ -119,71 +172,137 @@ async function seed(){   // 模擬CDIだけ: 切り替えが見て分かるよ�
   for(const[i,p]of[[1,mk(r=>r>=4500&&r<=7000?10:r===4000||r===7500?5:0)],[2,mk(r=>r>=9000?-10:r>=8000?-5:0)]]){await ask('W',','+i+','+p.join(','));await ask('K',','+i+','+hash(p),4000,2);await readSlot(i)}
 }
 const NUS=n=>`6e40000${n}-b5a3-f393-e0a9-e50e24dcca9e`;
-async function bleLink(){
-  const dev=await navigator.bluetooth.requestDevice({filters:[{services:[NUS(1)]}]});
-  const g=await dev.gatt.connect(),s=await g.getPrimaryService(NUS(1)),rx=await s.getCharacteristic(NUS(2)),tx=await s.getCharacteristic(NUS(3)),td=new TextDecoder();
-  tx.addEventListener('characteristicvaluechanged',e=>feed(td.decode(e.target.value)));await tx.startNotifications();
-  const l={name:dev.name||'Bluetooth',send:inOrder(async t=>{const b=new TextEncoder().encode(t);for(let i=0;i<b.length;i+=20){const c=b.slice(i,i+20);await(rx.writeValueWithResponse?rx.writeValueWithResponse(c):rx.writeValue(c))}}),close(){dev.gatt.disconnect()}};
-  dev.addEventListener('gattserverdisconnected',()=>{if(link===l)lost()});return l;
+// つなぐ。同じ相手につなぎ直しても、前の接続の後始末で切ってしまわないように、合い札（tok）で前の分を黙らせる
+let tok=null,lastBle=null,conning=false;const late=(p,ms,m)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Error(m)),ms))]);
+async function bleLink(prev){
+  const dev=prev||await navigator.bluetooth.requestDevice({filters:[{services:[NUS(1)]}]}),me=tok={};stage('電波でつないでいます');
+  let g;try{g=await late(dev.gatt.connect(),12000,'電波が届きませんでした')}catch(e){try{dev.gatt.disconnect()}catch{}throw e}
+  const s=await g.getPrimaryService(NUS(1)),rx=await s.getCharacteristic(NUS(2)),tx=await s.getCharacteristic(NUS(3)),td=new TextDecoder();
+  tx.addEventListener('characteristicvaluechanged',e=>{if(tok===me)feed(td.decode(e.target.value))});await tx.startNotifications();
+  const l={dev,name:dev.name||'Bluetooth',send:inOrder(async t=>{const b=new TextEncoder().encode(t);for(let i=0;i<b.length;i+=20){const c=b.slice(i,i+20);await(rx.writeValueWithResponse?rx.writeValueWithResponse(c):rx.writeValue(c))}}),close(){dev.gatt.disconnect()}};
+  dev.addEventListener('gattserverdisconnected',()=>{if(tok===me&&link===l)lost()});lastBle=dev;return l;
 }
 async function usbLink(){
-  const p=await navigator.serial.requestPort();await p.open({baudRate:38400});await p.setSignals?.({dataTerminalReady:true});
+  const p=await navigator.serial.requestPort();if(link&&link.port===p){const o=link;link=null;await o.close()}
+  const me=tok={};await p.open({baudRate:38400});await p.setSignals?.({dataTerminalReady:true});
   const w=p.writable.getWriter(),r=p.readable.getReader(),td=new TextDecoder();
-  const l={name:'USB',send:t=>w.write(new TextEncoder().encode(t)),async close(){try{await r.cancel();w.releaseLock();await p.close()}catch{}}};
-  (async()=>{try{for(;;){const{value,done}=await r.read();if(done)break;if(link===l)feed(td.decode(value))}}catch{}r.releaseLock();if(link===l)lost()})();return l;
+  const l={port:p,name:'USB',send:t=>w.write(new TextEncoder().encode(t)),async close(){try{await r.cancel();w.releaseLock();await p.close()}catch{}}};
+  (async()=>{try{for(;;){const{value,done}=await r.read();if(done)break;if(tok===me)feed(td.decode(value))}}catch{}r.releaseLock();if(link===l)lost()})();return l;
 }
-function lost(){ready=false;hasLog=false;show('cdi');link=null;live=null;$('conn').textContent='つなぎ直す';say('CDIとの接続が切れました。CDIは保存済みのカーブで点火を続けます。');draw()}
-async function connect(k){
-  if(busy)return;const old=link;
-  ready=false;try{$('conn').textContent='接続中…';const l=await(k==='ble'?bleLink():k==='usb'?usbLink():simLink());if(old&&old!==l)old.close();link=l;kind=k;buf='';live=null;
-    await readAll();if(k==='sim')await seed();hasLog=await ask('LI',','+Math.floor(Date.now()/1000)).then(()=>true,()=>false);ready=true;$('conn').textContent=l.name;$('connbox').hidden=true;say('');was='';
-  }catch(e){if(e.name==='NotFoundError'){$('conn').textContent=link?link.name:'つなぐ';return}$('conn').textContent='つなぐ';say('つなげませんでした: '+e.message+'。')}
-  draw();
+let step='';const stage=t=>{step=t;strip()};
+function lost(){
+  ready=false;hasLog=hasMeter=false;link=null;live=null;fbits=0;
+  const m=busy?'書いている途中で切れました。つなぎ直して、カーブを確かめてください。':plan?'貼った変更は、まだ保存していません。':'';
+  if(!busy)plan=null;say('接続が切れました。CDIは保存済みのカーブで点火を続けます。'+(m?'\n'+m:''));
+  if(!(view==='ride'&&cur))show('cdi');strip();draw();   // 読み終わった走行を見ている時は、そのまま見られる
+}
+async function connect(k,again){
+  if(busy||conning)return;const old=link,kin=kind,ot=tok;conning=true;conErr('');
+  try{stage('相手を選んでください');buttons();const l=await(k==='ble'?bleLink(again?lastBle:null):k==='usb'?usbLink():simLink());
+    ready=false;stage('カーブを読んでいます');if(old&&old!==l&&!(l.dev&&old.dev===l.dev)&&old!==null&&link===old)old.close();link=l;kind=k;buf='';live=null;hasMeter=false;if(k==='sim')tok=null;
+    await readAll();if(k==='sim')await seed();hasLog=await ask('LI',','+Math.floor(Date.now()/1000)).then(()=>true,()=>false);ready=true;conning=false;say('');fault(0);$('pasteS').textContent='';sweep=true;if(view==='con')show('cdi')
+  }catch(e){conning=false;if(link===old&&old){tok=ot;if(old.dev&&!old.dev.gatt.connected)lost()}
+    if(e.name==='NotFoundError'&&!again){strip();buttons();return}                    // 選ばずに閉じただけ。前の接続はそのまま
+    if(link&&!ready){const l=link;link=null;live=null;kind=kin;try{l.close()}catch{}}
+    show('con');conErr('つなげませんでした。'+(/[ぁ-んァ-ヶ一-龥]/.test(e.message)?e.message+'。':'相手から返事がありませんでした。')+(k==='ble'?'\n・キーがONか\n・スマホのBluetoothがONか\n・ほかのスマホやPCがつないだままでないか':k==='usb'?'\n・ケーブルが奥まで入っているか\n・ほかの画面や道具が同じUSBを使っていないか':'')+(/[ぁ-んァ-ヶ一-龥]/.test(e.message)?'':'\n（理由: '+e.message+'）'))}
+  strip();draw();buttons();
 }
 const hasBle=!!navigator.bluetooth,hasUsb='serial'in navigator,framed=(()=>{try{return window.top!==window}catch{return true}})();
-$('cBle').disabled=framed||!hasBle;$('cUsb').disabled=framed||!hasUsb;
-$('connHelp').textContent=framed?'別のページの枠の中では、BluetoothにもUSBにもつなげません。ここでは模擬CDIで試せます。':hasBle||hasUsb?'CDIの電源を入れてから選んでください。':'このブラウザはBluetoothに対応していません。iPhoneなら、Bluefyというブラウザアプリか、Safariの拡張機能beacioを使います。';
-$('conn').onclick=()=>{$('connbox').hidden=!$('connbox').hidden};
+{const b=$('cBle'),u=$('cUsb');b.innerHTML='Bluetooth<small>'+(framed?'この画面からは使えません':hasBle?'CDIの電源を入れてから押してください':'このブラウザは対応していません')+'</small>';u.innerHTML='USB<small>'+(framed?'ここでは使えません':'PCにケーブルで')+'</small>';u.hidden=!hasUsb;$('cSim').classList.toggle('go',framed||!hasBle&&!hasUsb)}
+$('connHelp').textContent=framed?'別のページの枠の中では、見本だけ試せます。':hasBle||hasUsb?'':'iPhoneなら、Bluefyというブラウザアプリか、Safariの拡張機能beacioを使うとつなげます。';
+$('conn').onclick=()=>{if(busy||conning||plan)return;if(view==='con'){if(link||slots[0])show('cdi')}else{conErr('');show('con')}};
 $('cSim').onclick=()=>connect('sim');$('cBle').onclick=()=>connect('ble');$('cUsb').onclick=()=>connect('usb');
-function say(t){$('alert').textContent=t;$('alert').hidden=!t}
+$('re').onclick=()=>{if(kind==='ble'&&lastBle)connect('ble',true);else show('con')};$('logC').onclick=$('metC').onclick=()=>{conErr('');show('con')};
+function conErr(t){$('conS').textContent=t;$('conS').hidden=!t}
+// 知らせは2つ: 操作や接続の結果（say）と、CDIが送ってくる異常（fault）。片方が消えても、もう片方は残す
+const HOTF=16|128|256|1024;   // 点火か充電が止まっている異常
+const PLUG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.5 0h3v3h-3zM9.3 3.8h5.4l1 5.2H8.300zM6 9.900h12v4H6zM8.700 14.800h6.600v4.200H8.700z"/><path d="M12 19v1.600M9.500 19v4H13" fill="none" stroke="currentColor" stroke-width="1.600"/></svg>';
+let sayMsg='',fbits=0;
+const FS={1:'信号切れ',2:'ノイズ',4:'保存データの破損',8:'カーブの破損',16:'電圧不足で点火停止',32:'再起動',64:'点火の遅れ',128:'過電圧で昇圧停止',256:'停止入力',512:'D7のパルスなし',1024:'SCRが切れない'};
+function say(t){sayMsg=t;alerts()}
+const fkeys=()=>Object.keys(FAULT).filter(k=>fbits&k).sort((a,b)=>!!(b&HOTF)-!!(a&HOTF)||a-b);   // 点火が止まる異常を先に
+function fault(f){if(f!==fbits){fbits=f;alerts()}}
+function alerts(){                // 異常が1つなら文で、2つ以上なら短い名前で。押すと全部の文を出す
+  const k=fkeys(),b=$('fb');b.hidden=!k.length;b.dataset.c=fbits&HOTF?'r':'a';
+  b.innerHTML=!k.length?'':PLUG+`<span>${k.length<2?FAULT[k[0]]:k.slice(0,3).map(q=>FS[q]).join('、')+(k.length>3?`、ほか${k.length-3}つ`:'')}</span><small>詳細</small>`;
+  $('flist').innerHTML=k.length?k.map(q=>`<li>${FAULT[q]}</li>`).join(''):'<li>今は、異常はありません。</li>';$('flist').classList.toggle('many',k.length>5);
+  $('alert').hidden=!sayMsg;$('alert').textContent=sayMsg;told()}
+const told=()=>$('vcdi').classList.toggle('told',!!(fbits||sayMsg||$('pasteS').textContent));
+$('fb').onclick=()=>show('flt');$('fback').onclick=()=>show('cdi');
 
 // ---- 表示 ----
-let was='',faultOn=false;
+let sweep=false,drawAt=0;
+function strip(){             // 一番上の帯。つながっているか、エンジンが回っているか、異常があるか
+  let c='',n,s;
+  if(conning){c='a';n='つないでいます';s=step}
+  else if(!link){n='CDIにつながっていません';s=view==='con'?'下から選んでください':'押すと、つなぐ画面が開きます'}
+  else{n=kind==='sim'?'見本（模擬CDI）':link.name;
+    if(!live){c='a';s='CDIからの知らせを待っています'}
+    else{const f=live.fault&~32;c=f&HOTF?'r':f?'a':'g';s=(f?'異常あり、':'')+(live.rpm>0?`${(Math.round(live.rpm/10)*10).toLocaleString()}回転`:f?'停止':'エンジン停止')+`、電池 ${(live.bat/1000).toFixed(1)}V`}}
+  const L=$('lamp');c?L.dataset.c=c:delete L.dataset.c;if($('cn').textContent!==n)$('cn').textContent=n;if($('cs').textContent!==s)$('cs').textContent=s;$('ch').textContent=conning||plan?'':view==='con'?(link||slots[0]?'閉じる':''):link?'変更':'つなぐ';
+}
+let was='';
 function onLive(){
   if(live.rpm>0)stopAt=0;else if(!stopAt)stopAt=performance.now();
-  if(!busy&&live.slot!==active&&slots[live.slot]){active=live.slot;draw()}      // ハンドルのボタンで切り替わった時
-  const f=live.fault&~32;if(f){say('CDIからの知らせ: '+Object.keys(FAULT).filter(k=>f&k).map(k=>FAULT[k]).join('、')+'。');faultOn=true}else if(faultOn){say('');faultOn=false}
-  const k=[live.rpm>0,busy].join();if(k!==was){was=k;buttons()}
+  if(!busy&&live.slot!==active&&slots[live.slot]){active=live.slot;draw()}
+  fault(live.fault&~32);
+  const k=[live.rpm>0,busy].join(),now=performance.now();if(k!==was){was=k;draw()}else if(now-drawAt>150){strip();if(live.rpm>0&&view==='cdi')draw();drawAt=now}
 }
-setInterval(()=>{if(live&&performance.now()-lastRx>1500){live=null;was='';buttons()}},500);
+setInterval(()=>{if(live&&performance.now()-lastRx>1500){live=null;was='';strip();draw()}},500);
 const S=(t,a,x='')=>`<${t} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(' ')}>${x}</${t}>`;
+const T=(p,o)=>{const g=[];p.forEach((v,i)=>{const d=v-o[i],l=g[g.length-1];if(d)l&&l.b===i-1&&l.d===d?l.b=i:g.push({a:i,b:i,d})});return g};   // 同じだけ動いた続きを1つにまとめる
+function gist(p,o){             // 切り替えると何が変わるか。一番大きく動く所の、同じ向きの続き
+  let m=0;p.forEach((v,i)=>{if(Math.abs(v-o[i])>Math.abs(p[m]-o[m]))m=i});const d=p[m]-o[m];if(!d)return NAME[active]+'と同じ';
+  let a=m,b=m;const same=i=>i>=0&&i<N&&(p[i]-o[i])*d>0;while(same(a-1))a--;while(same(b+1))b++;const more=p.some((v,i)=>v!==o[i]&&(i<a||i>b));
+  return`${a/2}${b>a?'〜'+b/2:''}千${more?'ほか':''}<br>${sgn(d)}度`}
+let want=-1;
 function buttons(){
-  const run=live&&live.rpm>0;
-  $('pre').innerHTML=slots.map((p,i)=>p?`<button data-u="${i}" aria-pressed="${i===active}" ${i===active||busy||!ready||!live||run?'disabled':''}><b>${NAME[i]}</b><span>${i===active?'使用中':'最大'+deg(Math.max(...p))+'度'}</span></button>`:'').join('');
-  const can=ready&&live&&!run&&!busy;$('save').disabled=!can;$('look').disabled=!ready||busy;$('look').textContent=manual?'今のカーブと重ねて見る':'コピーした変更を貼る';$('paste').hidden=!manual;
-  $('dst').innerHTML=NAME.map((n,i)=>`<button data-u="${i}" aria-pressed="${i===dst}" ${busy?'disabled':''}><b>${n}</b><span>${i===active?'使用中':i===dst?'ここに保存':''}</span></button>`).join('');$('dstS').textContent=`${NAME[dst]}の今の中身は消えます。`;
-  $('cancel').disabled=busy;$('save').textContent=run?'エンジンを止めると保存できます':'保存して使う';
-  $('note').textContent=busy?'CDIに書いています…':!link||!live||!ready?'CDIにつながると選べます。':run?'エンジンを止めると切り替えられます。':kind==='sim'?'模擬CDIの見本カーブです。NS-1の実際の値じゃないです。':'';
+  const run=live&&live.rpm>0,on=ready&&!!link;
+  $('pre').innerHTML=slots.map((p,i)=>p?`<button data-u="${i}" aria-pressed="${on&&i===active}" class="${busy&&i===want?'wait':''}" ${i===active||busy||!ready||!live||run?'disabled':''}><b>${NAME[i]}</b><span>${busy&&i===want?'切り替え中':i===active?(on?'使用中':'最後に使用'):gist(p,slots[active])}</span></button>`:'').join('');
+  const can=ready&&live&&!run&&!busy;$('save').disabled=!can;$('look').disabled=!ready||busy;$('look').hidden=!link;$('re').hidden=!!link||conning;$('re').textContent=slots[0]?'つなぎ直す':'CDIにつなぐ';
+  for(const[id,ok]of[['cBle',hasBle&&!framed],['cUsb',hasUsb&&!framed],['cSim',1]])$(id).disabled=conning||!ok;
+  $('dst').innerHTML=NAME.map((n,i)=>`<button data-u="${i}" aria-pressed="${i===dst}" ${busy?'disabled':''}><b>${n}</b><span>${i===dst?'ここに保存':i===active?'使用中':'　'}</span></button>`).join('');$('dstS').textContent=`${NAME[dst]}の今の中身は消えます。`;
+  $('cancel').disabled=busy;$('save').textContent=busy?'CDIに書いています…':run?'エンジンを止めると保存できます':!live?'CDIの返事を待っています':NAME[dst]+'に保存して使う';
+  $('note').textContent=!link?'つなぎ直すと選べます。':run?'エンジンを止めると切り替えられます。':on?(kind==='sim'?'見本の値です。':'')+`小さい数字は、今の${NAME[active]}との差です。`:'';$('note').hidden=!slots[0]||!!$('pasteS').textContent;told();
 }
-function draw(){
-  buttons();const p=slots[active],el=$('cur'),w=el.clientWidth;if(!p||!w)return;
-  const H=260,L=32,B=26,T=18,x1=w-8,hi=Math.max(info.max,...p,...(plan?plan.p:[])),X=i=>L+(x1-L)*i/(N-1),Y=v=>H-B-(H-B-T)*v/(hi+10);let h='';
-  for(let v=0;v<=hi;v+=50)h+=S('line',{x1:L,x2:x1,y1:Y(v),y2:Y(v),stroke:'var(--line)'})+S('text',{x:L-6,y:Y(v)+5,'text-anchor':'end','font-size':15,fill:'var(--sub)'},v/10);
-  for(let i=0;i<N;i+=w>520?2:6)h+=S('text',{x:X(i),y:H-5,'text-anchor':i?i===N-1?'end':'middle':'start','font-size':15,fill:'var(--sub)'},i/2);
-  const D=q=>'M'+q.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('L'),q=plan?plan.p:p,o=plan?slots[plan.src]:null;
-  h+=S('path',{d:D(q),fill:'none',stroke:'var(--hot)','stroke-width':4,'stroke-linejoin':'round','stroke-linecap':'round'});
-  if(o){h+=S('path',{d:D(o),fill:'none',stroke:'var(--ink)','stroke-width':2,'stroke-dasharray':'5 4'});q.forEach((v,i)=>{if(v!==o[i])h+=S('circle',{cx:X(i),cy:Y(v),r:5,fill:'var(--hot)'})})}
-  if(pos!=null)h+=S('line',{x1:X(pos),x2:X(pos),y1:T,y2:H-B,stroke:'var(--ink)','stroke-width':1.5})+S('circle',{cx:X(pos),cy:Y(q[pos]),r:7,fill:'var(--hot)',stroke:'var(--card)','stroke-width':2.5});
+// カーブの図。メーターと同じで、エンジンが回っている間は、0から今の回転数までが光る
+function plot(el,q,o,at,rest,dark){
+  const w=el.clientWidth,H=el.clientHeight;if(!w||H<64){el.innerHTML='';return}
+  const all=[q,o,...rest].filter(Boolean).flat(),lo=Math.max(0,Math.min(...all)-(o?9:16)),hi=Math.max(...all)+(o?3:12),L=36,B=30,Tp=o?24:8,x1=w-14,X=i=>L+(x1-L)*i/(N-1),Y=v=>H-B-(H-B-Tp)*(v-lo)/(hi-lo);let h='';
+  const run=!o&&live&&live.rpm>0,ri=run?Math.min(N-1,live.rpm/STEP):N-1,lit=i=>!dark&&i<=ri+.01;
+  for(let v=Math.ceil(lo/50)*50;v<=hi;v+=50)h+=S('line',{x1:L,x2:x1,y1:Y(v),y2:Y(v),stroke:'var(--line)'})+S('text',{x:L-8,y:Y(v)+5,'text-anchor':'end','font-size':15,fill:'var(--sub)'},v/10+'°');
+  for(let i=0;i<N;i+=2){const M=i%10===0;h+=S('line',{x1:X(i),x2:X(i),y1:H-B,y2:H-B+(M?9:5),stroke:lit(i)?'var(--ink)':'var(--unlit)','stroke-width':M?3:1.5})+(M?S('text',{x:X(i),y:H-3,'text-anchor':'middle','font-size':18,fill:lit(i)?'var(--ink)':'var(--unlit)'},i/2):'')}
+  h+=S('text',{x:X(25),y:H-5,'text-anchor':'middle','font-size':13,fill:'var(--sub)'},'千回転');
+  const D=p=>'M'+p.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('L'),P=(p,c,sw,x={})=>S('path',{d:D(p),fill:'none',stroke:c,'stroke-width':sw,'stroke-linejoin':'round','stroke-linecap':'round',...x});
+  for(const r of rest)h+=P(r,'var(--unlit)',2);
+  if(o)for(let i=0;i<N-1;i++){const a=q[i]-o[i],b=q[i+1]-o[i+1];if(a||b)h+=S('path',{d:`M${X(i)} ${Y(o[i])}L${X(i+1)} ${Y(o[i+1])}L${X(i+1)} ${Y(q[i+1])}L${X(i)} ${Y(q[i])}Z`,fill:a+b>0?'var(--amber)':'var(--blue)','fill-opacity':.8})}
+  
+  const sw=sweep&&!o&&!run;if(sweep&&!o)sweep=false;
+  if(!lit(0)||run)h+=P(q,'var(--unlit)',4);
+  if(lit(0)){const c=run?{'clip-path':'inset(0)'}:{};h+=(run?`<clipPath id="lit"><rect x="0" y="0" width="${X(ri).toFixed(1)}" height="${H}"/></clipPath>`:'')+S('g',run?{'clip-path':'url(#lit)'}:{},(o?P(o,'var(--sub)',2,{'stroke-dasharray':'5 5'}):P(q,'var(--glow)',11))+P(q,'var(--ink)',o?2.5:4,sw?{pathLength:1,class:'sweep'}:{}))}
+  if(run)h+=S('line',{x1:X(ri),x2:X(ri),y1:Tp,y2:H-B,stroke:'var(--ink)','stroke-width':2.5});
+  if(o)for(const g of T(q,o))if(!plan.all&&(g.b-g.a>1||T(q,o).length<5)){const m=(g.a+g.b)/2,f=Math.round(m),up=g.d>0;h+=S('text',{x:X(m),y:up?Math.min(Y(q[f]),Y(o[f]))-9:Math.max(Y(q[f]),Y(o[f]))+20,'text-anchor':'middle','font-size':17,fill:up?'var(--amber)':'var(--blue)'},sgn(g.d))}
+  if(at!=null&&!run)h+=S('line',{x1:X(at),x2:X(at),y1:Tp,y2:H-B,stroke:'var(--sub)','stroke-width':1.5})+S('circle',{cx:X(at),cy:Y(q[at]),r:7,fill:'var(--ink)',stroke:'var(--bg)','stroke-width':3});
   el.innerHTML=h;el._i=px=>Math.max(0,Math.min(N-1,Math.round((px-L)/(x1-L)*(N-1))));
-  $('title').textContent=plan?NAME[plan.src]+'からの変更':'カーブ'+NAME[active];$('read').textContent=pos!=null?`${(pos*STEP).toLocaleString()}回転で ${o&&o[pos]!==q[pos]?deg(o[pos])+'度 → ':''}${deg(q[pos])}度`:plan?`実線が新しいカーブ、点線が今の${NAME[plan.src]}`:'縦は点火時期（上死点前の度）、横は千回転';$('pre').hidden=!!plan;$('r1').hidden=!!plan;$('r2').hidden=!plan;
 }
-{const el=$('cur');let on=false;const mv=e=>{if(on&&el._i){pos=el._i(e.clientX-el.getBoundingClientRect().left);draw()}};el.onpointerdown=e=>{on=true;el.setPointerCapture(e.pointerId);mv(e)};el.onpointermove=mv;el.onpointerup=el.onpointercancel=()=>{on=false}}
+const read=(el,k,v)=>{el.innerHTML=`<span>${k}</span><b class="num">${v}</b><small>度</small>`},rr=(a,b)=>(a*STEP).toLocaleString()+(b>a?'〜'+(b*STEP).toLocaleString():'')+'回転';
+function draw(){
+  buttons();strip();const p=slots[active];$('vcdi').classList.toggle('none',!p);if(!p)return;
+  $('title').innerHTML=`カーブ<b class="num"${link?'':' style="color:var(--unlit)"'}>${NAME[active]}</b>`;
+  if(live&&live.rpm>0&&live.rpm<500)read($('read'),'始動中',deg(live.adv));else if(live&&live.rpm>0)read($('read'),(Math.round(live.rpm/10)*10).toLocaleString()+'回転で',deg(live.adv));
+  else if(pos!=null&&!plan)read($('read'),rr(pos,pos)+'で',deg(p[pos]));
+  else{const m=Math.max(...p),a=p.indexOf(m);let b=a;while(p[b+1]===m)b++;read($('read'),'最大 '+rr(a,b),deg(m))}
+  if(view==='cdi')plot($('cur'),p,null,pos,slots.filter((q,i)=>q&&i!==active),!link);
+  if(plan){const o=slots[plan.src],q=plan.p;$('planT').textContent=NAME[plan.src]+'からの変更';$('planL').textContent=`実線が新しいカーブ、点線が今の${NAME[plan.src]}です。`;
+    if(pos!=null)read($('read2'),rr(pos,pos)+'で',(o[pos]!==q[pos]?deg(o[pos])+' から ':'')+deg(q[pos]));else $('read2').innerHTML='';if(view==='plan')plot($('cur2'),q,o,pos,[],false)}
+}
+for(const id of['cur','cur2']){const el=$(id);let on=false;const mv=e=>{if(on&&el._i){pos=el._i(e.clientX-el.getBoundingClientRect().left);draw()}};el.onpointerdown=e=>{on=true;try{el.setPointerCapture(e.pointerId)}catch{}mv(e)};el.onpointermove=mv;el.onpointerup=el.onpointercancel=()=>{on=false}}
 $('pre').onclick=async e=>{
-  const b=e.target.closest('button');if(!b||busy)return;const u=+b.dataset.u;busy=true;say('');buttons();
+  const b=e.target.closest('button');if(!b||busy||b.disabled)return;const u=want=+b.dataset.u;busy=true;say('');$('pasteS').textContent='';buttons();
   try{const left=2300-(performance.now()-stopAt);if(left>0)await new Promise(r=>setTimeout(r,left));   // CDIは止まって2秒たつまで受け付けない
-    await readSlot(u);await ask('S',','+u,2500);const f=await ask('I');if(+f[12]!==u)throw Error('CDIの返事が違う');active=u}
-  catch(x){say('切り替えできませんでした: '+x.message+'。')}
-  busy=false;draw();
+    await readSlot(u);await ask('S',','+u,2500);const f=await ask('I');if(+f[12]!==u)throw Error('CDIの返事が違う');active=u;pos=null;sweep=true}
+  catch(x){if(link)say(`${NAME[u]}に切り替えできませんでした: ${x.message}。今も${NAME[active]}のままです。`)}
+  busy=false;want=-1;draw();
 };
 // ---- 貼った変更 ----
 const sgn=v=>(v>0?'+':'-')+(Math.abs(v)/10).toFixed(1);
@@ -194,53 +313,84 @@ function parse(t){
   const src=w?NAME.indexOf(w):active,o=slots[src],p=o.slice(),bs=/base\s*=\s*([0-9A-F]{4})/i.exec(body);
   if(bs&&bs[1].toUpperCase()!==hash(o))throw Error(`今の${NAME[src]}とは違うカーブに対する変更です`);
   let n=0;for(const l of body.split('\n')){const m=/^\s*[-*・]?\s*(\d{1,5})\s*(?:[-~]\s*(\d{1,5}))?\s*(?:回転|rpm)?\s*:?\s*([+-]\d+(?:\.\d+)?)\s*(?:度|°)?\s*$/i.exec(l);if(!m)continue;n++;const a=+m[1],b=+(m[2]||m[1]);for(let i=0;i<N;i++)if(i*STEP>=Math.min(a,b)&&i*STEP<=Math.max(a,b))p[i]+=Math.round(m[3]*10)}
-  if(!n)throw Error('変更の行（例: 5000-6000 +0.5）が見つかりません');
+  if(!n)throw Error('変更の行がありません。Claudeの返事の、NS1-CURVEの囲みをコピーしてください');
   const far=p.findIndex((v,i)=>Math.abs(v-o[i])>10);if(far>=0)throw Error(`${far*STEP}回転が1.0度を超えて動くので止めました`);
   if(p.every((v,i)=>v===o[i]))throw Error('カーブが変わらない内容です');
   return check({p,src});
 }
 function check(x){x.p.forEach((v,i)=>{if(v<info.min||v>info.max)throw Error(`${i*STEP}回転の${deg(v)}度は、CDIの範囲（${deg(info.min)}〜${deg(info.max)}度）の外です`);if(i&&Math.abs(v-x.p[i-1])>info.slope)throw Error(`${(i-1)*STEP}〜${i*STEP}回転の段差が急すぎます`)});return x}
 $('look').onclick=async()=>{
-  if(!manual){$('pasteS').textContent='';try{$('paste').value=await navigator.clipboard.readText()}catch{manual=true;$('pasteS').textContent='このブラウザではボタンから貼れないので、上の欄に貼ってください。';buttons();$('paste').focus();return}}
-  look()};
-$('paste').addEventListener('paste',()=>setTimeout(look,0));      // 欄に貼った時は、もう1回押さなくても重ねて見せる
+  if(!ready||busy)return;$('pasteS').textContent='';say('');buttons();let t;try{t=await navigator.clipboard.readText()}catch{put('');show('put');$('paste').focus();return}
+  look(t,m=>{$('pasteS').dataset.c='a';$('pasteS').textContent=m;buttons()})};
+const put=m=>{$('putS').textContent=m;$('putS').hidden=!m};
+$('look2').onclick=()=>look($('paste').value,put);$('back2').onclick=()=>{$('paste').value='';show('cdi')};
+$('paste').addEventListener('paste',()=>setTimeout(()=>look($('paste').value,put),0));      // 欄に貼った時は、もう1回押さなくても重ねて見せる
 $('dst').onclick=e=>{const b=e.target.closest('button');if(b&&!busy){dst=+b.dataset.u;buttons()}};
-function look(){if(!ready||busy||plan)return;try{plan=parse($('paste').value)}catch(e){$('pasteS').textContent=e.message+'。';return}
-  $('paste').blur();
-  $('pasteS').textContent='';pos=null;const o=slots[plan.src],g=[];plan.p.forEach((v,i)=>{const d=v-o[i],l=g[g.length-1];if(d)l&&l.b===i-1&&l.d===d?l.b=i:g.push({a:i,b:i,d})});
-  $('chg').textContent=plan.all?'31点を全部入れ替えます。1.0度の制限は外れています。':g.map(q=>`${(q.a*STEP).toLocaleString()}${q.b>q.a?'〜'+(q.b*STEP).toLocaleString():''}回転 ${sgn(q.d)}度`).join('\n');
+function look(t,ng){if(!ready||busy||plan)return;if(!t.trim()){ng('まだ何もコピーされていません。Claudeの返事にある「NS1-CURVE」の囲みをコピーしてください。');return}
+  try{plan=parse(t)}catch(e){ng(e.message+'。');return}
+  put('');$('paste').blur();pos=null;const o=slots[plan.src];
+  const G=T(plan.p,o),many=!plan.all&&G.length>2;$('chg').className=many?'many':'';
+  $('chg').innerHTML=plan.all?'<li>31点を全部入れ替えます。1.0度の制限は外れています。</li>':G.map(q=>`<li><span>${many?rr(q.a,q.b).replace('回転',''):rr(q.a,q.b)}</span> <b class="num ${q.d>0?'up':'dn'}">${sgn(q.d)}度</b></li>`).join('');
   dst=[1,2,0].map(k=>(plan.src+k)%3).find(i=>i!==active&&i!==plan.src);
-  draw();window.scrollTo({top:0})}
-$('cancel').onclick=()=>{plan=null;pos=null;draw()};
+  planErr('');show('plan')}
+function planErr(t){$('planS').textContent=t;$('planS').hidden=!t}
+$('cancel').onclick=()=>{plan=null;pos=null;show('cdi')};
 $('save').onclick=async()=>{
-  if(!plan||busy)return;const x=plan,d=dst,o=hash(slots[x.src]);busy=true;say('');buttons();
+  if(!plan||busy)return;const x=plan,d=dst,o=hash(slots[x.src]);busy=true;planErr('');say('');buttons();let ok=false;
   try{const left=2300-(performance.now()-stopAt);if(left>0)await new Promise(r=>setTimeout(r,left));
     if(hash(await readSlot(x.src))!==o)throw Error('CDIの中のカーブが変わっていました。もう一度重ねて見てください');
     if((await ask('W',','+d+','+x.p.join(',')))[2]!==hash(x.p))throw Error('送った中身が途中で変わりました');
     try{await ask('K',','+d+','+hash(x.p),4000,2)}catch(e){if(e.code!==7)throw e}      // 返事だけ届かなかった時は、次の読み返しで分かる
     if((await readSlot(d)).some((v,i)=>v!==x.p[i]))throw Error('保存されたカーブが違います');
     if(d!==active){await ask('S',','+d,2500);if(+(await ask('I'))[12]!==d)throw Error('保存はできましたが、切り替えができませんでした');active=d}
-    plan=null;pos=null;$('paste').value='';$('pasteS').textContent=`${NAME[d]}に保存して、使い始めました。`}
-  catch(e){say('書き換えを止めました: '+e.message+'。');try{await readAll()}catch{}}
-  busy=false;draw();window.scrollTo({top:0});
+    ok=true}
+  catch(e){if(link){planErr('書き換えを止めました: '+e.message+'。');try{await readAll()}catch{}}}
+  busy=false;
+  if(ok){plan=null;pos=null;$('paste').value='';sweep=true;$('pasteS').dataset.c='g';$('pasteS').textContent=`${NAME[d]}に保存して、使い始めました。`;show('cdi')}
+  else if(!link){plan=null;show('cdi')}else draw();
 };
 /*@@PHONE@@*/
-// ---- 画面の切り替え。最初はカーブとA/B/Cと貼り付けだけ。ログとメーターは下のボタンから ----
-let view='cdi',phone=null;
-function show(v){if(phone&&view==='met'&&v!=='met')phone.close();view=v;for(const k of['cdi','log','ride','met'])$('v'+k).hidden=k!==v;window.scrollTo({top:0});if(v==='cdi')draw()}
-$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;show(v);if(v==='log')listRides(true);else openMeter()};
-for(const b of document.querySelectorAll('[data-back]'))b.onclick=()=>{stopRead=true;show(view==='ride'?'log':'cdi')};
+// ---- 画面の切り替え。ふだんは下の3つ（カーブ、ログ、メーター）。つなぐ、貼る、確認は、用がある時だけ ----
+let view='cdi',phone=null,rideTok=0;const TAB={cdi:'cdi',log:'log',ride:'log',met:'met'};
+function show(v){
+  if(phone&&view==='met'&&v!=='met')phone.close();if(view==='ride'&&v!=='ride')rideTok++;view=v;
+  for(const k of['con','cdi','flt','put','plan','log','ride','met'])$('v'+k).hidden=k!==v;
+  $('act').hidden=v!=='plan';$('tabs').hidden=!TAB[v];document.body.classList.toggle('plan',v==='plan');for(const b of $('tabs').children)b.dataset.v===TAB[v]?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+  $('v'+v).scrollTop=0;draw()}
+// キーボードが出ている間は、見えている高さに合わせる
+if(window.visualViewport)visualViewport.onresize=()=>{const h=visualViewport.height,k=view==='put'&&innerHeight-h>120;document.body.classList.toggle('kb',k);document.body.style.height=k?h+'px':'';if(k)window.scrollTo(0,0)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;show(v);if(v==='log')listRides(true);else if(v==='met')openMeter()};
+document.querySelector('[data-back]').onclick=()=>show('log');
+let metAt=0;
+const PANE={dim:'明るさ',trip:'距離',fuel:'給油',run:'0-100',cdi:'CDI',set:'設定'};let pane='home',pg=0;
 function openMeter(){
-  phone=phone||NS1Phone($('phone'),t=>link?link.send(t):Promise.reject(Error('つながっていない')));
-  $('metS').textContent=!link?'先に、前の画面の右上からつないでください。':kind==='sim'?'模擬のメーターです。数字は見本です。':kind==='usb'?'メーターは、XIAO（橋渡し）につながっている時だけ使えます。':'';if(link)phone.open();
+  phone=phone||NS1Phone($('phone'),t=>link?link.send(t):Promise.reject(Error('つながっていない')));$('phone').querySelector('details').open=true;
+  $('menu').innerHTML=Object.entries(PANE).map(([k,n])=>`<button data-p="${k}">${n}<small></small></button>`).join('');
+  metAt=performance.now();goPane('home');if(link&&hasMeter)phone.open();
 }
+const has=()=>!!link&&hasMeter;
+function metView(){             // メーターがいない時は、使えないボタンを並べずに、何が足りないかだけ書く
+  const ok=has();$('metC').hidden=!!link;$('phone').hidden=!ok;$('menu').hidden=!ok||pane!=='home';$('mbar').hidden=!ok||pane==='home';$('metT').hidden=ok&&pane!=='set';$('metT').textContent=ok&&pane==='set'?'設定':'メーター';if(ok&&pane==='home')$('metT').hidden=true;
+  $('metS').hidden=ok;$('metS').textContent=!link?'CDIにつながると、その先のメーターも操作できます。':performance.now()-metAt<4000?'メーターを探しています…':kind==='usb'?'メーターは、XIAOにつながっている時だけ使えます。':'メーターから返事がありません。メーターを付けていない時は、この画面は使いません。付けている時は、メーターの電源と、CDIとの線を確かめてください。';
+  if(ok){const q=k=>$('phone').querySelector(`[data-k=${k}]`),t=k=>q(k).textContent,S={dim:q('dim').querySelector('[aria-pressed=true]')?.textContent,trip:t('trip')+' km',fuel:'あと'+t('left')+' km',run:q('list').querySelector('.best b')?.textContent||'記録なし',cdi:live?(live.fault&~32?'異常あり':live.rpm>0?'運転中':'停止'):'--',set:''};for(const b of $('menu').children){const v=S[b.dataset.p]||'　',e=b.lastChild;if(e.textContent!==v)e.textContent=v}pages()}
+}
+function goPane(p){pane=p;pg=0;$('phone').dataset.p=p;$('vmet').scrollTop=0;metView()}
+function pages(){               // 0-100の記録と設定は、入る数だけ出して「前へ」「次へ」でめくる
+  const ph=$('phone'),isRun=pane==='run',isSet=pane==='set',n=isRun?ph.querySelectorAll('[data-k=list] li').length:isSet?ph.querySelectorAll('[data-k=set] .st').length:0,clr=ph.querySelector('[data-k=clear]'),tail=isSet?2:isRun&&!clr.hidden?1:0;let per=n||1;   // tail = 最後のページに置く物（オド合わせ、全部消す）が、何個分の高さか
+  if(isRun||isSet){const m=$('vmet'),free=m.clientHeight-parseFloat(getComputedStyle(m).paddingTop)*2-$('mbar').offsetHeight-(isSet?$('metT').offsetHeight+10:0)-[...ph.children].filter(e=>e.matches('.msg,[data-k=run]')).reduce((a,e)=>a+(e.hidden?0:e.offsetHeight+10),0)-(isRun?24+10+ph.querySelector('[data-k=runs]').offsetHeight+10:0);per=Math.max(1,Math.floor((free+(isSet?12:0))/(isSet?88:87)))}
+  const last=Math.max(1,Math.ceil(n/per)+((n%per||per)+tail>per&&n?1:0));pg=Math.max(0,Math.min(pg,last-1));
+  const a=pg*per+1,z=a+per-1,sel=isRun?'#phone [data-k=list] li':'#phone [data-k=set] .st';const css=isRun||isSet?`${sel}:nth-child(-n+${a-1}),${sel}:nth-child(n+${z+1}){display:none}`:'';if($('mpg').textContent!==css)$('mpg').textContent=css;
+  pg===last-1?ph.dataset.last='1':delete ph.dataset.last;
+  $('mp').hidden=$('mn').hidden=last<2||!(isRun||isSet);$('mp').disabled=!pg;$('mn').disabled=pg>=last-1;const t=`次へ<small>${pg+1}/${last}</small>`;if($('mn').innerHTML!==t)$('mn').innerHTML=t}
+$('menu').onclick=e=>{const b=e.target.closest('button');if(b)goPane(b.dataset.p)};$('mb').onclick=()=>goPane('home');$('mp').onclick=()=>{pg--;pages()};$('mn').onclick=()=>{pg++;pages()};
+setInterval(()=>{if(view==='met'&&phone){const was=$('phone').hidden;metView();if(was&&!$('phone').hidden)phone.open()}},300);
 // ---- 走行ログ（形は LOG_FORMAT.md） ----
-let rides=[],stopRead=false,cur=null;const p2=n=>String(n).padStart(2,'0'),hms=s=>`${Math.floor(s/60)}分${p2(Math.floor(s)%60)}秒`,r1=(x,d=1)=>(Math.floor(x*10**d+.5)/10**d).toFixed(d);
+let rides=[],cur=null;const p2=n=>String(n).padStart(2,'0'),hms=s=>`${Math.floor(s/60)}分${p2(Math.floor(s)%60)}秒`,r1=(x,d=1)=>(Math.floor(x*10**d+.5)/10**d).toFixed(d);
 const when=(e,y)=>{const d=new Date(e*1000);return(y?`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`:`${d.getMonth()+1}/${d.getDate()}`)+` ${y?p2(d.getHours()):d.getHours()}:${p2(d.getMinutes())}`};
 const lname=r=>r.epoch?when(r.epoch):`${r.ride}番（時刻なし）`;
 async function listRides(first){
   $('more').hidden=true;if(first){rides=[];$('rides').innerHTML=''}
-  if(!ready){$('logS').textContent='CDIにつながると見られます。';return}
+  $('logC').hidden=!!link;if(!ready){$('logS').textContent=link||conning?'つながるのを待っています。':'CDIにつながると、走った記録を見られます。';return}
   if(!hasLog){$('logS').textContent=kind==='usb'?'Pro MicroのUSBにはログがありません。XIAOのUSBにつないでください。':'この橋渡しにはログ機能が入っていません。XIAOのプログラムを新しくしてください。';return}
   $('logS').textContent='読んでいます…';
   try{const n=+(await ask('LI',','+Math.floor(Date.now()/1000)))[3];for(let k=rides.length,e=Math.min(n,k+6);k<e;k++){const f=(await ask('LL',','+k,2500)).slice(2).map(Number);rides.push({ride:f[0],boot:f[1],first:f[2],last:f[3],used:f[4],start:f[5],end:f[6],epoch:f[7],cut:f[8]})}
@@ -250,13 +400,14 @@ async function listRides(first){
   }catch(e){$('logS').textContent='ログを読めませんでした: '+e.message+'。'}
 }
 $('more').onclick=()=>listRides(false);
-$('rides').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const r=rides[+b.dataset.i];stopRead=false;cur=null;show('ride');$('rT').textContent=(kind==='sim'?'見本 ':'')+lname(r);$('rV').hidden=true;$('rL').hidden=false;$('rB').value=0;$('rP').textContent='読んでいます…';$('rS').textContent='';$('sumT').hidden=true;
-  try{const v=await fetchRide(r,p=>{$('rB').value=p});if(!v)return;const d=decode(v);if(!d.t.length)throw Error('中身が空でした');cur={r,d,s:summary(d,r)};$('rL').hidden=true;$('rV').hidden=false;drawRide()}
-  catch(x){if(!stopRead)$('rP').textContent='読めませんでした: '+x.message+'。戻って、もう一度選んでください。'}};
-async function fetchRide(r,prog){
+$('rides').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const r=rides[+b.dataset.i];cur=null;rpos=null;show('ride');const my=++rideTok;$('rT').textContent=(kind==='sim'?'見本 ':'')+lname(r);$('rV').hidden=true;$('rL').hidden=false;$('rB').value=0;$('rP').textContent='読んでいます…';rs('');$('sumT').hidden=true;
+  try{const v=await fetchRide(r,p=>{$('rB').value=p;$('rP').textContent=`読んでいます… ${Math.floor(p*100)}%`},()=>my!==rideTok);if(!v)return;const d=decode(v);if(!d.t.length)throw Error('中身が空でした');cur={r,d,s:summary(d,r)};$('rL').hidden=true;$('rV').hidden=false;drawRide()}
+  catch(x){if(my===rideTok)$('rP').textContent='読めませんでした: '+x.message+'。戻って、もう一度選んでください。'}};
+const rs=t=>{$('rS').textContent=t;$('rS').hidden=!t};
+async function fetchRide(r,prog,stop){
   const out=new Uint8Array((r.last-r.first)*4096+4096).fill(255);let end=0;
   for(let q=r.first;q<=r.last;q++){let n=0,stall=0;const base=(q-r.first)*4096;
-    for(;;){if(stopRead)return null;const got=[],n0=n,f=await ask('LR',`,${q},${n},8`,3000,3,got);
+    for(;;){if(stop())return null;const got=[],n0=n,f=await ask('LR',`,${q},${n},8`,3000,3,got);
       for(const d of got)if(+d[2]===n){const b=atob(d[3]);for(let i=0;i<b.length;i++)out[base+n++]=b.charCodeAt(i)}
       prog((base+n)/((r.last-r.first)*4096+r.used));if(n>=+f[3])break;stall=n===n0?stall+1:0;if(stall>5)throw Error('途中で届かなくなりました')}
     end=base+n}
@@ -290,28 +441,28 @@ function line(el,d,a,at){
   for(let v=0;v<=top;v+=step)h+=S('line',{x1:L,x2:x1,y1:Y(v),y2:Y(v),stroke:'var(--line)'})+S('text',{x:L-6,y:Y(v)+5,'text-anchor':'end','font-size':14,fill:'var(--sub)'},v.toLocaleString());
   const ts=[5,10,30,60,120,300,600,1200,1800,3600].find(q=>T/q<=4)||7200;for(let t=0;t<=T;t+=ts)h+=S('text',{x:X(t),y:H-6,'text-anchor':t?'middle':'start','font-size':14,fill:'var(--sub)'},ts<60?t+'秒':t/60+(t?'分':''));
   const px=Math.max(1,Math.floor(x1-L));let p='',i=0,gap=true;for(let c=0;c<px;c++){let lo=Infinity,hi=-1;while(i<n&&X(d.t[i])-L<c+1){const v=a[i++];if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v)}}if(hi<0){if(i<n&&d.t[i]-(d.t[i-1]||0)>1)gap=true;continue}p+=`${gap?'M':'L'}${L+c} ${Y(hi).toFixed(1)}`+(hi>lo?`L${L+c} ${Y(lo).toFixed(1)}`:'');gap=false}
-  h+=S('path',{d:p,fill:'none',stroke:'var(--hot)','stroke-width':1.6,'stroke-linejoin':'round'});
-  if(at!=null&&a[at]!=null)h+=S('line',{x1:X(d.t[at]),x2:X(d.t[at]),y1:Tp,y2:H-Bt,stroke:'var(--ink)','stroke-width':1.5})+S('circle',{cx:X(d.t[at]),cy:Y(a[at]),r:6,fill:'var(--hot)',stroke:'var(--card)','stroke-width':2.5});
+  h+=S('path',{d:p,fill:'none',stroke:'var(--ink)','stroke-width':1.6,'stroke-linejoin':'round'});
+  if(at!=null&&a[at]!=null)h+=S('line',{x1:X(d.t[at]),x2:X(d.t[at]),y1:Tp,y2:H-Bt,stroke:'var(--amber)','stroke-width':2})+S('circle',{cx:X(d.t[at]),cy:Y(a[at]),r:6,fill:'var(--ink)',stroke:'var(--bg)','stroke-width':2.5});
   el.innerHTML=h;el._t=q=>Math.max(0,Math.min(T,(q-L)/(x1-L)*T))
 }
 function drawRide(){
   if(!cur||view!=='ride')return;const{d,r}=cur,n=d.t.length,sp=d.spd.some(x=>x!=null),i=rpos,od=d.odo.filter(x=>x!=null);
-  $('rK').innerHTML=[['長さ',hms(d.t[n-1])],['最高回転',mm(d.rpm,Math.max).toLocaleString()],...(sp?[['最高速',r1(mm(d.spd.map(x=>x||0),Math.max))+' km/h']]:[]),...(od.length?[['距離',r1(od[od.length-1]-od[0])+' km']]:[])].map(([a,b])=>`<div><span class="s">${a}</span><b>${b}</b></div>`).join('');
+  $('rK').innerHTML=[['長さ',hms(d.t[n-1])],['最高回転',mm(d.rpm,Math.max).toLocaleString()],...(sp?[['最高速',r1(mm(d.spd.map(x=>x||0),Math.max))+'<small>km/h</small>']]:[]),...(od.length?[['距離',r1(od[od.length-1]-od[0])+'<small>km</small>']]:[])].map(([a,b])=>`<div><span class="s">${a}</span><b class="num">${b}</b></div>`).join('');
   $('rR').textContent=i==null?'触ると、その時の値が出ます。':`${hms(d.t[i])}: ${d.rpm[i].toLocaleString()}回転、点火 ${d.adv[i].toFixed(1)}度${d.spd[i]!=null?`、${d.spd[i].toFixed(0)}km/h`:''}、電池 ${d.bat[i].toFixed(1)}V`;
   line($('p1'),d,d.rpm,i);$('c2').hidden=!sp;if(sp)line($('p2'),d,d.spd,i);
   {const B=bins(d),el=$('p3'),w=el.clientWidth,H=220,L=46,x1=w-10,K=Object.keys(B).map(Number),a=Math.floor(mm(K,Math.min)/2),z=Math.floor(mm(K,Math.max)/2),sec=[];for(let k=a;k<=z;k++)sec.push((B[2*k]?.[0]||0)+(B[2*k+1]?.[0]||0));const top=mm(sec,Math.max)*1.12||1,bw=(x1-L)/sec.length,Y=v=>H-26-(H-26-14)*v/top;let h='';const step=[1,2,5,10,20,50,100,200,500,1000,2000].find(q=>top/q<=5)||5000;for(let v=0;v<=top;v+=step)h+=S('line',{x1:L,x2:x1,y1:Y(v),y2:Y(v),stroke:'var(--line)'})+S('text',{x:L-6,y:Y(v)+5,'text-anchor':'end','font-size':14,fill:'var(--sub)'},v);
-   sec.forEach((v,j)=>{const x=L+j*bw+1,ww=Math.max(2,bw-2),y=Y(v),hh=H-26-y,rr=Math.min(4,ww/2,hh);if(v>0)h+=S('path',{d:`M${x} ${H-26}V${y+rr}Q${x} ${y} ${x+rr} ${y}H${x+ww-rr}Q${x+ww} ${y} ${x+ww} ${y+rr}V${H-26}Z`,fill:'var(--hot)'},`<title>${((a+j)*1000).toLocaleString()}回転台 ${v.toFixed(0)}秒</title>`);if(sec.length<9||j%2===0)h+=S('text',{x:x+ww/2,y:H-6,'text-anchor':'middle','font-size':14,fill:'var(--sub)'},(a+j)+(j===sec.length-1||j===sec.length-2&&sec.length>8&&sec.length%2===0?'千':''))});el.innerHTML=h}
-  const F=events(d);$('rF').innerHTML=`<p class="lb">異常</p>`+(F.length?F.slice(0,8).map(f=>`<p>${hms(f[0])}、${f[1].toLocaleString()}回転: ${f[2]}</p>`).join(''):'<p>記録なし</p>');
+   sec.forEach((v,j)=>{const x=L+j*bw+1,ww=Math.max(2,bw-2),y=Y(v),hh=H-26-y,rr=Math.min(4,ww/2,hh);if(v>0)h+=S('path',{d:`M${x} ${H-26}V${y+rr}Q${x} ${y} ${x+rr} ${y}H${x+ww-rr}Q${x+ww} ${y} ${x+ww} ${y+rr}V${H-26}Z`,fill:'var(--bar)'},`<title>${((a+j)*1000).toLocaleString()}回転台 ${v.toFixed(0)}秒</title>`);if(sec.length<9||j%2===0)h+=S('text',{x:x+ww/2,y:H-6,'text-anchor':'middle','font-size':14,fill:'var(--sub)'},(a+j)+(j===sec.length-1||j===sec.length-2&&sec.length>8&&sec.length%2===0?'千':''))});el.innerHTML=h}
+  const F=events(d);$('rF').innerHTML=F.length?`<p class="lb">異常 ${F.length}回</p><ul>`+F.slice(0,8).map(f=>`<li>${hms(f[0])}、${f[1].toLocaleString()}回転: ${f[2]}</li>`).join('')+'</ul>':'<p class="lb">異常の記録なし</p>';
 }
 for(const id of['p1','p2']){const el=$(id);let on=false;const mv=e=>{if(!on||!cur||!el._t)return;const t=el._t(e.clientX-el.getBoundingClientRect().left),a=cur.d.t;let l=0,h=a.length-1;while(l<h){const m=l+h>>1;a[m]<t?l=m+1:h=m}rpos=l;drawRide()};el.onpointerdown=e=>{on=true;el.setPointerCapture(e.pointerId);mv(e)};el.onpointermove=mv;el.onpointerup=el.onpointercancel=()=>{on=false}}
-$('copy').onclick=async()=>{if(!cur)return;try{await navigator.clipboard.writeText(cur.s);$('rS').textContent='コピーしました。Claudeとの会話に貼ってください。'}catch{$('sumT').hidden=false;$('sumT').value=cur.s;$('rS').textContent='このブラウザではボタンからコピーできないので、下の文を選んでコピーしてください。';$('sumT').focus();$('sumT').select()}};
+$('copy').onclick=async()=>{if(!cur)return;try{await navigator.clipboard.writeText(cur.s);rs('コピーしました。Claudeとの会話に貼ってください。')}catch{$('sumT').hidden=false;$('sumT').value=cur.s;rs('このブラウザではボタンからコピーできないので、下の文を選んでコピーしてください。');$('sumT').focus();$('sumT').select()}};
 const toCsv=d=>'t_s,rpm,adv_deg,curve,state,fault,bat_v,cap_v,miss,noise,speed_kmh,odo_km\r\n'+d.t.map((t,i)=>[t.toFixed(2),d.rpm[i],d.adv[i].toFixed(1),'ABC?'[d.slot[i]],d.st[i],hex(d.fault[i]),d.bat[i].toFixed(1),d.cap[i],d.miss[i],d.noise[i],d.spd[i]==null?'':d.spd[i].toFixed(1),d.odo[i]==null?'':d.odo[i].toFixed(1)].join()).join('\r\n')+'\r\n';
 $('csv').onclick=async()=>{if(!cur)return;const{r,d}=cur,name='ns1-log-'+(r.epoch?when(r.epoch,1).replace(/[-:]/g,'').replace(' ','-'):'no'+r.ride)+'.csv',data=toCsv(d);
   try{const f=new File([data],name,{type:'text/csv'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}
-    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);$('rS').textContent=name+' を書き出しました。'}
-  catch(e){if(e.name!=='AbortError')$('rS').textContent='書き出せませんでした。まとめのコピーを使ってください。'}};
+    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);rs(name+' を書き出しました。')}
+  catch(e){if(e.name!=='AbortError')rs('書き出せませんでした。まとめのコピーを使ってください。')}};
 new ResizeObserver(drawRide).observe($('vride'));
-new ResizeObserver(draw).observe($('vcdi'));
-connect('sim');
+for(const k of['cur','cur2'])new ResizeObserver(()=>requestAnimationFrame(draw)).observe($(k));
+show('cdi');if(framed){connect('sim')}else show('con');buttons();
 }
 </script></body></html>

@@ -32,7 +32,7 @@
 | プログラム0.2（前の版） | 実物のPro Micro単体で、USBだけの試験に合格。点火の判断は0.2.2と同じで、異常の記録とPCからの書き込みに不具合がある |
 | プログラム0.1（控え） | 使わない |
 | 橋渡し（XIAO ESP32C3） | PC上の試験とコンパイルの確認だけ。**実物は未確認** |
-| スマホの画面 | 模擬CDIと、模擬のBluetoothで確認。**本物のBluetoothとiPhoneは未確認** |
+| スマホの画面 | PC上で、模擬CDIと模擬のBluetoothにつないで確認。iPhoneの大きさで1画面に収まるかもPC上で確認。**iPhoneの実物と、本物のBluetoothではまだ試していない** |
 | 火花、12V、実車の波形、車体の配線 | **すべて未確認** |
 
 **配線図はv2.0になりました（2026-12-29）。** 前のv1.5とは、部品の場所も線の番号も全部違います。回路と部品は同じです。v1.5の図や穴の番号とは混ぜないでください。確認は計算と機械照合だけで、実物ではまだ組んでいません。
@@ -51,7 +51,7 @@
 | ピンと時間の決まり | [回路とプログラムの約束事](hardware/回路とプログラムの約束事.md) |
 | プログラムを書き込む、試す | [software/README.md](software/README.md) |
 | 通信の形、ログの形 | [PROTOCOL.md](software/PROTOCOL.md)、[LOG_FORMAT.md](software/LOG_FORMAT.md) |
-| スマホの画面を試す | [software/web/ns1-cdi.html](software/web/ns1-cdi.html) をダウンロードしてブラウザで開く（模擬CDIで動く） |
+| スマホの画面を試す | [software/web/ns1-cdi.html](software/web/ns1-cdi.html) をダウンロードしてブラウザで開き、見本のCDIを選ぶ（本物がなくても動く） |
 
 ## フォルダー
 
@@ -59,7 +59,7 @@
 - `software/next/` 点火プログラム 0.2系（火花テスト用、実車用の候補）と、書き込み用の `.hex`
 - `software/ns1_cdi/` 控えの 0.1（`software/build/` も）。スマホの画面の模擬CDIと一部の試験もこれを使う
 - `software/bridge/` XIAO ESP32C3の橋渡しと走行ログ
-- `software/web/` スマホの画面
+- `software/web/` スマホの画面（ログ以外はスクロールなしの1画面）
 - `software/tools/` `software/test/` PC用の道具、ビルド、試験
 
 ## ビルドと試験
