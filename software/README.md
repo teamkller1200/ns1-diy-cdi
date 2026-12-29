@@ -10,7 +10,7 @@
 
 この文書の動きの説明は、断りがなければ0.1の話。0.2系の動きは `next/README.md`。使い方と道具はどちらも同じ。
 
-Pro Micro（ATmega32U4、5V/16MHz）用。ピンと時間は `../hardware/回路とプログラムの約束事.md` v1.0 に合わせてある。
+Pro Micro（ATmega32U4、5V/16MHz）用。ピンと時間は `../hardware/回路とプログラムの約束事.md` v1.3 に合わせてある（ピンと時間はv1.0から変わっていない）。
 
 | 場所 | 中身 |
 |---|---|
@@ -67,7 +67,7 @@ Arduino IDEで「esp32 by Espressif」3.3.x を入れ、`bridge/ns1_ble_bridge/n
 
 プログラムは、基板につなぐ前に書いておくのが楽。つないだ後のUSBは、次の条件を守る。
 
-### XIAOのUSBを挿す時（[CDI配線図.pdf](../hardware/CDI配線図.pdf)の22ページ）
+### XIAOのUSBを挿す時（[CDI配線図.pdf](../hardware/CDI配線図.pdf) v2.0の18ページ）
 - **一番確実なのは、J4とJ8の線を抜いてからUSBを挿すこと**
 - つないだまま挿してよいのは、次の3つが全部そろっている時だけ
   - J4の5Vの線にダイオード（PG2010、帯がXIAOの側）が入っている

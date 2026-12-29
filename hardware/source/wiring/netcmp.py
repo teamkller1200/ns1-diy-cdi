@@ -1,5 +1,6 @@
 # 回路図の絵から取り出したつながり と 配線図のネットリスト を比べる
-import sys,os,re; W=os.path.dirname(os.path.abspath(__file__)); os.chdir(os.path.dirname(W)); sys.path[:0]=[os.path.dirname(W),W]
+# 配線図のほうは、印刷する線のリスト(sheet.html)を読み、穴の導通だけからつながりを作る。先に sheet.py を動かす
+import sys,os,re; _H=os.path.dirname(os.path.abspath(__file__)); os.chdir(_H+'/..'); sys.path[:0]=[_H+'/..',_H]
 from collections import defaultdict
 import netx; from parts_geo import F,M
 from ext import M2
@@ -52,11 +53,28 @@ def pin(r,p): return next(n for n,s in S.items() if (r,p) in s)
 # 端子(図の端の名前)
 for r,p,net in [('J3','信号',pin('R16','1')),('J6','A',pin('Q4','C')),('J6','B',pin('Q5','C')),('J6','D4',pin('PM','4')),('J6','D7',pin('PM','7')),('J5','STOP',pin('R25','2')),('J5','MAP',pin('R27','2')),('J4','TX',pin('R28','2')),('J4','RX',pin('R31','2')),('J7','CDI',pin('R43','2')),('J7','X4',pin('R44','2')),('J7','X5',pin('R45','2')),('J8','X4',pin('R44','1')),('J8','X5',pin('R45','1')),('J4','5V',pin('U2','OUT')),
   ('TP_HV','a',pin('C9','1')),('TP_HV','b',pin('C9','1')),('TP_COIL','a',pin('C9','2')),('TP_COIL','b',pin('C9','2')),('TP1','a',pin('PM','A0')),('TP1','b',pin('PM','A0')),('TP2','a',pin('R39','1')),('TP2','b',pin('R39','1'))]+[(j,'GND','GND') for j in('J1','J2','J3','J4','J5','J7')]+[('TPG','a','GND'),('TPG','b','GND')]: add(net,r,p)
+from fin import final
+os.chdir(_H); _o,_=final('final2.txt'); _t=open('sheet.html').read(); par={}
+def f2(a):
+    par.setdefault(a,a)
+    while par[a]!=a: a=par[a]
+    return a
+_w=re.findall(r'<tr><td class=n style="color:[^"]*">(\d+)</td><td>([^<]*)</td><td>[^<]*</td>(<td)?',_t); assert [int(q[0]) for q in _w]==list(range(1,len(_w)+1))
+for i,t,ins in _w:
+    c=[tuple(map(int,q.split('-'))) for q in t.split(' → ')]
+    for a,b in zip(c,c[1:]):
+        if ins: par[f2(a)]=f2(b); continue
+        assert a[0]==b[0] or a[1]==b[1]; m=max(abs(a[0]-b[0]),abs(a[1]-b[1]))
+        for k in range(1,m+1): par[f2((a[0]+(b[0]-a[0])*k//m,a[1]+(b[1]-a[1])*k//m))]=f2(a)
+g=defaultdict(set)
+for r,a,x,y,n in _o.pins: g[f2((x,y))].add((r,a,n))
+gnd=f2(next((x,y) for r,a,x,y,n in _o.pins if (r,a)==('J1','GND')))
 B=defaultdict(set)
-for p in F+M:
-    for a,x,y,n in p['pins']:
-        if n.startswith('nc_'): continue
-        B['GND' if n.startswith('GND') else n].add((p['ref'],a))
+for k,q in g.items():
+    for r,a,n in q:
+        if n.startswith('nc_'): assert len(q)==1,q; continue
+        B['GND' if k==gnd else k].add((r,a))
+print('線のリスト',len(_w),'本から作った つながり',len(B),'組')
 sym=lambda s:frozenset(s)
 # 抵抗・コンデンサ・コイルは向きがないので、部品ごとに向きを合わせてから比べる
 flip={r for r in {p['ref'] for p in F+M} if r[0] in 'RCL' and r not in('C1','C2','C3','LED1')}

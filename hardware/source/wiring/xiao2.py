@@ -37,35 +37,39 @@ def board(x,y,k,back=False):
         for q,t in((-2.9,'R'),(2.9,'B')): s+=f'<rect x="{x+w/2+(q-.85)*k}" y="{y+1.5*k}" width="{1.7*k}" height="{1.6*k}" fill="#777"/>'
     return s,P
 def fig(o):
-    u=5.2; X=lambda c:32+(c-25)*u; Y=lambda r:27.4+(26-r)*u
-    s=f'<rect x="{X(24.5)}" y="{Y(26.6)}" width="{u*5}" height="{u*9.6}" fill="#eef5ef" stroke="#7a9a85" stroke-width=".4"/>'
-    for c in range(25,30):
-        for r in range(18,27): s+=f'<circle cx="{X(c)}" cy="{Y(r)}" r=".9" fill="#fff" stroke="#bbb" stroke-width=".25"/>'
-    s+=f'<rect x="{X(26.55)}" y="{Y(24.45)}" width="{u*.9}" height="{u*3.9}" fill="#d3dcd7" stroke="#333" stroke-width=".4"/><rect x="{X(25.55)}" y="{Y(25.45)}" width="{u*1.9}" height="{u*.9}" fill="#d3dcd7" stroke="#333" stroke-width=".4"/><rect x="{X(26.55)}" y="{Y(20.35)}" width="{u*.9}" height="{u*2.8}" fill="none" stroke="#999" stroke-width=".3" stroke-dasharray="1"/>'
-    s+=T(X(24.3),Y(19),'J5（使わない）',2.8,'end','#777')+T(X(24.5),Y(26.6)-7.4,'CDI基板の J4 と J8',3.4,b=True)+T(X(24.5),Y(26.6)-3.2,'（表から見た図。数字は列）',2.8)
-    for c in(25,26,27,28,29): s+=T(X(c),Y(17.35),c,2.4,'middle','#555')
-    bx,P=board(124,40,2.4)
-    top={'エ':(80,19,174),'カ':(75,13.5,180),'オ':(70,8,186)}; path={}; mid={}
+    # 基板の右端の窓: 32〜36列、12〜26段
+    u=5.2; C0,C1,R0,R1=32,36,13,26; X=lambda c:36+(c-C0)*u; Y=lambda r:24+(R1-r)*u
+    s=f'<path d="M{X(C0-.5)} {Y(R1+.5)}H{X(C1+.7)}V{Y(R0-.5)}H{X(C0-.5)}" fill="#eef5ef" stroke="none"/><path d="M{X(C1+.7)} {Y(R1+.5)}V{Y(R0-.5)}" stroke="#7a9a85" stroke-width=".9" fill="none"/>'
+    for c in range(C0,C1+1):
+        for r in range(R0,R1+1): s+=f'<circle cx="{X(c)}" cy="{Y(r)}" r=".9" fill="#fff" stroke="#bbb" stroke-width=".25"/>'
+    H={r:[hole(o,r,n) for q,n in ((w[2],w[3]) for w in W) if q==r] for r in('J4','J8')}; J7=[(x,y) for r,n,x,y,_ in o.pins if r=='J7']
+    assert all(C0<=x<=C1 and R0<=y<=R1 for q in(*H.values(),J7) for x,y in q)
+    for q,f,d in((H['J4'],'#d3dcd7',''),(H['J8'],'#d3dcd7',''),(J7,'none',' stroke-dasharray="1"')):
+        x0,x1=min(x for x,_ in q),max(x for x,_ in q); y0,y1=min(y for _,y in q),max(y for _,y in q)
+        s+=f'<rect x="{X(x0-.45)}" y="{Y(y1+.45)}" width="{u*(x1-x0+.9)}" height="{u*(y1-y0+.9)}" fill="{f}" stroke="{"#333" if f!="none" else "#999"}" stroke-width=".4"{d}/>'
+    lx=X(C0-.7); s+=T(lx,Y(sum(y for _,y in J7)/len(J7))-1.6,'J7（メーター用、',2.8,'end','#777')+T(lx,Y(sum(y for _,y in J7)/len(J7))+1.6,'ここでは使わない）',2.8,'end','#777')
+    s+=T(2,8,'CDI基板の右端（J8とJ4）',3.4,b=True)+T(2,12.2,'表から見た図。数字は列',2.8)
+    for c in range(C0,C1+1): s+=T(X(c),Y(R0-1),c,2.4,'middle','#555')
+    s+=T(X(C1+.7)+1.2,Y(R0-1),'基板の右のふち',2.6,'start','#555')
+    bx,P=board(124,40,2.4); path={}; mid={}; ex=X(C1+.7)
+    # 右へ出す。基板の縦の順のまま折るので、線どうしの重なりは表の図のとおり最小
+    top={'カ':(ex+13,8,186),'オ':(ex+9,13.5,180),'エ':(ex+26,19,174)}
     for k,_,ref,nm,d,cn,c in W:
         hx,hy=hole(o,ref,nm); a=(X(hx),Y(hy)); e=P[d]
-        if k=='ア': p=[a,(74,a[1]),(74,e[1]),e]; mid[k]=(80,e[1])
-        if k=='イ': p=[a,(80,a[1]),(80,e[1]),e]; mid[k]=(90,e[1])
-        if k=='ウ': p=[a,(87,a[1]),(87,e[1]),e]; mid[k]=(97,e[1])
-        if k in top:
-            l,t,r=top[k]; p=([a] if k!='カ' else [a,(a[0],Y(25.75))]); p+=[(l,p[-1][1]),(l,t),(r,t),(r,e[1]),e]; mid[k]=({'エ':104,'カ':96,'オ':88}[k],t)
+        if k in'アイウ':
+            l=ex+{'ア':8,'イ':14,'ウ':20}[k]; p=[a,(l,a[1]),(l,e[1]),e]; mid[k]=(ex+{'ア':33,'イ':38,'ウ':43}[k],e[1])
+        else:
+            l,t,r=top[k]; p=[a,(l,a[1]),(l,t),(r,t),(r,e[1]),e]; mid[k]=({'エ':120,'カ':104,'オ':112}[k],t)
         path[k]=(p,c)
     for k in 'オカエウイア':
         p,c=path[k]; q=' '.join(f'{x:.2f},{y:.2f}' for x,y in p); ds=' stroke-dasharray="2.6 1.4"' if k in 'オカ' else ''
         s+=f'<polyline points="{q}" fill="none" stroke="#fff" stroke-width="2.6"/><polyline points="{q}" fill="none" stroke="{c}" stroke-width="1.15" stroke-linejoin="round"{ds}/>'
     for k,_,ref,nm,d,cn,c in W:
-        hx,hy=hole(o,ref,nm); s+=f'<circle cx="{X(hx)}" cy="{Y(hy)}" r="1.15" fill="{c}"/>'
-        if ref=='J4': s+=T(X(24.3),Y(hy),f'<tspan font-weight="bold">{nm}</tspan>　{hx}-{hy}',3.2,'end')
-    x4,x5=hole(o,'J8','X4'),hole(o,'J8','X5')
-    s+=T(X(24.3),Y(25)-2,f'<tspan font-weight="bold">X5</tspan>　{x5[0]}-{x5[1]}（左）',2.9,'end')+T(X(24.3),Y(25)+1.7,f'<tspan font-weight="bold">X4</tspan>　{x4[0]}-{x4[1]}（右）',2.9,'end')
+        hx,hy=hole(o,ref,nm); s+=f'<circle cx="{X(hx)}" cy="{Y(hy)}" r="1.15" fill="{c}"/>'+T(lx,Y(hy),f'<tspan font-weight="bold">{ref} {nm}</tspan>　{hx}-{hy}',3.2,'end')
     # アンテナ
     s+='<path d="M145.4 45.8 C145.4 36 138 37 138 30" fill="none" stroke="#fff" stroke-width="2"/><path d="M145.4 45.8 C145.4 36 138 37 138 30" fill="none" stroke="#444" stroke-width=".9"/><rect x="112" y="24.5" width="32" height="6.5" rx="1" fill="#3a3a3a"/>'+T(128,27.7,'付属のアンテナ',3,'middle','#fff')+T(147,33.2,'丸い金具をはめる',2.7)
     s+=bx+'<circle cx="145.4" cy="45.8" r="2.1" fill="#d8a93a" stroke="#fff" stroke-width=".4"/>'
-    dy=P['5V'][1]; s+=f'<rect x="96" y="{dy-2}" width="10" height="4" fill="#444"/><rect x="103" y="{dy-2}" width="1.7" height="4" fill="#fff"/>'+T(101,dy+5,'PG2010',3,'middle',b=True)+T(101,dy+8.8,'帯はXIAOの側',3,'middle')
+    dy=P['5V'][1]; s+=f'<rect x="103" y="{dy-2}" width="10" height="4" fill="#444"/><rect x="110" y="{dy-2}" width="1.7" height="4" fill="#fff"/>'+T(108,dy+5,'PG2010',3,'middle',b=True)+T(108,dy+8.8,'帯はXIAOの側',3,'middle')
     for k,*_,c in W: s+=chip(*mid[k],k,c)
     s+=T(145.4,102.5,'XIAO ESP32C3（部品の面が上）',3.2,'middle',b=True)
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 3 190 102" width="190mm" height="102mm" font-family="IPAGothic">{s}</svg>'
@@ -87,8 +91,8 @@ STEP='''<li><b>TXの電圧を先に測る。</b>12Vも点火コイルもつな�
 <li>XIAOの3V3、BAT、色の薄い足には何もつながない。裏はビニールテープで隠す。</li>'''
 def page(o):
     verify(o)
-    return f'''<div class=pg><h2>段階5 Bluetooth基板（XIAO ESP32C3）のつなぎ方</h2><p>スマホとつなぐための基板です。火花を試すだけなら要りません。<b>USBの口を下、金属のふたが見える面を上</b>に置くと、この図と同じ向きです。基板の外の線なので、番号の代わりにア〜カと呼びます。点線のオとカは、メーターを付けるときだけです。</p>
+    return f'''<h2>段階5 Bluetooth基板（XIAO ESP32C3）のつなぎ方</h2><p>スマホとつなぐための基板です。火花を試すだけなら要りません。<b>USBの口を下、金属のふたが見える面を上</b>に置くと、この図と同じ向きです。基板の外の線なので、番号の代わりにア〜カと呼びます。点線のオとカは、メーターを付けるときだけです。</p>
 {fig(o)}
 <div class=side style="margin-top:1mm"><div style="flex:1"><table>{rows(o)}</table><p style="font-size:8.6pt">色は例です。手元の色で構いませんが、250Vの線と間違えないよう赤は避けます。TXとRXは名前が入れ替わります（TXはD7、RXはD6）。</p><ol style="font-size:8.9pt">{STEP}</ol></div>
 <div style="flex:0 0 46mm;text-align:center;font-size:8.4pt">{backfig()}<b>裏から見た足の名前</b><br>足の名前の印字は裏にあります。5Vは「VUSB」と書いてあります。</div></div>
-{USB}<p><b>置き場所:</b> アンテナは平らに貼り、金属の板から離します。L1、C9、D2、D3、SCR1と、点火コイルへ行く線からも離します。</p></div>'''
+{USB}<p><b>置き場所:</b> アンテナは平らに貼り、金属の板から離します。L1、C9、D2、D3、SCR1と、点火コイルへ行く線からも離します。</p>'''
