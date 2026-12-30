@@ -124,6 +124,7 @@ Arduino IDEで「esp32 by Espressif」3.3.x を入れ、`bridge/ns1_ble_bridge/n
 橋渡しとログ（PCの上）
 - `test/test_log.cpp`: 1時間の走行を別に書いた読み手で全点一致、満杯で60周、電源断6,000回、書き込みが化けるフラッシュ、でたらめな受信200万文字
 - 画面 ⇔ にせのBluetooth ⇔ 本物の橋渡し ⇔ simavrのCDI、で記録から取り出し・グラフ・書き出しまで通し。PCの道具とまとめが一致
+- `test/test_trip.js`: トリップA/Bの表示とリセット、給油の距離との連動、メーターのハンドルのボタンを、画面 ⇔ 橋渡し ⇔ 本物のメーターのプログラム（PCの上）で通し。1回押し、弾みの二度押し、A→Bの順に押した時、走行中は0に戻らない。電源の入れ直しと、前の版の保存からの引き継ぎも確認
 - `test/test_fit.js`: ログ以外の画面が、縦向きのiPhone SEから16 Pro Maxの大きさまで（ブラウザのバーを引いた目安の375x548〜440x760）、知らせが出た時も1画面に収まり、ボタンが72px以上。iPhoneの実物とBluefyでは未確認
 - Espressif公式コア3.3.4のヘッダーとライブラリで、文法・型・リンクまで通した（Ubuntuのコンパイラー。約655KB、区画1,835KB）
 
@@ -156,4 +157,4 @@ Arduino IDEで「esp32 by Espressif」3.3.x を入れ、`bridge/ns1_ble_bridge/n
 - Pro Microの書き込み用プログラムは、5Vが約2.6V以下まで一瞬落ちて戻る再起動だと8秒待つことがある（標準のもののソースで確認。互換機のものは未確認）。C1の470µFとD8はこれを防ぐ役目も持つ
 
 ## 試験のやり直し
-`sh tools/test_avr.sh`（simavr 1.6には`test/simavr-1.6-ns1.patch`が要る）、`g++ -std=c++17 -O2 -I ns1_cdi test/test_tracker.cpp`、`g++ -std=c++17 -I ns1_cdi test/test_core.cpp ns1_cdi/core.cpp`、`node test/test_page.js 模擬器 elf`、`node test/test_fit.js`、`python3 test/test_curve_tool.py 模擬器 elf`、`test/test_log.cpp`、`test/bridge_host.cpp`＋`test/test_log_tool.py`、`tools/check_esp32.sh`
+`sh tools/test_avr.sh`（simavr 1.6には`test/simavr-1.6-ns1.patch`が要る）、`g++ -std=c++17 -O2 -I ns1_cdi test/test_tracker.cpp`、`g++ -std=c++17 -I ns1_cdi test/test_core.cpp ns1_cdi/core.cpp`、`node test/test_page.js 模擬器 elf`、`node test/test_fit.js`、`node test/test_trip.js bridge_host（-DMETER付き） 模擬器 elf`、`python3 test/test_curve_tool.py 模擬器 elf`、`test/test_log.cpp`、`test/bridge_host.cpp`＋`test/test_log_tool.py`、`tools/check_esp32.sh`

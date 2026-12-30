@@ -57,10 +57,11 @@ textarea{font:inherit;color:inherit;width:100%;min-height:132px;padding:12px;bor
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:14px}#conS{font-size:15px;line-height:1.45}
 .fill{flex:1 1 0;min-height:96px}.push{margin-top:auto}
 /* 背の低い画面（iPhone SEなど）と、キーボードが出ている間 */
-@media(max-height:679px){.msg,#pasteS{font-size:15px;line-height:1.45}#phone dl{font-size:15px;gap:0 16px;line-height:1.3}body:has(#vmet:not([hidden]) #phone:not([hidden])>:is([data-k=msg],[data-k=run]):not([hidden])) header{display:none}header{padding-top:calc(4px + env(safe-area-inset-top))}main{padding-top:8px;padding-bottom:8px}.msg,#fb{margin-bottom:8px}.top{min-height:44px}#title b{font-size:48px}.read b{font-size:28px}.abc button{min-height:88px}.abc b{font-size:36px}.abc span{min-height:34px;line-height:1.2}#note{margin:6px 0}#pasteS:not(:empty){margin:8px 0}.big{min-height:72px}#act button{min-height:72px}#dst button{min-height:72px}#dst b{font-size:30px}#chg li{padding:2px 0}body.plan header{display:none}}
-@media(max-height:719px){#vcdi.told .top,#vcdi.told #note{display:none}#vcdi.told #pre{margin-bottom:10px}}
+@media(max-height:679px){.msg,#pasteS{font-size:15px;line-height:1.45}#phone dl{font-size:15px;gap:0 16px;line-height:1.3}header{padding-top:calc(4px + env(safe-area-inset-top))}main{padding-top:8px;padding-bottom:8px}.msg,#fb{margin-bottom:8px}.top{min-height:44px}#title b{font-size:48px}.read b{font-size:28px}.abc button{min-height:88px}.abc b{font-size:36px}.abc span{min-height:34px;line-height:1.2}#note{margin:6px 0}#pasteS:not(:empty){margin:8px 0}.big{min-height:72px}#act button{min-height:72px}#dst button{min-height:72px}#dst b{font-size:30px}#chg li{padding:2px 0}body.plan header{display:none}}
+@media(max-height:719px){body:has(#vmet:not([hidden]) #phone:not([hidden])>:is([data-k=msg],[data-k=run]):not([hidden])) header{display:none}#vcdi.told .top,#vcdi.told #note{display:none}#vcdi.told #pre{margin-bottom:10px}}
 body.kb .fill{min-height:64px}
 body.kb header,body.kb #vput h2,body.kb #vput>.s{display:none}body.kb textarea{margin-top:0}
+@media(max-height:599px){#phone[data-p=home] [data-k=lay]{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}#phone[data-p=home] [data-k=lay] button{padding:2px 0;font-size:15px;min-width:0}}   /* 背の低いiPhone SEだけ、表示の4つを横1列にして、トリップの列を入れる */
 /* ログ */
 .bar{display:flex;gap:14px;align-items:center;margin:0 0 14px}.bar h2{flex:1}
 .ride{width:100%;min-height:84px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px}.ride b{font:700 28px/1.1 var(--num)}.ride span{font-weight:400;color:var(--sub);text-align:right;font-size:16px}
@@ -74,8 +75,9 @@ section.p{margin-top:26px}section.p p{min-height:24px}.plot{display:block;width:
 #phone button{min-height:72px;min-width:72px;border:2px solid var(--unlit);border-radius:4px;background:var(--face)}#phone button:disabled{opacity:1;color:var(--dim);border-color:var(--line)}#phone button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}#phone button[aria-pressed=true]:disabled{background:var(--unlit);color:var(--bg)}
 #phone li button[data-h]{background:var(--red);border-color:var(--red);color:light-dark(#fff,#030304)}
 #phone .two,#phone .seg{gap:14px}#phone .big{font-size:28px;min-height:0;display:block}#phone .big small{display:inline}#phone .n,#phone dd,#phone li b{font-family:var(--num)}#phone .n b{font-size:22px}#phone .st{grid-template:auto auto/72px 1fr 72px;gap:0 14px}#phone .st>button{grid-row:1/3}#phone .st>:first-child{grid-column:2;grid-row:1;text-align:center;font-size:15px;color:var(--sub);align-self:end}#phone .st>output{grid-column:2;grid-row:2;align-self:start;font-size:24px;line-height:1.15}#phone .st>output br{display:none}#phone .st>:nth-child(2){grid-column:1}#phone .st>:nth-child(4){grid-column:3}
-#phone section{display:none}#phone[data-p=home] section:nth-of-type(5),#phone[data-p=dim] section:nth-of-type(5),#phone[data-p=trip] section:nth-of-type(1),#phone[data-p=fuel] section:nth-of-type(2),#phone[data-p=run] section:nth-of-type(3),#phone[data-p=cdi] section:nth-of-type(4),#phone[data-p=set] section:nth-of-type(6){display:grid}
-#phone[data-p=home] section:nth-of-type(5)>:nth-child(n+3),#phone[data-p=dim] section:nth-of-type(5)>:nth-child(-n+2),#phone summary{display:none}#phone details>div{margin:0;gap:12px}#phone:not([data-last]) [data-k=odof],#phone:not([data-last]) [data-k=clear]{display:none!important}#phone[data-p=set] [data-k=lock]:empty{display:none}#phone [data-k=msg],#phone [data-k=run]{font-size:15px;line-height:1.4;padding:8px 14px;margin:0 0 10px}#phone dl{gap:2px 16px;font-size:16px}#phone li{padding:7px 0;line-height:1.3}
+#phone section{display:none}#phone[data-p=home] section:nth-of-type(1),#phone[data-p=home] section:nth-of-type(5),#phone[data-p=dim] section:nth-of-type(5),#phone[data-p=trip] section:nth-of-type(1),#phone[data-p=fuel] section:nth-of-type(2),#phone[data-p=run] section:nth-of-type(3),#phone[data-p=cdi] section:nth-of-type(4),#phone[data-p=set] section:nth-of-type(6){display:grid}
+#phone[data-p=home] section:nth-of-type(1)>:not([data-k=trips]),#phone[data-p=home] section:nth-of-type(5)>:nth-child(n+3),#phone[data-p=dim] section:nth-of-type(5)>:nth-child(-n+2),#phone summary{display:none}#phone details>div{margin:0;gap:12px}#phone:not([data-last]) [data-k=odof],#phone:not([data-last]) [data-k=clear]{display:none!important}#phone[data-p=set] [data-k=lock]:empty{display:none}#phone [data-k=msg],#phone [data-k=run]{font-size:15px;line-height:1.4;padding:8px 14px;margin:0 0 10px}#phone dl{gap:2px 16px;font-size:16px}#phone li{padding:7px 0;line-height:1.3}
+#phone[data-p=home] section:nth-of-type(1){margin-bottom:12px}#phone .tr{padding:2px 6px}#phone .tr[data-h]{background:var(--red);border-color:var(--red);color:light-dark(#fff,#030304)}
 #menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}#menu button{padding:4px 2px;line-height:1.3}#menu small,#mbar small{display:block;font-size:14px;font-weight:400;color:var(--sub)}#mbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:auto;padding-top:10px}#mbar button{line-height:1.3}#phone li{grid-template-columns:1fr auto 84px}#phone li b{font-size:28px}#phone input{border-radius:4px;border-color:var(--unlit);background:var(--face)}
 </style></head><body>
 <header><h1 hidden>NS-1 CDI調整</h1><button id="conn"><i id="lamp"></i><span><b id="cn">接続中…</b><small id="cs"></small></span><span id="ch">変更</span></button></header>
@@ -161,9 +163,9 @@ async function simLink(){
 }
 // 模擬メーター: メーターの画面を試すためだけの、ごく簡単な相手。本物の動きは「NS-1メーター試運転」の方
 function fakeMeter(out){
-  const c={1:1,2:0,3:8500,4:12000,5:110,6:115,7:152,8:1750,9:1,11:15,12:47,13:180};let odo=254378,trip=123,peak=11240,left=96,runs=[[2,8.21,15.9],[1,8.64,17.2]],b='';const now=()=>Math.floor((Date.now()/1000-new Date().getTimezoneOffset()*60)/60);
-  setInterval(()=>{if(kind==='sim')out(frame(['MD,d',0,odo,trip,peak,1,0,runs.length,runs[0]?.[0]||0,c[1],c[2],now()%1440,38,72,left,0].join()))},200);
-  const one=f=>{const n=f[1],ok='MA,'+n;switch(f[0]){case'MG':return`MV,${n},1,${[1,2,3,4,5,6,7,8,9].map(k=>c[k])},0,${c[11]},${c[12]},${c[13]}`;case'MF':left=c[13];return ok;case'MR':{const r=runs[+f[2]];return r?`MR,${n},${f[2]},${r[0]},${now()-1440*r[0]},${r[1]*1000|0},${r[2]*1000|0}`:`ME,${n},3`}case'MS':if(+f[2]===10)odo=+f[3];else if(+f[2]===14)left=+f[3];else c[+f[2]]=+f[3];return ok;case'MT':trip=0;return ok;case'MP':peak=0;return ok;case'MX':runs=+f[2]?runs.filter(r=>r[0]!==+f[2]):[];return ok;case'MC':return ok}return`ME,${n},11`};
+  const c={1:1,2:0,3:8500,4:12000,5:110,6:115,7:152,8:1750,9:1,11:15,12:47,13:180};let odo=254378,trip=123,tripb=1046,mb=[31,202],peak=11240,left=96,runs=[[2,8.21,15.9],[1,8.64,17.2]],b='';const now=()=>Math.floor((Date.now()/1000-new Date().getTimezoneOffset()*60)/60);
+  setInterval(()=>{if(kind==='sim')out(frame(['MD,d',0,odo,trip,peak,1,0,runs.length,runs[0]?.[0]||0,c[1],c[2],now()%1440,trip?38:0,trip?72:0,left,0,tripb,...mb].join()))},200);
+  const one=f=>{const n=f[1],ok='MA,'+n;switch(f[0]){case'MG':return`MV,${n},1,${[1,2,3,4,5,6,7,8,9].map(k=>c[k])},0,${c[11]},${c[12]},${c[13]}`;case'MF':left=c[13];trip=0;return ok;case'MR':{const r=runs[+f[2]];return r?`MR,${n},${f[2]},${r[0]},${now()-1440*r[0]},${r[1]*1000|0},${r[2]*1000|0}`:`ME,${n},3`}case'MS':if(+f[2]===10)odo=+f[3];else if(+f[2]===14)left=+f[3];else c[+f[2]]=+f[3];return ok;case'MT':if(f[2]==='1'){tripb=0;mb=[0,0]}else if(f[2]&&f[2]!=='0')return`ME,${n},3`;else{trip=0;left=c[13]}return ok;case'MP':peak=0;return ok;case'MX':runs=+f[2]?runs.filter(r=>r[0]!==+f[2]):[];return ok;case'MC':return ok}return`ME,${n},11`};
   return s=>{b+=s;let i;while((i=b.indexOf('\n'))>=0){const m=/\$(M[^$*]*)\*/.exec(b.slice(0,i));b=b.slice(i+1);if(m)out(frame(one(m[1].split(','))))}}
 }
 async function seed(){   // 模擬CDIだけ: 切り替えが見て分かるように、BとCに違う見本を入れておく
@@ -375,6 +377,7 @@ background:var(--bg);color:var(--ink);font:18px/1.45 "Hiragino Sans","Noto Sans 
 .ph summary::after{content:"開く";margin-left:auto;color:var(--sub);font-weight:400;font-size:15px}.ph details[open] summary::after{content:"閉じる"}
 .ph .st{display:grid;grid-template-columns:1fr 64px 92px 64px;gap:8px;align-items:center}.ph .st output{text-align:center}
 .ph input{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:14px;min-height:64px;padding:8px 12px;width:100%}
+.ph .tr{display:grid;justify-items:center;align-content:center;gap:1px;padding:4px 6px;line-height:1.2}.ph .tr span,.ph .tr i{font-size:14px;font-style:normal;font-weight:400;color:var(--sub)}.ph .tr b{font-size:24px;line-height:1.1;white-space:nowrap}.ph .tr small{font-size:14px;margin-left:3px}.ph .tr i{font-weight:700;color:inherit}.ph .tr[data-h],.ph .tr[data-h]:active{background:var(--red);border-color:var(--red);color:light-dark(#fff,#1b0502)}.ph .tr[data-h] span{color:inherit}
 .ph .msg{padding:12px 14px;border-radius:14px;background:var(--sel);outline:2px solid var(--red)}
 @media(max-width:480px){.ph .st{grid-template-columns:64px 1fr 64px}.ph .st>:first-child{grid-column:1/-1}.ph .big{font-size:28px}}`;
 const FAULT={128:'コンデンサの電圧が高すぎて昇圧を止めた',1024:'サイリスタが切れず充電できない',1:'走行中にピックアップの信号が切れた',16:'12Vが低いので点火を止めている',8:'使用中のカーブが壊れて見本に替わった',4:'保存データが壊れていた',64:'割り込みが遅れて点火を1回やめた',2:'点火の基準がノイズで乱れた',512:'後から来るパルス(D7)が来ていない',256:'停止入力が入っている',32:'電源が切れずに再起動した'};
@@ -386,10 +389,10 @@ root.classList.add('ph');
 root.innerHTML=`<style>${css}</style>
 <div class="msg" role="alert" data-k="msg" hidden></div>
 <p data-k="run" hidden>走行中なので、変えられるのは表示と明るさだけです。</p>
-<section><div class="two"><div><p class="s">オド</p><p class="n big"><span data-k="odo">--</span><small> km</small></p></div><div><p class="s">トリップ</p><p class="n big"><span data-k="trip">--</span><small> km</small></p></div></div>
-<div class="two"><div><p class="s">平均速度</p><p class="n"><b data-k="avg">--</b> km/h</p></div><div><p class="s">走行時間</p><p class="n"><b data-k="tm">--</b></p></div></div>
-<button data-k="treset">トリップを0に戻す</button></section>
-<section><h2>給油</h2><p>あと <b class="n" data-k="left">--</b> km くらい</p><button data-k="fuel">満タンにした</button></section>
+<section><div data-k="odob"><p class="s">オド</p><p class="n big"><span data-k="odo">--</span><small> km</small></p></div>
+<div class="two" data-k="trips"><button class="tr" data-k="ta"><span>トリップA</span><b class="n"><em data-k="trip" style="font-style:normal">--</em><small>km</small></b><i></i></button><button class="tr" data-k="tb" hidden><span>トリップB</span><b class="n"><em data-k="tripb" style="font-style:normal">--</em><small>km</small></b><i></i></button></div>
+<div class="two" data-k="tinfo"><div><p class="s">Aの平均速度と走行時間</p><p class="n"><b data-k="avg">--</b> km/h<br><b data-k="tm">--</b></p></div><div data-k="tib" hidden><p class="s">Bの平均速度と走行時間</p><p class="n"><b data-k="avgb">--</b> km/h<br><b data-k="tmb">--</b></p></div></div></section>
+<section><h2>給油</h2><p>あと <b class="n" data-k="left">--</b> km くらい</p><button data-k="fuel">満タンにした</button><p class="s" data-k="fn" hidden>トリップAも一緒に0に戻ります。</p></section>
 <section><h2>0-100km/h</h2><p data-k="runs" role="status">--</p><ol data-k="list"></ol><button data-k="clear" hidden>記録を全部消す</button></section>
 <section><h2>CDI</h2><p data-k="cst" class="s">CDIの報告を待っています。</p><dl data-k="cdi" hidden></dl></section>
 <section><h2>メーターの表示</h2><div class="two" data-k="lay"><button data-v="1">標準</button><button data-v="3">スポーツ</button><button data-v="0">数字一覧</button><button data-v="2">CDI</button></div>
@@ -412,7 +415,7 @@ function ask(cmd,...a){                              // 返事が来るまで次
   const r=chain.then(run);chain=r.catch(()=>{});return r}
 function feed(t){buf+=t;let i;while((i=buf.indexOf('\n'))>=0){const m=/\$([^$*]*)\*([0-9A-F]{4})\r?$/.exec(buf.slice(0,i));buf=buf.slice(i+1);if(m&&crc(m[1])===m[2])got(m[1].split(','))}if(buf.length>4000)buf=''}
 function got(f){
-  if(f[0]==='MD'){const n=f.slice(2).map(Number);d={v:n[0],odo:n[1],trip:n[2],peak:n[3],st:n[4],ms:n[5],nrun:n[6],top:n[7],lay:n[8],dim:n[9],clk:n[10],avg:n[11],tm:n[12],left:n[13]};lastAt=performance.now();status();const k=d.nrun+'/'+d.top;if(cfg&&k!==sig){sig=k;readRuns()}return}
+  if(f[0]==='MD'){const n=f.slice(2).map(Number);d={v:n[0],odo:n[1],trip:n[2],peak:n[3],st:n[4],ms:n[5],nrun:n[6],top:n[7],lay:n[8],dim:n[9],clk:n[10],avg:n[11],tm:n[12],left:n[13],trb:n[15],avb:n[16],tmb:n[17]};lastAt=performance.now();status();const k=d.nrun+'/'+d.top;if(cfg&&k!==sig){sig=k;readRuns()}return}
   if(f[0]==='T'){cdi={rpm:+f[2],adv:+f[3],slot:+f[4],st:+f[5],fault:parseInt(f[6],16),bat:+f[7],cap:+f[8],miss:+f[9],noise:+f[10]};cdiAt=performance.now();return}
   if(f[0][0]!=='M')return;
   const w=wait.get(f[1]);if(w){wait.delete(f[1]);w(f)}
@@ -427,9 +430,14 @@ async function readCfg(){const f=await ask('MG');cfg={1:+f[3],2:+f[4],3:+f[5],4:
 async function readRuns(){const n=d.nrun,o=[];try{for(let i=0;i<n;i++){const f=await ask('MR',i);o.push({id:+f[3],min:+f[4],a:+f[5],b:+f[6]})}recs=o}catch{sig=''}list()}
 async function act(p){say('');try{await p()}catch(e){say(e.message+'。')}}
 const km=v=>(Math.floor(v/10)).toLocaleString('en')+'.'+v%10,sec=m=>(m/1000).toFixed(2);
+const hm=m=>Math.floor(m/60)+'時間'+m%60+'分';
 const moving=()=>d&&d.v>0;
+const names=[];                                     // トリップのボタンの下の言葉を書き直す関数
 function status(){
-  $('odo').textContent=d?km(d.odo):'--';$('trip').textContent=d?km(d.trip):'--';$('avg').textContent=d&&d.avg||'--';$('tm').textContent=d?Math.floor(d.tm/60)+'時間'+d.tm%60+'分':'--';$('left').textContent=d&&d.v>=0?d.left:'--';$('peak').textContent=d&&d.peak?d.peak+' 回転':'--';
+  $('odo').textContent=d?km(d.odo):'--';$('trip').textContent=d?km(d.trip):'--';$('avg').textContent=d&&d.avg||'--';$('tm').textContent=d?hm(d.tm):'--';
+  if(d){const b=d.trb!==undefined;$('tb').hidden=$('tib').hidden=$('fn').hidden=!b;if(b){$('tripb').textContent=km(d.trb);$('avgb').textContent=d.avb||'--';$('tmb').textContent=hm(d.tmb)}}else{$('tripb').textContent=$('avgb').textContent=$('tmb').textContent='--'}   // Bを送ってこない古いメーターでは、Bを出さない（古いメーターにBの命令を送るとAが消えるため）。給油と連動するのも、Bを送ってくるメーターから
+  for(const f of names)f();
+  $('left').textContent=d&&d.v>=0?d.left:'--';$('peak').textContent=d&&d.peak?d.peak+' 回転':'--';
   $('runs').textContent=!d?'--':d.v<0?'速度のセンサーが付くと計れます。':d.st===1?'準備OK。発進すると自動で計ります。':d.st===2?'計測中 '+(d.ms/1000).toFixed(1)+' 秒':d.v>0?'一度止まると、次の発進から計れます。':'もう少しで準備できます。';
   const lk=!on||!cfg||!d,mv=moving();
   for(const b of root.querySelectorAll('button,input'))b.disabled=lk||(mv&&!b.closest('[data-k=lay],[data-k=dim]')&&b!==$('preset'))||b.dataset.off==='1';
@@ -452,7 +460,12 @@ function draw(){
   if(cfg)$('set').innerHTML=SET.map(([k,n,u,,lo,hi,f])=>{const v=cfg[k],L=k===4?Math.max(lo,cfg[3]+1200):lo,H=k===3?cfg[4]-1200:hi;return`<div class="st"><span>${n}</span><button data-s="${k}" data-d="-1" data-off="${v<=L?1:0}" aria-label="${n}を下げる">−</button><output class="n">${f?(v/10).toFixed(1):v}<br><small class="s">${u}</small></output><button data-s="${k}" data-d="1" data-off="${v>=H?1:0}" aria-label="${n}を上げる">＋</button></div>`}).join('');
   status()}
 function twice(b,t,fn){let h=0;const lab=b.textContent;b.onclick=()=>{if(h){clearTimeout(h);h=0;b.textContent=lab;act(fn)}else{b.textContent=t;h=setTimeout(()=>{h=0;b.textContent=lab},3000)}}}
-twice($('treset'),'もう一度押すと0になります',()=>ask('MT'));
+// トリップのボタン: 1回目で「もう一度押す」に変わり、3秒以内の2回目で0に戻る。触れた弾みの二度押し（0.4秒以内）は数えない。もう片方を押すと、先の方は取り消し。Aは給油までの距離も一緒に戻るので、そう書く
+const calm=[];
+for(const[k,...a]of[['ta'],['tb',1]]){const b=$(k),t=b.querySelector('i'),fuel=()=>k==='ta'&&!$('tb').hidden,lab=()=>fuel()?'0に戻す（給油も）':'0に戻す';let h=0,at=0,done=0;
+  const off=()=>{clearTimeout(h);h=0;delete b.dataset.h;name()};const name=()=>{const s=h?fuel()?'もう一度（給油も）':'もう一度押す':done?'戻しました':lab();if(t.textContent!==s)t.textContent=s};calm.push(off);names.push(name);name();
+  b.onclick=()=>{const now=performance.now();if(!h){for(const f of calm)f();at=now;b.dataset.h=1;h=setTimeout(off,3000);name();return}if(now-at<400)return;
+    off();act(async()=>{await ask('MT',...a);done=1;name();setTimeout(()=>{done=0;name()},2000)})}}
 twice($('fuel'),'もう一度押すと満タンに戻ります',()=>ask('MF'));
 twice($('clear'),'もう一度押すと全部消えます',()=>ask('MX',0));
 $('preset').onclick=()=>act(()=>ask('MP'));
@@ -487,7 +500,7 @@ const has=()=>!!link&&hasMeter;
 function metView(){             // メーターがいない時は、使えないボタンを並べずに、何が足りないかだけ書く
   const ok=has();$('metC').hidden=!!link;$('phone').hidden=!ok;$('menu').hidden=!ok||pane!=='home';$('mbar').hidden=!ok||pane==='home';$('metT').hidden=ok&&pane!=='set';$('metT').textContent=ok&&pane==='set'?'設定':'メーター';if(ok&&pane==='home')$('metT').hidden=true;
   $('metS').hidden=ok;$('metS').textContent=!link?'CDIにつながると、その先のメーターも操作できます。':performance.now()-metAt<4000?'メーターを探しています…':kind==='usb'?'メーターは、XIAOにつながっている時だけ使えます。':'メーターから返事がありません。メーターを付けていない時は、この画面は使いません。付けている時は、メーターの電源と、CDIとの線を確かめてください。';
-  if(ok){const q=k=>$('phone').querySelector(`[data-k=${k}]`),t=k=>q(k).textContent,S={dim:q('dim').querySelector('[aria-pressed=true]')?.textContent,trip:t('trip')+' km',fuel:'あと'+t('left')+' km',run:q('list').querySelector('.best b')?.textContent||'記録なし',cdi:live?(live.fault&~32?'異常あり':live.rpm>0?'運転中':'停止'):'--',set:''};for(const b of $('menu').children){const v=S[b.dataset.p]||'　',e=b.lastChild;if(e.textContent!==v)e.textContent=v}pages()}
+  if(ok){const q=k=>$('phone').querySelector(`[data-k=${k}]`),t=k=>q(k).textContent,S={dim:q('dim').querySelector('[aria-pressed=true]')?.textContent,trip:t('odo')+' km',fuel:'あと'+t('left')+' km',run:q('list').querySelector('.best b')?.textContent||'記録なし',cdi:live?(live.fault&~32?'異常あり':live.rpm>0?'運転中':'停止'):'--',set:''};for(const b of $('menu').children){const v=S[b.dataset.p]||'　',e=b.lastChild;if(e.textContent!==v)e.textContent=v}pages()}
 }
 function goPane(p){pane=p;pg=0;$('phone').dataset.p=p;$('vmet').scrollTop=0;metView()}
 function pages(){               // 0-100の記録と設定は、入る数だけ出して「前へ」「次へ」でめくる
