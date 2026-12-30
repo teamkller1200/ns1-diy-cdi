@@ -15,7 +15,7 @@ Pro Micro（ATmega32U4、5V/16MHz）用。ピンと時間は `../hardware/回路
 | 場所 | 中身 |
 |---|---|
 | `ns1_cdi/` | 点火プログラム0.1（控え）。Arduino IDEで `ns1_cdi.ino` を開く。**設定は全部 `config.h`** |
-| `web/ns1-cdi.html` | スマホの画面。開くとつなぐ相手を選び、つながるとカーブの表示、A/B/Cの選択、変更の貼り付け。下の3つのボタンでカーブ、ログ、メーターを切り替える。ログ以外はスクロールなしの1画面。この1ファイルで動く（元は `index.src.html`。`tools/build_web.sh` で作り直す） |
+| `web/ns1-cdi.html` | スマホの画面。開くとつなぐ相手を選び、つながるとカーブの表示、A/B/Cの選択、変更の貼り付け。下の3つのボタンでカーブ、ログ、メーターを切り替え、次に開いた時は最後に見ていた所から始まる。ログ以外はスクロールなしの1画面。この1ファイルで動く（元は `index.src.html`。`tools/build_web.sh` で作り直す） |
 | `tools/ns1_curve.py` | PCからUSBでカーブを読み書きする道具（要 pyserial） |
 | `tools/ns1_log.py` | XIAOのUSBから走行ログを取り出し、CSVとまとめを作る道具（要 pyserial） |
 | `bridge/ns1_ble_bridge/` | XIAO ESP32C3のプログラム。CDI・スマホ・PC・メーターの橋渡しと走行ログ |
@@ -88,7 +88,7 @@ Arduino IDEで「esp32 by Espressif」3.3.x を入れ、`bridge/ns1_ble_bridge/n
 感じたことと回転数から変更を決め、下の短い形で書く（人が書いてもAIに書かせてもいい）。書き込みは2通り。
 
 - **スマホ（Bluetooth）**: 下の形の変更をコピー → 「コピーした変更を貼る」（ボタンから貼れないブラウザでは欄が出るので、そこに貼る）→ 今のカーブと重ねて見る → 「Bに保存して使う」（保存先は選べる）。ボタンはどれも手袋用に縦横72px（iPhoneで約11〜12mm）以上。画面に触れて反応する手袋が要る
-- 上の帯に、つながっているか、エンジンが回っているか、電池の電圧、異常が出る。切れたら「つなぎ直す」1回で戻る
+- 上の帯に、つながっているか、エンジンが回っているか、電池の電圧、異常が出る。押すとつなぐ相手の画面、異常が出ている時は異常の詳細が開き、「戻る」で元の画面に戻る。切れたら見ていた画面に知らせが出て、「つなぎ直す」1回で続きに戻る
 - **PC（USB）**: `python tools/ns1_curve.py COM5 write B --from A "5000-6000 +0.5"` → `use B`
 
 貼る形（前後に普通の文があってもいい。`A` は元にするプリセット、省くと使用中のもの。`base=照合値` を足すと、違うカーブなら断る）:
@@ -124,7 +124,8 @@ Arduino IDEで「esp32 by Espressif」3.3.x を入れ、`bridge/ns1_ble_bridge/n
 橋渡しとログ（PCの上）
 - `test/test_log.cpp`: 1時間の走行を別に書いた読み手で全点一致、満杯で60周、電源断6,000回、書き込みが化けるフラッシュ、でたらめな受信200万文字
 - 画面 ⇔ にせのBluetooth ⇔ 本物の橋渡し ⇔ simavrのCDI、で記録から取り出し・グラフ・書き出しまで通し。PCの道具とまとめが一致
-- `test/test_trip.js`: トリップA/Bの表示とリセット、給油の距離との連動、メーターのハンドルのボタンを、画面 ⇔ 橋渡し ⇔ 本物のメーターのプログラム（PCの上）で通し。1回押し、弾みの二度押し、A→Bの順に押した時、走行中は0に戻らない。電源の入れ直しと、前の版の保存からの引き継ぎも確認
+- `test/test_trip.js`: トリップA/Bと給油のリセット（どれも2回押し）、Aと給油の距離の連動、メーターのハンドルのボタンを、画面 ⇔ 橋渡し ⇔ 本物のメーターのプログラム（PCの上）で通し。1回押し、弾みの二度押し、A→Bの順に押した時、走行中は0に戻らない。電源の入れ直しと、前の版の保存からの引き継ぎも確認
+- `test/test_nav.js`: 画面の行き来。異常の詳細を開いて戻る、切れた時とつなぎ直した後、開き直した時の始まりの画面、記録の消し方（どれも2回押し、走行中は押せない）
 - `test/test_fit.js`: ログ以外の画面が、縦向きのiPhone SEから16 Pro Maxの大きさまで（ブラウザのバーを引いた目安の375x548〜440x760）、知らせが出た時も1画面に収まり、ボタンが72px以上。iPhoneの実物とBluefyでは未確認
 - Espressif公式コア3.3.4のヘッダーとライブラリで、文法・型・リンクまで通した（Ubuntuのコンパイラー。約655KB、区画1,835KB）
 
@@ -157,4 +158,4 @@ Arduino IDEで「esp32 by Espressif」3.3.x を入れ、`bridge/ns1_ble_bridge/n
 - Pro Microの書き込み用プログラムは、5Vが約2.6V以下まで一瞬落ちて戻る再起動だと8秒待つことがある（標準のもののソースで確認。互換機のものは未確認）。C1の470µFとD8はこれを防ぐ役目も持つ
 
 ## 試験のやり直し
-`sh tools/test_avr.sh`（simavr 1.6には`test/simavr-1.6-ns1.patch`が要る）、`g++ -std=c++17 -O2 -I ns1_cdi test/test_tracker.cpp`、`g++ -std=c++17 -I ns1_cdi test/test_core.cpp ns1_cdi/core.cpp`、`node test/test_page.js 模擬器 elf`、`node test/test_fit.js`、`node test/test_trip.js bridge_host（-DMETER付き） 模擬器 elf`、`python3 test/test_curve_tool.py 模擬器 elf`、`test/test_log.cpp`、`test/bridge_host.cpp`＋`test/test_log_tool.py`、`tools/check_esp32.sh`
+`sh tools/test_avr.sh`（simavr 1.6には`test/simavr-1.6-ns1.patch`が要る）、`g++ -std=c++17 -O2 -I ns1_cdi test/test_tracker.cpp`、`g++ -std=c++17 -I ns1_cdi test/test_core.cpp ns1_cdi/core.cpp`、`node test/test_page.js 模擬器 elf`、`node test/test_fit.js`、`node test/test_nav.js`、`node test/test_trip.js bridge_host（-DMETER付き） 模擬器 elf`、`python3 test/test_curve_tool.py 模擬器 elf`、`test/test_log.cpp`、`test/bridge_host.cpp`＋`test/test_log_tool.py`、`tools/check_esp32.sh`

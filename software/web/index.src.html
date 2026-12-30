@@ -25,7 +25,7 @@ button:disabled{color:var(--dim);border-color:var(--line);cursor:default}:focus-
 .big{display:block;width:100%;min-height:84px;font-size:20px;line-height:1.3}.big small{display:block;font-size:15px;font-weight:400;color:var(--sub)}
 .go:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--bg)}.go:not(:disabled) small{color:inherit;opacity:.8}
 .col{display:grid;gap:14px}.num{font-family:var(--num);font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 0 7px var(--glow)}
-/* 一番上: 今の状態。押すと、つなぐ相手を選ぶ */
+/* 一番上: 今の状態。押すと、つなぐ相手を選ぶ。異常が出ている時は、異常の詳細 */
 #conn{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;padding:6px 14px}
 #lamp{width:16px;height:16px;border-radius:50%;border:2px solid var(--dim)}#lamp[data-c]{background:var(--c);border-color:var(--c);box-shadow:0 0 9px color-mix(in srgb,var(--c) 55%,transparent)}
 [data-c=g]{--c:var(--green)}[data-c=a]{--c:var(--amber)}[data-c=r]{--c:var(--red)}
@@ -73,12 +73,12 @@ section.p{margin-top:26px}section.p p{min-height:24px}.plot{display:block;width:
 #phone{--bg:light-dark(#f3f4f5,#030304);--card:var(--face);--ink:light-dark(#0b0c0e,#f7f7f5);--sub:light-dark(#555a61,#9ea2a7);--line:light-dark(#d8dbdf,#25272a);--hot:light-dark(#0b0c0e,#f7f7f5);--sel:light-dark(#dfe2e5,#2a2c30);--red:light-dark(#c4121c,#ff3b2e);--good:light-dark(#0f8a43,#2fdf6b);font-size:17px;gap:0}
 #phone section{background:none;border-radius:0;padding:0;gap:10px}#phone>.msg,#phone>[data-k=run]{order:-2;border-radius:0;outline:0;border-left:6px solid var(--red);background:var(--face)}#phone>[data-k=run]{padding:10px 14px;border-color:var(--amber);margin-bottom:12px}
 #phone button{min-height:72px;min-width:72px;border:2px solid var(--unlit);border-radius:4px;background:var(--face)}#phone button:disabled{opacity:1;color:var(--dim);border-color:var(--line)}#phone button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}#phone button[aria-pressed=true]:disabled{background:var(--unlit);color:var(--bg)}
-#phone li button[data-h]{background:var(--red);border-color:var(--red);color:light-dark(#fff,#030304)}
+#phone button[data-h]{background:var(--red);border-color:var(--red);color:light-dark(#fff,#030304)}
 #phone .two,#phone .seg{gap:14px}#phone .big{font-size:28px;min-height:0;display:block}#phone .big small{display:inline}#phone .n,#phone dd,#phone li b{font-family:var(--num)}#phone .n b{font-size:22px}#phone .st{grid-template:auto auto/72px 1fr 72px;gap:0 14px}#phone .st>button{grid-row:1/3}#phone .st>:first-child{grid-column:2;grid-row:1;text-align:center;font-size:15px;color:var(--sub);align-self:end}#phone .st>output{grid-column:2;grid-row:2;align-self:start;font-size:24px;line-height:1.15}#phone .st>output br{display:none}#phone .st>:nth-child(2){grid-column:1}#phone .st>:nth-child(4){grid-column:3}
-#phone section{display:none}#phone[data-p=home] section:nth-of-type(1),#phone[data-p=home] section:nth-of-type(5),#phone[data-p=dim] section:nth-of-type(5),#phone[data-p=trip] section:nth-of-type(1),#phone[data-p=fuel] section:nth-of-type(2),#phone[data-p=run] section:nth-of-type(3),#phone[data-p=cdi] section:nth-of-type(4),#phone[data-p=set] section:nth-of-type(6){display:grid}
-#phone[data-p=home] section:nth-of-type(1)>:not([data-k=trips]),#phone[data-p=home] section:nth-of-type(5)>:nth-child(n+3),#phone[data-p=dim] section:nth-of-type(5)>:nth-child(-n+2),#phone summary{display:none}#phone details>div{margin:0;gap:12px}#phone:not([data-last]) [data-k=odof],#phone:not([data-last]) [data-k=clear]{display:none!important}#phone[data-p=set] [data-k=lock]:empty{display:none}#phone [data-k=msg],#phone [data-k=run]{font-size:15px;line-height:1.4;padding:8px 14px;margin:0 0 10px}#phone dl{gap:2px 16px;font-size:16px}#phone li{padding:7px 0;line-height:1.3}
-#phone[data-p=home] section:nth-of-type(1){margin-bottom:12px}#phone .tr{padding:2px 6px}#phone .tr[data-h]{background:var(--red);border-color:var(--red);color:light-dark(#fff,#030304)}
-#menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}#menu button{padding:4px 2px;line-height:1.3}#menu small,#mbar small{display:block;font-size:14px;font-weight:400;color:var(--sub)}#mbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:auto;padding-top:10px}#mbar button{line-height:1.3}#phone li{grid-template-columns:1fr auto 84px}#phone li b{font-size:28px}#phone input{border-radius:4px;border-color:var(--unlit);background:var(--face)}
+#phone section{display:none}#phone[data-p=home] section:nth-of-type(1),#phone[data-p=home] section:nth-of-type(4),#phone[data-p=dim] section:nth-of-type(4),#phone[data-p=trip] section:nth-of-type(1),#phone[data-p=run] section:nth-of-type(2),#phone[data-p=cdi] section:nth-of-type(3),#phone[data-p=set] section:nth-of-type(5){display:grid}
+#phone[data-p=home] section:nth-of-type(1)>:not([data-k=trips]),#phone[data-p=home] section:nth-of-type(4)>:nth-child(n+3),#phone[data-p=dim] section:nth-of-type(4)>:nth-child(-n+2),#phone[data-p=trip] [data-k=fuel],#phone summary{display:none}#phone details>div{margin:0;gap:12px}#phone:not([data-last]) [data-k=odof],#phone:not([data-last]) [data-k=clear]{display:none!important}#phone[data-p=set] [data-k=lock]:empty{display:none}#phone [data-k=msg],#phone [data-k=run]{font-size:15px;line-height:1.4;padding:8px 14px;margin:0 0 10px}#phone dl{gap:2px 16px;font-size:16px}#phone li{padding:7px 0;line-height:1.3}
+#phone[data-p=home] section:nth-of-type(1){margin-bottom:12px}#phone .trs{gap:12px}#phone .tr{padding:2px 0}#phone .tr b{font-size:22px}#phone .tr small{margin-left:2px}
+#menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:14px}#menu button{grid-column:span 2;padding:4px 2px;line-height:1.3}#menu button:nth-child(n+4){grid-column:span 3}#menu small,#mbar small{display:block;font-size:14px;font-weight:400;color:var(--sub)}#mbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:auto;padding-top:10px}#mbar button{line-height:1.3}#phone li,#phone .pk{grid-template-columns:1fr auto 84px;border-top:1px solid var(--line);min-height:87px}#phone .pk{margin-bottom:-10px;padding:7px 0;gap:12px}#phone li button,#phone .pk button{padding:4px}#phone li b,#phone .pk b{font-size:28px;font-family:var(--num)}#phone input{border-radius:4px;border-color:var(--unlit);background:var(--face)}
 </style></head><body>
 <header><h1 hidden>NS-1 CDI調整</h1><button id="conn"><i id="lamp"></i><span><b id="cn">接続中…</b><small id="cs"></small></span><span id="ch">変更</span></button></header>
 <main id="vcon" hidden><h2 id="conT">CDIにつなぐ</h2><p id="conS" class="msg" data-c="a" role="status" style="margin:12px 0 0" hidden></p>
@@ -90,7 +90,7 @@ section.p{margin-top:26px}section.p p{min-height:24px}.plot{display:block;width:
 <p class="s" id="note" role="status"></p>
 <p id="pasteS" role="status"></p><button id="look" class="big">コピーした変更を貼る</button>
 </main>
-<main id="vflt" hidden><h2>CDIの異常</h2><ul id="flist" style="margin:8px 0 12px"></ul><button id="fback" class="big push">戻る</button></main>
+<main id="vflt" hidden><h2>CDIの異常</h2><ul id="flist" style="margin:8px 0 12px"></ul><div class="pair push"><button id="fback" class="big">戻る</button><button id="fcon" class="big">相手を変える</button></div></main>
 <main id="vput" hidden><h2>変更を貼る</h2><p class="s">このブラウザではボタンから読めないので、下の欄に貼ってください。貼ると、そのまま確認に進みます。</p>
 <textarea id="paste" class="fill" style="max-height:260px" aria-label="変更を貼る欄" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="NS1-CURVE A&#10;5000-6000 +0.5"></textarea><p id="putS" class="msg" data-c="a" role="alert" hidden></p>
 <div class="pair push" style="grid-auto-columns:auto;grid-template-columns:1fr 2.2fr"><button id="back2" class="big">やめる</button><button id="look2" class="big go">今のカーブと重ねて見る</button></div></main>
@@ -124,7 +124,7 @@ const hex=v=>v.toString(16).toUpperCase().padStart(4,'0');
 const frame=s=>'$'+s+'*'+hex(crc(new TextEncoder().encode(s)))+'\n';
 const hash=p=>hex(crc(p.flatMap(v=>[v&255,v>>8&255])));
 let buf='', rid=1; const wait=new Map();
-function feed(s){if(phone&&view==='met')phone.feed(s);buf+=s;let i;while((i=buf.indexOf('\n'))>=0){const l=buf.slice(0,i).trim();buf=buf.slice(i+1);const m=/\$([^$*]*)\*([0-9A-F]{4})$/.exec(l);if(m&&hex(crc(new TextEncoder().encode(m[1])))===m[2])got(m[1].split(','))}if(buf.length>4000)buf=''}
+function feed(s){if(phone&&under(view)==='met')phone.feed(s);buf+=s;let i;while((i=buf.indexOf('\n'))>=0){const l=buf.slice(0,i).trim();buf=buf.slice(i+1);const m=/\$([^$*]*)\*([0-9A-F]{4})$/.exec(l);if(m&&hex(crc(new TextEncoder().encode(m[1])))===m[2])got(m[1].split(','))}if(buf.length>4000)buf=''}
 function got(f){
   lastRx=performance.now();
   if(f[0][0]==='M'){if(f[0]==='MD')hasMeter=true;return}
@@ -191,30 +191,33 @@ async function usbLink(){
   const l={port:p,name:'USB',send:t=>w.write(new TextEncoder().encode(t)),async close(){try{await r.cancel();w.releaseLock();await p.close()}catch{}}};
   (async()=>{try{for(;;){const{value,done}=await r.read();if(done)break;if(tok===me)feed(td.decode(value))}}catch{}r.releaseLock();if(link===l)lost()})();return l;
 }
-let step='';const stage=t=>{step=t;strip()};
+let step='',gone='';const stage=t=>{step=t;strip()};   // gone = 切れた時の知らせ。ログとメーターの画面にも出す
 function lost(){
-  ready=false;hasLog=hasMeter=false;link=null;live=null;fbits=0;
+  ready=false;hasLog=hasMeter=false;link=null;live=null;was='';fbits=0;
   const m=busy?'書いている途中で切れました。つなぎ直して、カーブを確かめてください。':plan?'貼った変更は、まだ保存していません。':'';
-  if(!busy)plan=null;say('接続が切れました。CDIは保存済みのカーブで点火を続けます。'+(m?'\n'+m:''));
-  if(!(view==='ride'&&cur))show('cdi');strip();draw();   // 読み終わった走行を見ている時は、そのまま見られる
+  if(!busy)plan=null;gone='接続が切れました。CDIは保存済みのカーブで点火を続けます。';say(gone+(m?'\n'+m:''));
+  // 見ていた画面のまま、そこに知らせと「つなぎ直す」を出す。読み終わった走行は、そのまま見られる。読んでいる途中なら一覧へ
+  const ok=v=>v==='log'||v==='met'||v==='ride'&&cur?v:v==='ride'?'log':'cdi';
+  if(view==='con')from=ok(from);else{const v=ok(under(view));if(v!==view)show(v);if(v==='log')listRides(true);else if(v==='met')metView()}strip();draw();
 }
 async function connect(k,again){
   if(busy||conning)return;const old=link,kin=kind,ot=tok;conning=true;conErr('');
   try{stage('相手を選んでください');buttons();const l=await(k==='ble'?bleLink(again?lastBle:null):k==='usb'?usbLink():simLink());
-    ready=false;stage('カーブを読んでいます');if(old&&old!==l&&!(l.dev&&old.dev===l.dev)&&old!==null&&link===old)old.close();link=l;kind=k;buf='';live=null;hasMeter=false;if(k==='sim')tok=null;
-    await readAll();if(k==='sim')await seed();hasLog=await ask('LI',','+Math.floor(Date.now()/1000)).then(()=>true,()=>false);ready=true;conning=false;say('');fault(0);$('pasteS').textContent='';sweep=true;if(view==='con')show('cdi')
+    ready=false;stage('カーブを読んでいます');if(old&&old!==l&&!(l.dev&&old.dev===l.dev)&&old!==null&&link===old)old.close();link=l;kind=k;buf='';live=null;was='';hasMeter=false;if(k==='sim')tok=null;
+    await readAll();if(k==='sim')await seed();hasLog=await ask('LI',','+Math.floor(Date.now()/1000)).then(()=>true,()=>false);ready=true;conning=false;say('');fault(0);$('pasteS').textContent='';sweep=true;gone='';if(view==='con')go(from);else refresh()
   }catch(e){conning=false;if(link===old&&old){tok=ot;if(old.dev&&!old.dev.gatt.connected)lost()}
     if(e.name==='NotFoundError'&&!again){strip();buttons();return}                    // 選ばずに閉じただけ。前の接続はそのまま
     if(link&&!ready){const l=link;link=null;live=null;kind=kin;try{l.close()}catch{}}
-    show('con');conErr('つなげませんでした。'+(/[ぁ-んァ-ヶ一-龥]/.test(e.message)?e.message+'。':'相手から返事がありませんでした。')+(k==='ble'?'\n・キーがONか\n・スマホのBluetoothがONか\n・ほかのスマホやPCがつないだままでないか':k==='usb'?'\n・ケーブルが奥まで入っているか\n・ほかの画面や道具が同じUSBを使っていないか':'')+(/[ぁ-んァ-ヶ一-龥]/.test(e.message)?'':'\n（理由: '+e.message+'）'))}
+    toCon();conErr('つなげませんでした。'+(/[ぁ-んァ-ヶ一-龥]/.test(e.message)?e.message+'。':'相手から返事がありませんでした。')+(k==='ble'?'\n・キーがONか\n・スマホのBluetoothがONか\n・ほかのスマホやPCがつないだままでないか':k==='usb'?'\n・ケーブルが奥まで入っているか\n・ほかの画面や道具が同じUSBを使っていないか':'')+(/[ぁ-んァ-ヶ一-龥]/.test(e.message)?'':'\n（理由: '+e.message+'）'))}
   strip();draw();buttons();
 }
 const hasBle=!!navigator.bluetooth,hasUsb='serial'in navigator,framed=(()=>{try{return window.top!==window}catch{return true}})();
 {const b=$('cBle'),u=$('cUsb');b.innerHTML='Bluetooth<small>'+(framed?'この画面からは使えません':hasBle?'CDIの電源を入れてから押してください':'このブラウザは対応していません')+'</small>';u.innerHTML='USB<small>'+(framed?'ここでは使えません':'PCにケーブルで')+'</small>';u.hidden=!hasUsb;$('cSim').classList.toggle('go',framed||!hasBle&&!hasUsb)}
 $('connHelp').textContent=framed?'別のページの枠の中では、見本だけ試せます。':hasBle||hasUsb?'':'iPhoneなら、Bluefyというブラウザアプリか、Safariの拡張機能beacioを使うとつなげます。';
-$('conn').onclick=()=>{if(busy||conning||plan)return;if(view==='con'){if(link||slots[0])show('cdi')}else{conErr('');show('con')}};
+let connAt=0;                 // 上の帯: ふだんはつなぐ画面、異常が出ている時は異常の詳細。もう一度押すと、元いた画面へ
+$('conn').onclick=()=>{const n=performance.now(),soon=n-connAt<400;connAt=n;if(soon||busy||conning||plan)return;if(view==='con'){if(link||slots[0])goBack()}else if(view==='flt')goBack();else if(link&&fbits)toFlt();else toCon()};
 $('cSim').onclick=()=>connect('sim');$('cBle').onclick=()=>connect('ble');$('cUsb').onclick=()=>connect('usb');
-$('re').onclick=()=>{if(kind==='ble'&&lastBle)connect('ble',true);else show('con')};$('logC').onclick=$('metC').onclick=()=>{conErr('');show('con')};
+$('re').onclick=$('logC').onclick=$('metC').onclick=()=>{if(kind==='ble'&&lastBle)connect('ble',true);else toCon()};
 function conErr(t){$('conS').textContent=t;$('conS').hidden=!t}
 // 知らせは2つ: 操作や接続の結果（say）と、CDIが送ってくる異常（fault）。片方が消えても、もう片方は残す
 const HOTF=16|128|256|1024;   // 点火か充電が止まっている異常
@@ -223,14 +226,14 @@ let sayMsg='',fbits=0;
 const FS={1:'信号切れ',2:'ノイズ',4:'保存データの破損',8:'カーブの破損',16:'電圧不足で点火停止',32:'再起動',64:'点火の遅れ',128:'過電圧で昇圧停止',256:'停止入力',512:'D7のパルスなし',1024:'SCRが切れない'};
 function say(t){sayMsg=t;alerts()}
 const fkeys=()=>Object.keys(FAULT).filter(k=>fbits&k).sort((a,b)=>!!(b&HOTF)-!!(a&HOTF)||a-b);   // 点火が止まる異常を先に
-function fault(f){if(f!==fbits){fbits=f;alerts()}}
+function fault(f){if(f!==fbits){fbits=f;alerts();strip()}}
 function alerts(){                // 異常が1つなら文で、2つ以上なら短い名前で。押すと全部の文を出す
   const k=fkeys(),b=$('fb');b.hidden=!k.length;b.dataset.c=fbits&HOTF?'r':'a';
   b.innerHTML=!k.length?'':PLUG+`<span>${k.length<2?FAULT[k[0]]:k.slice(0,3).map(q=>FS[q]).join('、')+(k.length>3?`、ほか${k.length-3}つ`:'')}</span><small>詳細</small>`;
   $('flist').innerHTML=k.length?k.map(q=>`<li>${FAULT[q]}</li>`).join(''):'<li>今は、異常はありません。</li>';$('flist').classList.toggle('many',k.length>5);
   $('alert').hidden=!sayMsg;$('alert').textContent=sayMsg;told()}
 const told=()=>$('vcdi').classList.toggle('told',!!(fbits||sayMsg||$('pasteS').textContent));
-$('fb').onclick=()=>show('flt');$('fback').onclick=()=>show('cdi');
+$('fb').onclick=()=>toFlt();$('fback').onclick=()=>goBack();$('fcon').onclick=()=>toCon();
 
 // ---- 表示 ----
 let sweep=false,drawAt=0;
@@ -241,7 +244,7 @@ function strip(){             // 一番上の帯。つながっているか、�
   else{n=kind==='sim'?'見本（模擬CDI）':link.name;
     if(!live){c='a';s='CDIからの知らせを待っています'}
     else{const f=live.fault&~32;c=f&HOTF?'r':f?'a':'g';s=(f?'異常あり、':'')+(live.rpm>0?`${(Math.round(live.rpm/10)*10).toLocaleString()}回転`:f?'停止':'エンジン停止')+`、電池 ${(live.bat/1000).toFixed(1)}V`}}
-  const L=$('lamp');c?L.dataset.c=c:delete L.dataset.c;if($('cn').textContent!==n)$('cn').textContent=n;if($('cs').textContent!==s)$('cs').textContent=s;$('ch').textContent=conning||plan?'':view==='con'?(link||slots[0]?'閉じる':''):link?'変更':'つなぐ';
+  const L=$('lamp');c?L.dataset.c=c:delete L.dataset.c;if($('cn').textContent!==n)$('cn').textContent=n;if($('cs').textContent!==s)$('cs').textContent=s;$('ch').textContent=conning||plan?'':view==='con'?(link||slots[0]?'閉じる':''):view==='flt'?'閉じる':!link?'つなぐ':fbits?'詳細':'変更';
 }
 let was='';
 function onLive(){
@@ -261,7 +264,7 @@ let want=-1;
 function buttons(){
   const run=live&&live.rpm>0,on=ready&&!!link;
   $('pre').innerHTML=slots.map((p,i)=>p?`<button data-u="${i}" aria-pressed="${on&&i===active}" class="${busy&&i===want?'wait':''}" ${i===active||busy||!ready||!live||run?'disabled':''}><b>${NAME[i]}</b><span>${busy&&i===want?'切り替え中':i===active?(on?'使用中':'最後に使用'):gist(p,slots[active])}</span></button>`:'').join('');
-  const can=ready&&live&&!run&&!busy;$('save').disabled=!can;$('look').disabled=!ready||busy;$('look').hidden=!link;$('re').hidden=!!link||conning;$('re').textContent=slots[0]?'つなぎ直す':'CDIにつなぐ';
+  const can=ready&&live&&!run&&!busy;$('save').disabled=!can;$('look').disabled=!ready||busy;$('look').hidden=!link;for(const k of['re','logC','metC']){$(k).hidden=!!link||conning;$(k).textContent=slots[0]?'つなぎ直す':'CDIにつなぐ'}
   for(const[id,ok]of[['cBle',hasBle&&!framed],['cUsb',hasUsb&&!framed],['cSim',1]])$(id).disabled=conning||!ok;
   $('dst').innerHTML=NAME.map((n,i)=>`<button data-u="${i}" aria-pressed="${i===dst}" ${busy?'disabled':''}><b>${n}</b><span>${i===dst?'ここに保存':i===active?'使用中':'　'}</span></button>`).join('');$('dstS').textContent=`${NAME[dst]}の今の中身は消えます。`;
   $('cancel').disabled=busy;$('save').textContent=busy?'CDIに書いています…':run?'エンジンを止めると保存できます':!live?'CDIの返事を待っています':NAME[dst]+'に保存して使う';
@@ -353,35 +356,42 @@ $('save').onclick=async()=>{
 };
 /*@@PHONE@@*/
 // ---- 画面の切り替え。ふだんは下の3つ（カーブ、ログ、メーター）。つなぐ、貼る、確認は、用がある時だけ ----
-let view='cdi',phone=null,rideTok=0;const TAB={cdi:'cdi',log:'log',ride:'log',met:'met'};
+let view='cdi',phone=null,rideTok=0,from=['log','met'].includes(store.get('tab'))?store.get('tab'):'cdi';const TAB={cdi:'cdi',log:'log',ride:'log',met:'met'};
+// from = つなぐ画面と異常の詳細から戻る先。開いた時は、前に最後に見ていた画面
+const under=v=>v==='flt'?from:v;                             // 異常の詳細を見ている間も、下の画面（メーターの受信、走行の読み込み）は止めない
+const refresh=()=>{const v=under(view);if(v==='log')listRides(true);else if(v==='met')openMeter(true)};
+function go(v){if(v==='ride'&&!cur)v='log';show(v);refresh()}
+function toCon(){conErr('');if(view!=='con'&&view!=='flt')from=view;show('con')}
+function toFlt(){from=view;show('flt')}
+function goBack(){if(view==='flt'){show(from);if(from==='ride')drawRide();else if(from==='met')metView()}else go(from)}
 function show(v){
-  if(phone&&view==='met'&&v!=='met')phone.close();if(view==='ride'&&v!=='ride')rideTok++;view=v;
+  const a=under(view),b=under(v);if(phone&&a==='met'&&b!=='met')phone.close();if(a==='ride'&&b!=='ride')rideTok++;view=v;if(TAB[v])store.set('tab',TAB[v]);
   for(const k of['con','cdi','flt','put','plan','log','ride','met'])$('v'+k).hidden=k!==v;
   $('act').hidden=v!=='plan';$('tabs').hidden=!TAB[v];document.body.classList.toggle('plan',v==='plan');for(const b of $('tabs').children)b.dataset.v===TAB[v]?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
   $('v'+v).scrollTop=0;draw()}
 // キーボードが出ている間は、見えている高さに合わせる
 if(window.visualViewport)visualViewport.onresize=()=>{const h=visualViewport.height,k=view==='put'&&innerHeight-h>120;document.body.classList.toggle('kb',k);document.body.style.height=k?h+'px':'';if(k)window.scrollTo(0,0)};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;show(v);if(v==='log')listRides(true);else if(v==='met')openMeter()};
-document.querySelector('[data-back]').onclick=()=>show('log');
+document.querySelector('[data-back]').onclick=()=>link?show('log'):go('log');
 let metAt=0;
-const PANE={dim:'明るさ',trip:'距離',fuel:'給油',run:'0-100',cdi:'CDI',set:'設定'};let pane='home',pg=0;
-function openMeter(){
+const PANE={dim:'明るさ',trip:'距離',run:'記録',cdi:'CDIの状態',set:'設定'};let pane='home',pg=0;
+function openMeter(keep){       // keep = 見ていた中の画面のまま
   phone=phone||NS1Phone($('phone'),t=>link?link.send(t):Promise.reject(Error('つながっていない')));$('phone').querySelector('details').open=true;
   $('menu').innerHTML=Object.entries(PANE).map(([k,n])=>`<button data-p="${k}">${n}<small></small></button>`).join('');
-  metAt=performance.now();goPane('home');if(link&&hasMeter)phone.open();
+  metAt=performance.now();if(keep)metView();else goPane('home');if(link&&hasMeter)phone.open();
 }
 const has=()=>!!link&&hasMeter;
 function metView(){             // メーターがいない時は、使えないボタンを並べずに、何が足りないかだけ書く
-  const ok=has();$('metC').hidden=!!link;$('phone').hidden=!ok;$('menu').hidden=!ok||pane!=='home';$('mbar').hidden=!ok||pane==='home';$('metT').hidden=ok&&pane!=='set';$('metT').textContent=ok&&pane==='set'?'設定':'メーター';if(ok&&pane==='home')$('metT').hidden=true;
-  $('metS').hidden=ok;$('metS').textContent=!link?'CDIにつながると、その先のメーターも操作できます。':performance.now()-metAt<4000?'メーターを探しています…':kind==='usb'?'メーターは、XIAOにつながっている時だけ使えます。':'メーターから返事がありません。メーターを付けていない時は、この画面は使いません。付けている時は、メーターの電源と、CDIとの線を確かめてください。';
-  if(ok){const q=k=>$('phone').querySelector(`[data-k=${k}]`),t=k=>q(k).textContent,S={dim:q('dim').querySelector('[aria-pressed=true]')?.textContent,trip:t('odo')+' km',fuel:'あと'+t('left')+' km',run:q('list').querySelector('.best b')?.textContent||'記録なし',cdi:live?(live.fault&~32?'異常あり':live.rpm>0?'運転中':'停止'):'--',set:''};for(const b of $('menu').children){const v=S[b.dataset.p]||'　',e=b.lastChild;if(e.textContent!==v)e.textContent=v}pages()}
+  const ok=has();$('phone').hidden=!ok;$('menu').hidden=!ok||pane!=='home';$('mbar').hidden=!ok||pane==='home';$('metT').hidden=ok&&pane!=='set';$('metT').textContent=ok&&pane==='set'?'設定':'メーター';if(ok&&pane==='home')$('metT').hidden=true;
+  $('metS').hidden=ok;$('metS').textContent=conning&&!link?'つながるのを待っています。':!link?gone||'CDIにつながると、その先のメーターも操作できます。':performance.now()-metAt<4000?'メーターを探しています…':kind==='usb'?'メーターは、XIAOにつながっている時だけ使えます。':'メーターから返事がありません。メーターを付けていない時は、この画面は使いません。付けている時は、メーターの電源と、CDIとの線を確かめてください。';
+  if(ok){const q=k=>$('phone').querySelector(`[data-k=${k}]`),t=k=>q(k).textContent,S={dim:q('dim').querySelector('[aria-pressed=true]')?.textContent,trip:t('odo')+' km',run:q('list').querySelector('.best b')?.textContent||'記録なし',cdi:live?(live.fault&~32?'異常あり':live.rpm>0?'運転中':'停止'):'--',set:''};for(const b of $('menu').children){const v=S[b.dataset.p]||'　',e=b.lastChild;if(e.textContent!==v)e.textContent=v}pages()}
 }
 function goPane(p){pane=p;pg=0;$('phone').dataset.p=p;$('vmet').scrollTop=0;metView()}
-function pages(){               // 0-100の記録と設定は、入る数だけ出して「前へ」「次へ」でめくる
-  const ph=$('phone'),isRun=pane==='run',isSet=pane==='set',n=isRun?ph.querySelectorAll('[data-k=list] li').length:isSet?ph.querySelectorAll('[data-k=set] .st').length:0,clr=ph.querySelector('[data-k=clear]'),tail=isSet?2:isRun&&!clr.hidden?1:0;let per=n||1;   // tail = 最後のページに置く物（オド合わせ、全部消す）が、何個分の高さか
+function pages(){               // 記録（最高回転と0-100）と設定は、入る数だけ出して「前へ」「次へ」でめくる
+  const ph=$('phone'),isRun=pane==='run',isSet=pane==='set',n=isRun?ph.querySelectorAll('[data-k=list] li').length+1:isSet?ph.querySelectorAll('[data-k=set] .st').length:0,clr=ph.querySelector('[data-k=clear]'),tail=isSet?2:isRun&&!clr.hidden?1:0;let per=n||1;   // tail = 最後のページに置く物（オド合わせ、全部消す）が、何個分の高さか
   if(isRun||isSet){const m=$('vmet'),free=m.clientHeight-parseFloat(getComputedStyle(m).paddingTop)*2-$('mbar').offsetHeight-(isSet?$('metT').offsetHeight+10:0)-[...ph.children].filter(e=>e.matches('.msg,[data-k=run]')).reduce((a,e)=>a+(e.hidden?0:e.offsetHeight+10),0)-(isRun?24+10+ph.querySelector('[data-k=runs]').offsetHeight+10:0);per=Math.max(1,Math.floor((free+(isSet?12:0))/(isSet?88:87)))}
   const last=Math.max(1,Math.ceil(n/per)+((n%per||per)+tail>per&&n?1:0));pg=Math.max(0,Math.min(pg,last-1));
-  const a=pg*per+1,z=a+per-1,sel=isRun?'#phone [data-k=list] li':'#phone [data-k=set] .st';const css=isRun||isSet?`${sel}:nth-child(-n+${a-1}),${sel}:nth-child(n+${z+1}){display:none}`:'';if($('mpg').textContent!==css)$('mpg').textContent=css;
+  const a=pg*per+1,z=a+per-1,sel=isRun?'#phone [data-k=list] li':'#phone [data-k=set] .st',o=isRun?1:0;const css=isRun||isSet?`${sel}:nth-child(-n+${Math.max(0,a-1-o)}),${sel}:nth-child(n+${z+1-o})${isRun&&pg?',#phone .pk':''}{display:none}`:'';if($('mpg').textContent!==css)$('mpg').textContent=css;
   pg===last-1?ph.dataset.last='1':delete ph.dataset.last;
   $('mp').hidden=$('mn').hidden=last<2||!(isRun||isSet);$('mp').disabled=!pg;$('mn').disabled=pg>=last-1;const t=`次へ<small>${pg+1}/${last}</small>`;if($('mn').innerHTML!==t)$('mn').innerHTML=t}
 $('menu').onclick=e=>{const b=e.target.closest('button');if(b)goPane(b.dataset.p)};$('mb').onclick=()=>goPane('home');$('mp').onclick=()=>{pg--;pages()};$('mn').onclick=()=>{pg++;pages()};
@@ -392,7 +402,7 @@ const when=(e,y)=>{const d=new Date(e*1000);return(y?`${d.getFullYear()}-${p2(d.
 const lname=r=>r.epoch?when(r.epoch):`${r.ride}番（時刻なし）`;
 async function listRides(first){
   $('more').hidden=true;if(first){rides=[];$('rides').innerHTML=''}
-  $('logC').hidden=!!link;if(!ready){$('logS').textContent=link||conning?'つながるのを待っています。':'CDIにつながると、走った記録を見られます。';return}
+  if(!ready){$('logS').textContent=link||conning?'つながるのを待っています。':gone||'CDIにつながると、走った記録を見られます。';return}
   if(!hasLog){$('logS').textContent=kind==='usb'?'Pro MicroのUSBにはログがありません。XIAOのUSBにつないでください。':'この橋渡しにはログ機能が入っていません。XIAOのプログラムを新しくしてください。';return}
   $('logS').textContent='読んでいます…';
   try{const n=+(await ask('LI',','+Math.floor(Date.now()/1000)))[3];for(let k=rides.length,e=Math.min(n,k+6);k<e;k++){const f=(await ask('LL',','+k,2500)).slice(2).map(Number);rides.push({ride:f[0],boot:f[1],first:f[2],last:f[3],used:f[4],start:f[5],end:f[6],epoch:f[7],cut:f[8]})}
@@ -465,6 +475,6 @@ $('csv').onclick=async()=>{if(!cur)return;const{r,d}=cur,name='ns1-log-'+(r.epoc
   catch(e){if(e.name!=='AbortError')rs('書き出せませんでした。まとめのコピーを使ってください。')}};
 new ResizeObserver(drawRide).observe($('vride'));
 for(const k of['cur','cur2'])new ResizeObserver(()=>requestAnimationFrame(draw)).observe($(k));
-show('cdi');if(framed){connect('sim')}else show('con');buttons();
+if(framed){show(from);refresh();connect('sim')}else show('con');buttons();
 }
 </script></body></html>
