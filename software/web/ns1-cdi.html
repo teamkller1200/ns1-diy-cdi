@@ -82,25 +82,25 @@ section.p{margin-top:26px}section.p p{min-height:24px}.plot{display:block;width:
 </style></head><body>
 <header><h1 hidden>NS-1 CDI調整</h1><button id="conn"><i id="lamp"></i><span><b id="cn">接続中…</b><small id="cs"></small></span><span id="ch">変更</span></button></header>
 <main id="vcon" hidden><h2 id="conT">CDIにつなぐ</h2><p id="conS" class="msg" data-c="a" role="status" style="margin:12px 0 0" hidden></p>
-<div class="col" style="margin-top:12px"><button id="cBle" class="big go"></button><div class="pair"><button id="cUsb" class="big"></button><button id="cSim" class="big">見本で試す<small>CDIなしで触れます</small></button></div></div><p class="s" id="connHelp" style="margin-top:14px"></p></main>
+<div class="col" style="margin-top:12px"><button id="cBle" class="big go"></button><div class="pair"><button id="cUsb" class="big"></button><button id="cSim" class="big">見本で試す</button></div></div><p class="s" id="connHelp" style="margin-top:14px"></p></main>
 <main id="vcdi">
 <div role="alert"><button id="fb" hidden></button><div id="alert" class="msg" data-c="r" hidden></div></div><button id="re" class="big go" style="margin-bottom:10px" hidden>つなぎ直す</button>
 <div class="top"><h2 id="title">カーブ</h2><p class="read" id="read"></p></div><svg id="cur" class="curve" role="img" aria-label="点火カーブ"></svg>
 <div id="pre" class="abc"></div>
 <p class="s" id="note" role="status"></p>
-<p id="pasteS" role="status"></p><div class="pair"><button id="give" class="big">カーブをコピー</button><button id="look" class="big">変更を貼る</button></div>
+<p id="pasteS" role="status"></p><div class="pair" style="margin-top:14px"><button id="give" class="big">カーブをコピー</button><button id="look" class="big">変更を貼る</button></div>
 </main>
 <main id="vflt" hidden><h2>CDIの異常</h2><ul id="flist" style="margin:8px 0 12px"></ul><div class="pair push"><button id="fback" class="big">戻る</button><button id="fcon" class="big">相手を変える</button></div></main>
-<main id="vput" hidden><h2>変更を貼る</h2><p class="s">このブラウザではボタンから読めないので、下の欄に貼ってください。貼ると、そのまま確認に進みます。</p>
+<main id="vput" hidden><h2>変更を貼る</h2>
 <textarea id="paste" class="fill" style="max-height:260px" aria-label="変更を貼る欄" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="NS1-CURVE A&#10;5000-6000 +0.5"></textarea><p id="putS" class="msg" data-c="a" role="alert" hidden></p>
 <div class="pair push" style="grid-auto-columns:auto;grid-template-columns:1fr 2.2fr"><button id="back2" class="big">やめる</button><button id="look2" class="big go">重ねて見る</button></div></main>
-<main id="vplan" hidden><div class="top"><h2 id="planT"></h2><p class="read" id="read2"></p></div><p class="s" id="planL"></p><svg id="cur2" class="curve" role="img" aria-label="今のカーブと新しいカーブ"></svg>
-<ul id="chg"></ul><p class="lb two"><span>保存先<small id="dstN"></small></span><span class="s" id="dstS"></span></p><div id="dst" class="abc"></div></main>
+<main id="vplan" hidden><div class="top"><h2 id="planT"></h2><p class="read" id="read2"></p></div><svg id="cur2" class="curve" role="img" aria-label="今のカーブと新しいカーブ"></svg>
+<ul id="chg"></ul><p class="lb two"><span>保存先</span><span class="s" id="dstS"></span></p><div id="dst" class="abc"></div></main>
 <main id="vlog" hidden><h2>走行ログ</h2><p id="logS" role="status" style="margin:6px 0 14px"></p><button id="logC" class="big go" hidden>CDIにつなぐ</button><div id="rides" class="col"></div><button id="more" class="big" style="margin-top:14px" hidden>もっと前を見る</button></main>
 <main id="vride" hidden><div class="bar"><button data-back>戻る</button><h2 id="rT"></h2></div>
 <div id="rL"><p id="rP" role="status"></p><progress id="rB" max="1" value="0"></progress></div>
 <div id="rV" hidden><div class="kv" id="rK"></div>
-<div class="col"><button id="copy" class="big go">Claude用のまとめをコピー</button><p id="rS" role="status" hidden></p><textarea id="sumT" aria-label="まとめ" readonly hidden style="margin:0;min-height:220px"></textarea><button id="csv" class="big" style="min-height:72px;font-size:17px">全部をファイルに書き出す</button></div>
+<div class="col"><button id="copy" class="big go">まとめをコピー</button><p id="rS" role="status" hidden></p><textarea id="sumT" aria-label="まとめ" readonly hidden style="margin:0;min-height:220px"></textarea><button id="csv" class="big" style="min-height:72px;font-size:17px">ファイルに書き出す</button></div>
 <section class="p" id="rF"></section>
 <section class="p"><p class="lb">回転数</p><p class="s" id="rR"></p><svg class="plot" id="p1" role="img" aria-label="回転数の移り変わり"></svg></section>
 <section class="p" id="c2"><p class="lb">速度（km/h）</p><svg class="plot" id="p2" role="img" aria-label="速度の移り変わり"></svg></section>
@@ -195,8 +195,8 @@ async function usbLink(){
 let step='',gone='';const stage=t=>{step=t;strip()};   // gone = 切れた時の知らせ。ログとメーターの画面にも出す
 function lost(){
   ready=false;hasLog=hasMeter=false;link=null;live=null;was='';fbits=0;
-  const m=busy?'書いている途中で切れました。つなぎ直して、カーブを確かめてください。':plan||held?'貼った変更は、まだ保存していません。つなぎ直すと、確認の画面に戻ります。':'';
-  if(busy)held=null;else if(plan)held={...plan,kind,base:hash(slots[plan.src])};if(!busy)plan=null;gone='接続が切れました。CDIは保存済みのカーブで点火を続けます。';say(gone+(m?'\n'+m:''));
+  const m=busy?'書いている途中で切れました。つなぎ直して、カーブを確かめてください。':plan||held?'貼った変更は未保存です。':'';
+  if(busy)held=null;else if(plan)held={...plan,kind,base:hash(slots[plan.src])};if(!busy)plan=null;gone='接続が切れました。';say(gone+(m?'\n'+m:''));
   // 見ていた画面のまま、そこに知らせと「つなぎ直す」を出す。読み終わった走行は、そのまま見られる。読んでいる途中なら一覧へ
   const ok=v=>v==='log'||v==='met'||v==='ride'&&cur?v:v==='ride'?'log':'cdi';
   if(view==='con')from=ok(from);else{const v=ok(under(view));if(v!==view)show(v);if(v==='log')listRides(true);else if(v==='met')metView()}strip();draw();
@@ -213,8 +213,8 @@ async function connect(k,again){
   strip();draw();buttons();
 }
 const hasBle=!!navigator.bluetooth,hasUsb='serial'in navigator,framed=(()=>{try{return window.top!==window}catch{return true}})();
-{const b=$('cBle'),u=$('cUsb');b.innerHTML='Bluetooth<small>'+(framed?'この画面からは使えません':hasBle?'CDIの電源を入れてから押してください':'このブラウザは対応していません')+'</small>';u.innerHTML='USB<small>'+(framed?'ここでは使えません':'PCにケーブルで')+'</small>';u.hidden=!hasUsb;$('cSim').classList.toggle('go',framed||!hasBle&&!hasUsb)}
-$('connHelp').textContent=framed?'別のページの枠の中では、見本だけ試せます。':hasBle||hasUsb?'':'iPhoneなら、Bluefyというブラウザアプリか、Safariの拡張機能beacioを使うとつなげます。';
+{const b=$('cBle'),u=$('cUsb');b.innerHTML='Bluetooth'+(framed?'<small>使えません</small>':hasBle?'':'<small>非対応のブラウザ</small>');u.innerHTML='USB'+(framed?'<small>使えません</small>':'');u.hidden=!hasUsb;$('cSim').classList.toggle('go',framed||!hasBle&&!hasUsb)}
+$('connHelp').textContent=framed?'':hasBle||hasUsb?'':'iPhoneはBluefyか、Safari＋beacioで接続';
 let connAt=0;                 // 上の帯: ふだんはつなぐ画面、異常が出ている時は異常の詳細。もう一度押すと、元いた画面へ
 $('conn').onclick=()=>{const n=performance.now(),soon=n-connAt<400;connAt=n;if(soon||busy||conning||plan)return;if(view==='con'){if(link||slots[0])goBack()}else if(view==='flt')goBack();else if(link&&fbits)toFlt();else toCon()};
 $('cSim').onclick=()=>connect('sim');$('cBle').onclick=()=>connect('ble');$('cUsb').onclick=()=>connect('usb');
@@ -226,14 +226,14 @@ const PLUG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pat
 let sayMsg='',fbits=0;
 const FS={1:'信号切れ',2:'ノイズ',4:'保存データの破損',8:'カーブの破損',16:'電圧不足で点火停止',32:'再起動',64:'点火の遅れ',128:'過電圧で昇圧停止',256:'停止入力',512:'D7のパルスなし',1024:'サイリスタが切れない'};
 // 異常の詳細に出す、確かめる所。元は core.h の異常の説明と、README、約束事
-const FIX={1:'ピックアップの線の断線、コネクターのゆるみ。',2:'ピックアップの線と点火の線の近さ、アースのゆるみ。',4:'A/B/Cが思った中身か。違ったら書き直す。',8:'電源を入れ直して、カーブを確かめる。',16:'電池と12Vの配線。電圧が戻れば自動で直ります。',32:'電源とアースの接触。',64:'ログの「異常」で、出た回転数を見る。',128:'電源を切り、A0の分圧抵抗と配線を見る。高圧が残るので触らない。電源を入れ直すまで昇圧しません。',256:'停止スイッチと配線。入力が切れれば自動で直ります。',512:'D7側のピックアップの配線と、向き。',1024:'電源を切り、サイリスタまわりの配線を見る。高圧が残るので触らない。'};
+const FIX={1:'ピックアップの配線、コネクター',2:'点火の線との近さ、アース',4:'A/B/Cの中身',8:'電源の入れ直し、カーブの中身',16:'電池、12Vの配線',32:'電源とアースの接触',64:'ログの「異常」',128:'A0の分圧抵抗と配線（切っても高圧が残る）',256:'停止スイッチの配線',512:'D7側のピックアップの配線と向き',1024:'サイリスタまわりの配線（切っても高圧が残る）'};
 function say(t){sayMsg=t;alerts()}
 const fkeys=()=>Object.keys(FAULT).filter(k=>fbits&k).sort((a,b)=>!!(b&HOTF)-!!(a&HOTF)||a-b);   // 点火が止まる異常を先に
 function fault(f){if(f!==fbits){fbits=f;alerts();strip()}}
 function alerts(){                // 異常が1つなら文で、2つ以上なら短い名前で。押すと全部の文を出す
   const k=fkeys(),b=$('fb');b.hidden=!k.length;b.dataset.c=fbits&HOTF?'r':'a';
   b.innerHTML=!k.length?'':PLUG+`<span>${k.length<2?FAULT[k[0]]:k.slice(0,3).map(q=>FS[q]).join('、')+(k.length>3?`、ほか${k.length-3}つ`:'')}</span><small>詳細</small>`;
-  $('flist').innerHTML=k.length?k.map(q=>`<li>${FAULT[q]}${k.length>5?'':`<small>${FIX[q]}</small>`}</li>`).join(''):'<li>今は、異常はありません。</li>';$('flist').classList.toggle('many',k.length>5);
+  $('flist').innerHTML=k.length?k.map(q=>`<li>${FAULT[q]}${k.length>5?'':`<small>${FIX[q]}</small>`}</li>`).join(''):'<li>異常はありません</li>';$('flist').classList.toggle('many',k.length>5);
   $('alert').hidden=!sayMsg;$('alert').textContent=sayMsg;told()}
 const told=()=>$('vcdi').classList.toggle('told',!!(fbits||sayMsg||$('pasteS').textContent));
 $('fb').onclick=()=>toFlt();$('fback').onclick=()=>goBack();$('fcon').onclick=()=>toCon();
@@ -243,9 +243,9 @@ let sweep=false,drawAt=0;
 function strip(){             // 一番上の帯。つながっているか、エンジンが回っているか、異常があるか
   let c='',n,s;
   if(conning){c='a';n='つないでいます';s=step}
-  else if(!link){n='CDIにつながっていません';s=view==='con'?'下から選んでください':'押すと、つなぐ画面が開きます'}
+  else if(!link){n='未接続';s=''}
   else{n=kind==='sim'?'見本（模擬CDI）':link.name;
-    if(!live){c='a';s='CDIからの知らせを待っています'}
+    if(!live){c='a';s='応答待ち'}
     else{const f=live.fault&~32;c=f&HOTF?'r':f?'a':'g';s=(f?'異常あり、':'')+(live.rpm>0?`${(Math.round(live.rpm/10)*10).toLocaleString()}回転`:f?'停止':'エンジン停止')+`、電池 ${(live.bat/1000).toFixed(1)}V`}}
   const L=$('lamp');c?L.dataset.c=c:delete L.dataset.c;if($('cn').textContent!==n)$('cn').textContent=n;if($('cs').textContent!==s)$('cs').textContent=s;$('ch').textContent=conning||plan?'':view==='con'?(link||slots[0]?'閉じる':''):view==='flt'?'閉じる':!link?'つなぐ':fbits?'詳細':'変更';
 }
@@ -264,16 +264,16 @@ function gist(p,o){             // 切り替えると何が変わるか。一番
   let a=m,b=m;const same=i=>i>=0&&i<N&&(p[i]-o[i])*d>0;while(same(a-1))a--;while(same(b+1))b++;const more=p.some((v,i)=>v!==o[i]&&(i<a||i>b));
   return`${a/2}${b>a?'〜'+b/2:''}k${more?'ほか':''}<br>${sgn(d)}度`}
 const p2s=p=>p?gist(p,slots[active]):'　';
-let want=-1,did=0,arm=0;   // did = 切り替えた知らせを消すタイマー、arm = 使用中への上書きの1回目
+let want=-1,arm=0;   // arm = 使用中への上書きの1回目
 const unarm=()=>{clearTimeout(arm);arm=0;delete $('save').dataset.h};
 function buttons(){
   const run=live&&live.rpm>0,on=ready&&!!link;
   $('pre').innerHTML=slots.map((p,i)=>p?`<button data-u="${i}" aria-pressed="${on&&i===active}" class="${busy&&i===want?'wait':''}" ${i===active||busy||!ready||!live||run?'disabled':''}><b>${NAME[i]}</b><span>${busy&&i===want?'切り替え中':i===active?(on?'使用中':'最後に使用'):gist(p,slots[active])}</span></button>`:'').join('');
   const can=ready&&live&&!run&&!busy;$('save').disabled=!can;$('look').disabled=$('give').disabled=!ready||busy;$('look').parentNode.hidden=!link;for(const k of['re','logC','metC']){$(k).hidden=!!link||conning;$(k).textContent=slots[0]?'つなぎ直す':'CDIにつなぐ'}
   for(const[id,ok]of[['cBle',hasBle&&!framed],['cUsb',hasUsb&&!framed],['cSim',1]])$(id).disabled=conning||!ok;
-  $('dst').innerHTML=NAME.map((n,i)=>`<button data-u="${i}" aria-pressed="${i===dst}" ${busy?'disabled':''}><b>${n}</b><span>${i===active?'使用中':p2s(slots[i])}</span></button>`).join('');$('dstS').textContent=`${NAME[dst]}の中身は消えます。`;$('dstN').textContent=`数字は${NAME[active]}との差`;if(!can||dst!==active)unarm();
-  $('cancel').disabled=busy;$('save').textContent=busy?'CDIに書いています…':run?'エンジンを止めると保存できます':!live?'CDIの返事を待っています':arm?'もう一度押すと上書き':dst===active?`使用中の${NAME[dst]}に上書き`:NAME[dst]+'に保存して使う';
-  $('note').textContent=!link?'つなぎ直すと選べます。':run?'エンジンを止めると切り替えられます。':did&&on?`${NAME[active]}に切り替えました。`:on?(kind==='sim'?'見本の値です。':'')+`小さい数字は、今の${NAME[active]}との差です。`:'';$('note').hidden=!slots[0]||!!$('pasteS').textContent;told();
+  $('dst').innerHTML=NAME.map((n,i)=>`<button data-u="${i}" aria-pressed="${i===dst}" ${busy?'disabled':''}><b>${n}</b><span>${i===active?'使用中':p2s(slots[i])}</span></button>`).join('');$('dstS').textContent=`${NAME[dst]}に上書き`;if(!can||dst!==active)unarm();
+  $('cancel').disabled=busy;$('save').textContent=busy?'CDIに書いています…':run?'保存は停止中だけ':!live?'応答待ち':arm?'もう一度押すと上書き':dst===active?`使用中の${NAME[dst]}に上書き`:NAME[dst]+'に保存して使う';
+  $('note').textContent=link&&run?'切り替えは停止中だけ':'';$('note').hidden=!$('note').textContent||!!$('pasteS').textContent;told();
 }
 // カーブの図。メーターと同じで、エンジンが回っている間は、0から今の回転数までが光る
 function plot(el,q,o,at,rest,dark){
@@ -304,14 +304,14 @@ function draw(){
   else if(pos!=null&&!plan)read($('read'),rr(pos,pos)+'で',deg(p[pos]));
   else{const m=Math.max(...p),a=p.indexOf(m);let b=a;while(p[b+1]===m)b++;read($('read'),'最大 '+rr(a,b),deg(m))}
   if(view==='cdi')plot($('cur'),p,null,pos,slots.filter((q,i)=>q&&i!==active),!link);
-  if(plan){const o=slots[plan.src],q=plan.p;$('planT').textContent=NAME[plan.src]+'からの変更';$('planL').textContent=`実線が新しいカーブ、点線が今の${NAME[plan.src]}です。`;
+  if(plan){const o=slots[plan.src],q=plan.p;$('planT').textContent=NAME[plan.src]+'からの変更';
     if(pos!=null)read($('read2'),rr(pos,pos)+'で',(o[pos]!==q[pos]?deg(o[pos])+' から ':'')+deg(q[pos]));else $('read2').innerHTML='';if(view==='plan')plot($('cur2'),q,o,pos,[],false)}
 }
 for(const id of['cur','cur2']){const el=$(id);let on=false;const mv=e=>{if(on&&el._i){pos=el._i(e.clientX-el.getBoundingClientRect().left);draw()}};el.onpointerdown=e=>{on=true;try{el.setPointerCapture(e.pointerId)}catch{}mv(e)};el.onpointermove=mv;el.onpointerup=el.onpointercancel=()=>{on=false}}
 $('pre').onclick=async e=>{
   const b=e.target.closest('button');if(!b||busy||b.disabled)return;const u=want=+b.dataset.u;busy=true;say('');$('pasteS').textContent='';buttons();
   try{const left=2300-(performance.now()-stopAt);if(left>0)await new Promise(r=>setTimeout(r,left));   // CDIは止まって2秒たつまで受け付けない
-    await readSlot(u);await ask('S',','+u,2500);const f=await ask('I');if(+f[12]!==u)throw Error('CDIの返事が違う');active=u;pos=null;sweep=true;clearTimeout(did);did=setTimeout(()=>{did=0;buttons()},4000)}
+    await readSlot(u);await ask('S',','+u,2500);const f=await ask('I');if(+f[12]!==u)throw Error('CDIの返事が違う');active=u;pos=null;sweep=true}
   catch(x){if(link)say(`${NAME[u]}に切り替えできませんでした: ${x.message}。今も${NAME[active]}のままです。`)}
   busy=false;want=-1;draw();
 };
@@ -324,7 +324,7 @@ function parse(t){
   const src=w?NAME.indexOf(w):active,o=slots[src],p=o.slice(),bs=/base\s*=\s*([0-9A-F]{4})/i.exec(body);
   if(bs&&bs[1].toUpperCase()!==hash(o))throw Error(`今の${NAME[src]}とは違うカーブに対する変更です`);
   let n=0;for(const l of body.split('\n')){const m=/^\s*[-*・]?\s*(\d{1,5})\s*(?:[-~]\s*(\d{1,5}))?\s*(?:回転|rpm)?\s*:?\s*([+-]\d+(?:\.\d+)?)\s*(?:度|°)?\s*$/i.exec(l);if(!m)continue;n++;const a=+m[1],b=+(m[2]||m[1]);for(let i=0;i<N;i++)if(i*STEP>=Math.min(a,b)&&i*STEP<=Math.max(a,b))p[i]+=Math.round(m[3]*10)}
-  if(!n)throw Error('変更の行がありません。Claudeの返事の、NS1-CURVEの囲みをコピーしてください');
+  if(!n)throw Error('変更の行がありません');
   const far=p.findIndex((v,i)=>Math.abs(v-o[i])>10);if(far>=0)throw Error(`${far*STEP}回転が1.0度を超えて動くので止めました`);
   if(p.every((v,i)=>v===o[i]))throw Error('カーブが変わらない内容です');
   return check({p,src});
@@ -336,19 +336,19 @@ $('look').onclick=async()=>{
 // 今のカーブを、Claudeに貼る文にする。返事の形の例は、この文をそのまま貼り返しても変更と読まれない書き方にする
 $('give').onclick=async()=>{const p=slots[active];if(!p||busy)return;const n=NAME[active],t=`NS-1のCDIのカーブ${n}（使用中${kind==='sim'?'、見本の値':''}）。回転数と、点火時期（上死点前の度）\n${p.map((v,i)=>i*STEP+': '+deg(v)).join('\n')}\n\n変更は、次の2行の形で返してください。変える所ごとに2行目を足す。500回転きざみ、1点±1.0度まで。\n1行目: NS1-CURVE ${n} base=${hash(p)}\n2行目の例: 5000-6000 +0.5\n`;
   let ok=true;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{ok=false}a.remove()}
-  $('pasteS').dataset.c=ok?'g':'a';$('pasteS').textContent=ok?`カーブ${n}をコピーしました。Claudeとの会話に貼ってください。`:'このブラウザではコピーできませんでした。';buttons();const m=$('pasteS').textContent;if(ok)setTimeout(()=>{if($('pasteS').textContent===m){$('pasteS').textContent='';buttons()}},4000)};
+  $('pasteS').dataset.c=ok?'g':'a';$('pasteS').textContent=ok?`カーブ${n}をコピーしました。`:'このブラウザではコピーできませんでした。';buttons();const m=$('pasteS').textContent;if(ok)setTimeout(()=>{if($('pasteS').textContent===m){$('pasteS').textContent='';buttons()}},4000)};
 const put=m=>{$('putS').textContent=m;$('putS').hidden=!m};
 $('look2').onclick=()=>look($('paste').value,put);$('back2').onclick=()=>{$('paste').value='';show('cdi')};
 $('paste').addEventListener('paste',()=>setTimeout(()=>look($('paste').value,put),0));      // 欄に貼った時は、もう1回押さなくても重ねて見せる
 $('dst').onclick=e=>{const b=e.target.closest('button');if(b&&!busy){unarm();dst=+b.dataset.u;buttons()}};
-function look(t,ng){if(!ready||busy||plan)return;if(!t.trim()){ng('まだ何もコピーされていません。Claudeの返事にある「NS1-CURVE」の囲みをコピーしてください。');return}
+function look(t,ng){if(!ready||busy||plan)return;if(!t.trim()){ng('コピーされていません。');return}
   try{plan=parse(t)}catch(e){ng(e.message+'。');return}
   put('');$('paste').blur();openPlan()}
 // 切れる前に貼った変更があれば、確認の画面に戻す。その間にカーブが変わっていたら、使わない
 function unhold(){if(!held||!ready||view!=='cdi')return;const x=held;held=null;if(x.kind!==kind||hash(slots[x.src])!==x.base){$('pasteS').dataset.c='a';$('pasteS').textContent='CDIのカーブが前と違うので、貼った変更は取り消しました。もう一度貼ってください。';buttons();return}plan=x;openPlan()}
 function openPlan(){pos=null;unarm();const o=slots[plan.src];
   const G=T(plan.p,o),many=!plan.all&&G.length>2;$('chg').className=many?'many':'';
-  $('chg').innerHTML=plan.all?'<li>31点を全部入れ替えます。1.0度の制限は外れています。</li>':G.map(q=>`<li><span>${many?rr(q.a,q.b).replace('回転',''):rr(q.a,q.b)}</span> <b class="num ${q.d>0?'up':'dn'}">${sgn(q.d)}度</b></li>`).join('');
+  $('chg').innerHTML=plan.all?'<li>31点を全部入れ替え（1.0度の制限なし）</li>':G.map(q=>`<li><span>${many?rr(q.a,q.b).replace('回転',''):rr(q.a,q.b)}</span> <b class="num ${q.d>0?'up':'dn'}">${sgn(q.d)}度</b></li>`).join('');
   dst=[1,2,0].map(k=>(plan.src+k)%3).find(i=>i!==active&&i!==plan.src);
   planErr('');show('plan')}
 let armAt=0;
@@ -367,7 +367,7 @@ $('save').onclick=async()=>{
     ok=true}
   catch(e){if(link){planErr('書き換えを止めました: '+e.message+'。');try{await readAll()}catch{}}}
   busy=false;
-  if(ok){plan=null;pos=null;$('paste').value='';sweep=true;$('pasteS').dataset.c='g';$('pasteS').textContent=`${NAME[d]}に保存して、使い始めました。`;show('cdi')}
+  if(ok){plan=null;pos=null;$('paste').value='';sweep=true;$('pasteS').dataset.c='g';$('pasteS').textContent=`${NAME[d]}に保存しました。`;show('cdi')}
   else if(!link){plan=null;show('cdi')}else draw();
 };
 // メーターのリポジトリ（ns1-diy-meter）の firmware/web/phone.js の写し（直す時は元に合わせて写し直す）
@@ -407,7 +407,7 @@ const SET=[[3,'シフト表示の始まり','回転',100,1000,11800,0],[4,'シ�
 root.classList.add('ph');
 root.innerHTML=`<style>${css}</style>
 <div class="msg" role="alert" data-k="msg" hidden></div>
-<p data-k="run" hidden>走行中なので、変えられるのは表示と明るさだけです。</p>
+<p data-k="run" hidden>走行中は、表示と明るさだけ変えられます。</p>
 <section><div data-k="odob"><p class="s">オド</p><p class="n big"><span data-k="odo">--</span><small> km</small></p></div>
 <div class="trs" data-k="trips"><button class="tr" data-k="ta" data-r="0に戻す" aria-description="2回押すと0に戻す"><span>トリップA</span><b class="n"><em data-k="trip" style="font-style:normal">--</em><small>km</small></b><i></i></button><button class="tr" data-k="tb" data-r="0に戻す" aria-description="2回押すと0に戻す" hidden><span>トリップB</span><b class="n"><em data-k="tripb" style="font-style:normal">--</em><small>km</small></b><i></i></button><button class="tr" data-k="fuel" data-r="満タンに戻す" aria-description="2回押すと満タンに戻す"><span>給油まで</span><b class="n"><em data-k="left" style="font-style:normal">--</em><small>km</small></b><i></i></button></div>
 <div class="two" data-k="tinfo"><div><p class="s">Aの平均速度と走行時間</p><p class="n"><b data-k="avg">--</b> km/h<br><b data-k="tm">--</b></p></div><div data-k="tib" hidden><p class="s">Bの平均速度と走行時間</p><p class="n"><b data-k="avgb">--</b> km/h<br><b data-k="tmb">--</b></p></div></div></section>
@@ -416,7 +416,7 @@ root.innerHTML=`<style>${css}</style>
 <section><h2>メーターの表示</h2><div class="two" data-k="lay"><button data-v="1">標準</button><button data-v="3">スポーツ</button><button data-v="0">数字一覧</button><button data-v="2">CDI</button></div>
 <h2>明るさ</h2><div class="seg" data-k="dim"><button data-v="0">自動</button><button data-v="1">昼</button><button data-v="2">夜</button></div></section>
 <section><details><summary>設定</summary><div><p class="s" data-k="lock"></p><div data-k="set" style="display:grid;gap:12px"></div>
-<form data-k="odof" style="display:grid;gap:8px"><label for="ns1odo" data-k="odol">オドを純正の距離に合わせる（km）</label><div style="display:grid;grid-template-columns:1fr auto;gap:10px"><input id="ns1odo" data-k="odoi" inputmode="decimal" autocomplete="off"><button data-k="odogo" style="min-width:140px">合わせる</button></div></form></div></details></section>`;
+<form data-k="odof" style="display:grid;gap:8px"><label for="ns1odo" data-k="odol">オド（km）</label><div style="display:grid;grid-template-columns:1fr auto;gap:10px"><input id="ns1odo" data-k="odoi" inputmode="decimal" autocomplete="off"><button data-k="odogo" style="min-width:140px">合わせる</button></div></form></div></details></section>`;
 const $=k=>root.querySelector(`[data-k="${k}"]`);
 const crc=s=>{let c=0xFFFF;for(let j=0;j<s.length;j++){c^=s.charCodeAt(j)<<8;for(let i=0;i<8;i++)c=c&0x8000?(c<<1^0x1021)&0xFFFF:c<<1&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')};
 let on=false,d=null,cfg=null,recs=[],cdi=null,cdiAt=0,lastAt=0,sig='',buf='',rid=0,epoch=0,shown='';
@@ -453,10 +453,10 @@ function status(){
   $('odo').textContent=d?km(d.odo):'--';$('trip').textContent=d?km(d.trip):'--';$('avg').textContent=d&&d.avg||'--';$('tm').textContent=d?hm(d.tm):'--';
   if(d){const b=d.trb!==undefined;$('tb').hidden=$('tib').hidden=!b;if(b){$('tripb').textContent=km(d.trb);$('avgb').textContent=d.avb||'--';$('tmb').textContent=hm(d.tmb)}}else{$('tripb').textContent=$('avgb').textContent=$('tmb').textContent='--'}   // Bを送ってこない古いメーターでは、Bを出さない（古いメーターにBの命令を送るとAが消えるため）
   $('left').textContent=d&&d.v>=0?d.left:'--';$('peak').textContent=d&&d.peak?d.peak.toLocaleString('en')+' 回転':'--';
-  $('runs').textContent=!d?'--':d.v<0?'0-100は、速度のセンサーが付くと計れます。':d.st===1?'0-100の準備OK。発進すると計ります。':d.st===2?'0-100を計測中 '+(d.ms/1000).toFixed(1)+' s':d.v>0?'0-100は、一度止まると計れます。':'0-100は、もう少しで準備できます。';
+  $('runs').textContent=!d?'--':d.v<0?'0-100 速度センサーなし':d.st===1?'0-100 準備OK':d.st===2?'0-100 計測中 '+(d.ms/1000).toFixed(1)+' s':d.v>0?'0-100 停止待ち':'0-100 準備中';
   const lk=!on||!cfg||!d,mv=moving();
   for(const b of root.querySelectorAll('button,input'))b.disabled=lk||(mv&&!b.closest('[data-k=lay],[data-k=dim]'))||b.dataset.off==='1';
-  $('run').hidden=!mv;$('lock').textContent=mv?'走行中は変えられません。止まると変えられます。':'';
+  $('run').hidden=!mv;$('lock').textContent='';
   if(cfg&&d&&(cfg[1]!==d.lay||cfg[2]!==d.dim)){cfg[1]=d.lay;cfg[2]=d.dim;draw()}
 }
 function cdiView(){
@@ -495,10 +495,10 @@ function edit(b){const k=+b.dataset.e,q=SET.find(x=>x[0]===k),z=q[6]?10:1,lo=k==
     act(async()=>{try{await ask('MS',k,v);cfg[k]=v}finally{draw()}})};
   fm.onsubmit=e=>{e.preventDefault();fin()};i.onblur=fin}
 // オドは取り返しがつかないので、前と後の数字を見せて2回押し。書き直したら取り消し
-const ODO='オドを純正の距離に合わせる（km）';let odoV=null;
+const ODO='オド（km）';let odoV=null;
 $('odof').onsubmit=e=>e.preventDefault();$('odoi').oninput=()=>disarm();
 twice($('odogo'),async()=>{await ask('MS',10,odoV);$('odoi').value=''},'合わせました',()=>{const t=$('odoi').value.normalize('NFKC').replace(/,/g,'').trim();if(!/^\d{1,6}(\.\d*)?$/.test(t)){say('オドは数字で入れてください（例: 25437.8）。');return false}
-  say('');odoV=Math.round(parseFloat(t)*10);$('odoi').blur();$('odol').textContent=`${km(d.odo)} → ${km(odoV)} km に変えます`},()=>{$('odol').textContent=ODO});
+  say('');odoV=Math.round(parseFloat(t)*10);$('odoi').blur();$('odol').textContent=`${km(d.odo)} → ${km(odoV)} km`},()=>{$('odol').textContent=ODO});
 setInterval(()=>{if(on&&d&&performance.now()-lastAt>2000){d=null;say('メーターからの報告が止まりました。');status()}cdiView()},250);
 draw();
 return{feed,open,close};
@@ -532,7 +532,7 @@ function openMeter(keep){       // keep = 見ていた中の画面のまま
 const has=()=>!!link&&hasMeter;
 function metView(){             // メーターがいない時は、使えないボタンを並べずに、何が足りないかだけ書く
   const ok=has();$('phone').hidden=!ok;$('menu').hidden=!ok||pane!=='home';$('mbar').hidden=!ok||pane==='home';$('metT').hidden=ok&&pane!=='set';$('metT').textContent=ok&&pane==='set'?'設定':'メーター';if(ok&&pane==='home')$('metT').hidden=true;
-  $('metS').hidden=ok;$('metS').textContent=conning&&!link?'つながるのを待っています。':!link?gone||'CDIにつながると、その先のメーターも操作できます。':performance.now()-metAt<4000?'メーターを探しています…':kind==='usb'?'メーターは、XIAOにつながっている時だけ使えます。':'メーターから返事がありません。メーターを付けていない時は、この画面は使いません。付けている時は、メーターの電源と、CDIとの線を確かめてください。';
+  $('metS').hidden=ok;$('metS').textContent=conning&&!link?'つながるのを待っています。':!link?gone||'':performance.now()-metAt<4000?'メーターを探しています…':kind==='usb'?'メーターは、XIAOにつながっている時だけ使えます。':'メーターから返事がありません。電源と、CDIとの線を確かめてください。';
   if(ok){const q=k=>$('phone').querySelector(`[data-k=${k}]`),t=k=>q(k).textContent,S={dim:q('dim').querySelector('[aria-pressed=true]')?.textContent,trip:t('odo')+' km',run:q('list').querySelector('.best b')?.textContent||'記録なし',cdi:live?(live.fault&~32?'異常あり':live.rpm>0?'運転中':'停止'):'--',set:''};for(const b of $('menu').children){const v=S[b.dataset.p]||'　',e=b.lastChild;if(e.textContent!==v)e.textContent=v}pages()}
 }
 function goPane(p){pane=p;pg=0;$('phone').dataset.p=p;$('vmet').scrollTop=0;metView()}
@@ -551,12 +551,12 @@ const when=(e,y)=>{const d=new Date(e*1000);return(y?`${d.getFullYear()}-${p2(d.
 const lname=r=>r.epoch?when(r.epoch):`${r.ride}番（時刻なし）`;
 async function listRides(first){
   $('more').hidden=true;if(first){rides=[];$('rides').innerHTML=''}
-  if(!ready){$('logS').textContent=link||conning?'つながるのを待っています。':gone||'CDIにつながると、走った記録を見られます。';return}
+  if(!ready){$('logS').textContent=link||conning?'つながるのを待っています。':gone||'';return}
   if(!hasLog){$('logS').textContent=kind==='usb'?'Pro MicroのUSBにはログがありません。XIAOのUSBにつないでください。':'この橋渡しにはログ機能が入っていません。XIAOのプログラムを新しくしてください。';return}
   $('logS').textContent='読んでいます…';
   try{const n=+(await ask('LI',','+Math.floor(Date.now()/1000)))[3];for(let k=rides.length,e=Math.min(n,k+6);k<e;k++){const f=(await ask('LL',','+k,2500)).slice(2).map(Number);rides.push({ride:f[0],boot:f[1],first:f[2],last:f[3],used:f[4],start:f[5],end:f[6],epoch:f[7],cut:f[8]})}
     const by={};for(const r of rides)if(r.epoch)by[r.boot]=r.epoch-Math.floor(r.start/1000);for(const r of rides)if(!r.epoch&&by[r.boot])r.epoch=by[r.boot]+Math.floor(r.start/1000);
-    $('logS').textContent=!n?'まだ記録がありません。エンジンをかけると、自動で残ります。':kind==='sim'?'見本の記録です。本物の走行ではありません。':'';$('more').hidden=rides.length>=n;
+    $('logS').textContent=!n?'記録がありません。':kind==='sim'?'見本の記録':'';$('more').hidden=rides.length>=n;
     $('rides').innerHTML=rides.map((r,i)=>`<button class="ride" data-i="${i}"><b>${lname(r)}</b><span>${hms((r.end-r.start)/1000)}${r.cut?'<br>頭は消えています':''}</span></button>`).join('')
   }catch(e){$('logS').textContent='ログを読めませんでした: '+e.message+'。'}
 }
@@ -609,14 +609,14 @@ function line(el,d,a,at){
 function drawRide(){
   if(!cur||view!=='ride')return;const{d,r}=cur,n=d.t.length,sp=d.spd.some(x=>x!=null),i=rpos,od=d.odo.filter(x=>x!=null);
   $('rK').innerHTML=[['長さ',hms(d.t[n-1])],['最高回転',mm(d.rpm,Math.max).toLocaleString()],...(sp?[['最高速',r1(mm(d.spd.map(x=>x||0),Math.max))+'<small>km/h</small>']]:[]),...(od.length?[['距離',r1(od[od.length-1]-od[0])+'<small>km</small>']]:[])].map(([a,b])=>`<div><span class="s">${a}</span><b class="num">${b}</b></div>`).join('');
-  $('rR').textContent=i==null?'触ると、その時の値が出ます。':`${hms(d.t[i])}: ${d.rpm[i].toLocaleString()}回転、点火 ${d.adv[i].toFixed(1)}度${d.spd[i]!=null?`、${d.spd[i].toFixed(0)}km/h`:''}、電池 ${d.bat[i].toFixed(1)}V`;
+  $('rR').textContent=i==null?'':`${hms(d.t[i])}: ${d.rpm[i].toLocaleString()}回転、点火 ${d.adv[i].toFixed(1)}度${d.spd[i]!=null?`、${d.spd[i].toFixed(0)}km/h`:''}、電池 ${d.bat[i].toFixed(1)}V`;
   line($('p1'),d,d.rpm,i);$('c2').hidden=!sp;if(sp)line($('p2'),d,d.spd,i);
   {const B=bins(d),el=$('p3'),w=el.clientWidth,H=220,L=46,x1=w-10,K=Object.keys(B).map(Number),a=Math.floor(mm(K,Math.min)/2),z=Math.floor(mm(K,Math.max)/2),sec=[];for(let k=a;k<=z;k++)sec.push((B[2*k]?.[0]||0)+(B[2*k+1]?.[0]||0));const top=mm(sec,Math.max)*1.12||1,bw=(x1-L)/sec.length,Y=v=>H-26-(H-26-14)*v/top;let h='';const step=[1,2,5,10,20,50,100,200,500,1000,2000].find(q=>top/q<=5)||5000;for(let v=0;v<=top;v+=step)h+=S('line',{x1:L,x2:x1,y1:Y(v),y2:Y(v),stroke:'var(--line)'})+S('text',{x:L-6,y:Y(v)+5,'text-anchor':'end','font-size':14,fill:'var(--sub)'},v);
    sec.forEach((v,j)=>{const x=L+j*bw+1,ww=Math.max(2,bw-2),y=Y(v),hh=H-26-y,rr=Math.min(4,ww/2,hh);if(v>0)h+=S('path',{d:`M${x} ${H-26}V${y+rr}Q${x} ${y} ${x+rr} ${y}H${x+ww-rr}Q${x+ww} ${y} ${x+ww} ${y+rr}V${H-26}Z`,fill:'var(--bar)'},`<title>${((a+j)*1000).toLocaleString()}回転台 ${v.toFixed(0)}秒</title>`);if(sec.length<9||j%2===0)h+=S('text',{x:x+ww/2,y:H-6,'text-anchor':'middle','font-size':14,fill:'var(--sub)'},(a+j)+(j===sec.length-1||j===sec.length-2&&sec.length>8&&sec.length%2===0?'千':''))});el.innerHTML=h}
   const F=events(d);$('rF').innerHTML=F.length?`<p class="lb">異常 ${F.length}回</p><ul>`+F.slice(0,8).map(f=>`<li>${hms(f[0])}、${f[1].toLocaleString()}回転: ${f[2]}</li>`).join('')+'</ul>':'<p class="lb">異常の記録なし</p>';
 }
 for(const id of['p1','p2']){const el=$(id);let on=false;const mv=e=>{if(!on||!cur||!el._t)return;const t=el._t(e.clientX-el.getBoundingClientRect().left),a=cur.d.t;let l=0,h=a.length-1;while(l<h){const m=l+h>>1;a[m]<t?l=m+1:h=m}rpos=l;drawRide()};el.onpointerdown=e=>{on=true;el.setPointerCapture(e.pointerId);mv(e)};el.onpointermove=mv;el.onpointerup=el.onpointercancel=()=>{on=false}}
-$('copy').onclick=async()=>{if(!cur)return;try{await navigator.clipboard.writeText(cur.s);rs('コピーしました。Claudeとの会話に貼ってください。')}catch{$('sumT').hidden=false;$('sumT').value=cur.s;rs('このブラウザではボタンからコピーできないので、下の文を選んでコピーしてください。');$('sumT').focus();$('sumT').select()}};
+$('copy').onclick=async()=>{if(!cur)return;try{await navigator.clipboard.writeText(cur.s);rs('コピーしました。')}catch{$('sumT').hidden=false;$('sumT').value=cur.s;rs('下の文を選んでコピーしてください。');$('sumT').focus();$('sumT').select()}};
 const toCsv=d=>'t_s,rpm,adv_deg,curve,state,fault,bat_v,cap_v,miss,noise,speed_kmh,odo_km\r\n'+d.t.map((t,i)=>[t.toFixed(2),d.rpm[i],d.adv[i].toFixed(1),'ABC?'[d.slot[i]],d.st[i],hex(d.fault[i]),d.bat[i].toFixed(1),d.cap[i],d.miss[i],d.noise[i],d.spd[i]==null?'':d.spd[i].toFixed(1),d.odo[i]==null?'':d.odo[i].toFixed(1)].join()).join('\r\n')+'\r\n';
 $('csv').onclick=async()=>{if(!cur)return;const{r,d}=cur,name='ns1-log-'+(r.epoch?when(r.epoch,1).replace(/[-:]/g,'').replace(' ','-'):'no'+r.ride)+'.csv',data=toCsv(d);
   try{const f=new File([data],name,{type:'text/csv'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}

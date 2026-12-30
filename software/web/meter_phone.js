@@ -35,7 +35,7 @@ const SET=[[3,'シフト表示の始まり','回転',100,1000,11800,0],[4,'シ�
 root.classList.add('ph');
 root.innerHTML=`<style>${css}</style>
 <div class="msg" role="alert" data-k="msg" hidden></div>
-<p data-k="run" hidden>走行中なので、変えられるのは表示と明るさだけです。</p>
+<p data-k="run" hidden>走行中は、表示と明るさだけ変えられます。</p>
 <section><div data-k="odob"><p class="s">オド</p><p class="n big"><span data-k="odo">--</span><small> km</small></p></div>
 <div class="trs" data-k="trips"><button class="tr" data-k="ta" data-r="0に戻す" aria-description="2回押すと0に戻す"><span>トリップA</span><b class="n"><em data-k="trip" style="font-style:normal">--</em><small>km</small></b><i></i></button><button class="tr" data-k="tb" data-r="0に戻す" aria-description="2回押すと0に戻す" hidden><span>トリップB</span><b class="n"><em data-k="tripb" style="font-style:normal">--</em><small>km</small></b><i></i></button><button class="tr" data-k="fuel" data-r="満タンに戻す" aria-description="2回押すと満タンに戻す"><span>給油まで</span><b class="n"><em data-k="left" style="font-style:normal">--</em><small>km</small></b><i></i></button></div>
 <div class="two" data-k="tinfo"><div><p class="s">Aの平均速度と走行時間</p><p class="n"><b data-k="avg">--</b> km/h<br><b data-k="tm">--</b></p></div><div data-k="tib" hidden><p class="s">Bの平均速度と走行時間</p><p class="n"><b data-k="avgb">--</b> km/h<br><b data-k="tmb">--</b></p></div></div></section>
@@ -44,7 +44,7 @@ root.innerHTML=`<style>${css}</style>
 <section><h2>メーターの表示</h2><div class="two" data-k="lay"><button data-v="1">標準</button><button data-v="3">スポーツ</button><button data-v="0">数字一覧</button><button data-v="2">CDI</button></div>
 <h2>明るさ</h2><div class="seg" data-k="dim"><button data-v="0">自動</button><button data-v="1">昼</button><button data-v="2">夜</button></div></section>
 <section><details><summary>設定</summary><div><p class="s" data-k="lock"></p><div data-k="set" style="display:grid;gap:12px"></div>
-<form data-k="odof" style="display:grid;gap:8px"><label for="ns1odo" data-k="odol">オドを純正の距離に合わせる（km）</label><div style="display:grid;grid-template-columns:1fr auto;gap:10px"><input id="ns1odo" data-k="odoi" inputmode="decimal" autocomplete="off"><button data-k="odogo" style="min-width:140px">合わせる</button></div></form></div></details></section>`;
+<form data-k="odof" style="display:grid;gap:8px"><label for="ns1odo" data-k="odol">オド（km）</label><div style="display:grid;grid-template-columns:1fr auto;gap:10px"><input id="ns1odo" data-k="odoi" inputmode="decimal" autocomplete="off"><button data-k="odogo" style="min-width:140px">合わせる</button></div></form></div></details></section>`;
 const $=k=>root.querySelector(`[data-k="${k}"]`);
 const crc=s=>{let c=0xFFFF;for(let j=0;j<s.length;j++){c^=s.charCodeAt(j)<<8;for(let i=0;i<8;i++)c=c&0x8000?(c<<1^0x1021)&0xFFFF:c<<1&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')};
 let on=false,d=null,cfg=null,recs=[],cdi=null,cdiAt=0,lastAt=0,sig='',buf='',rid=0,epoch=0,shown='';
@@ -81,10 +81,10 @@ function status(){
   $('odo').textContent=d?km(d.odo):'--';$('trip').textContent=d?km(d.trip):'--';$('avg').textContent=d&&d.avg||'--';$('tm').textContent=d?hm(d.tm):'--';
   if(d){const b=d.trb!==undefined;$('tb').hidden=$('tib').hidden=!b;if(b){$('tripb').textContent=km(d.trb);$('avgb').textContent=d.avb||'--';$('tmb').textContent=hm(d.tmb)}}else{$('tripb').textContent=$('avgb').textContent=$('tmb').textContent='--'}   // Bを送ってこない古いメーターでは、Bを出さない（古いメーターにBの命令を送るとAが消えるため）
   $('left').textContent=d&&d.v>=0?d.left:'--';$('peak').textContent=d&&d.peak?d.peak.toLocaleString('en')+' 回転':'--';
-  $('runs').textContent=!d?'--':d.v<0?'0-100は、速度のセンサーが付くと計れます。':d.st===1?'0-100の準備OK。発進すると計ります。':d.st===2?'0-100を計測中 '+(d.ms/1000).toFixed(1)+' s':d.v>0?'0-100は、一度止まると計れます。':'0-100は、もう少しで準備できます。';
+  $('runs').textContent=!d?'--':d.v<0?'0-100 速度センサーなし':d.st===1?'0-100 準備OK':d.st===2?'0-100 計測中 '+(d.ms/1000).toFixed(1)+' s':d.v>0?'0-100 停止待ち':'0-100 準備中';
   const lk=!on||!cfg||!d,mv=moving();
   for(const b of root.querySelectorAll('button,input'))b.disabled=lk||(mv&&!b.closest('[data-k=lay],[data-k=dim]'))||b.dataset.off==='1';
-  $('run').hidden=!mv;$('lock').textContent=mv?'走行中は変えられません。止まると変えられます。':'';
+  $('run').hidden=!mv;$('lock').textContent='';
   if(cfg&&d&&(cfg[1]!==d.lay||cfg[2]!==d.dim)){cfg[1]=d.lay;cfg[2]=d.dim;draw()}
 }
 function cdiView(){
@@ -123,10 +123,10 @@ function edit(b){const k=+b.dataset.e,q=SET.find(x=>x[0]===k),z=q[6]?10:1,lo=k==
     act(async()=>{try{await ask('MS',k,v);cfg[k]=v}finally{draw()}})};
   fm.onsubmit=e=>{e.preventDefault();fin()};i.onblur=fin}
 // オドは取り返しがつかないので、前と後の数字を見せて2回押し。書き直したら取り消し
-const ODO='オドを純正の距離に合わせる（km）';let odoV=null;
+const ODO='オド（km）';let odoV=null;
 $('odof').onsubmit=e=>e.preventDefault();$('odoi').oninput=()=>disarm();
 twice($('odogo'),async()=>{await ask('MS',10,odoV);$('odoi').value=''},'合わせました',()=>{const t=$('odoi').value.normalize('NFKC').replace(/,/g,'').trim();if(!/^\d{1,6}(\.\d*)?$/.test(t)){say('オドは数字で入れてください（例: 25437.8）。');return false}
-  say('');odoV=Math.round(parseFloat(t)*10);$('odoi').blur();$('odol').textContent=`${km(d.odo)} → ${km(odoV)} km に変えます`},()=>{$('odol').textContent=ODO});
+  say('');odoV=Math.round(parseFloat(t)*10);$('odoi').blur();$('odol').textContent=`${km(d.odo)} → ${km(odoV)} km`},()=>{$('odol').textContent=ODO});
 setInterval(()=>{if(on&&d&&performance.now()-lastAt>2000){d=null;say('メーターからの報告が止まりました。');status()}cdiView()},250);
 draw();
 return{feed,open,close};
