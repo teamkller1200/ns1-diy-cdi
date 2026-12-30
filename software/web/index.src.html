@@ -40,7 +40,7 @@ svg text{font-family:var(--num);font-weight:700}
 .sweep{stroke-dasharray:1;animation:sweep .45s cubic-bezier(.3,0,.2,1)}@keyframes sweep{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.sweep{animation:none}button{transition:none}}
 .abc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
 .abc button{min-height:104px;padding:6px 2px;line-height:1.25}.abc b{display:block;font:700 46px/1 var(--num)}.abc span{display:block;font-size:14px;font-weight:400;color:var(--sub);min-height:35px;display:grid;align-content:center}.abc button:disabled span{color:inherit}
-#pre button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}#pre button[aria-pressed=true] span{color:inherit;font-weight:700}#pre button.wait{border-color:var(--ink);color:var(--ink)}
+#pre button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}#pre button[aria-pressed=true] span{color:inherit;font-weight:700}#pre button[data-h]{background:var(--red);border-color:var(--red);color:light-dark(#fff,#030304)}#pre button[data-h] span{color:inherit;font-weight:700}#pre button.wait{border-color:var(--ink);color:var(--ink)}
 #note{min-height:24px;margin:8px 0}#pasteS:not(:empty){margin:12px 0;padding-left:14px;border-left:6px solid var(--c)}
 .none .top,.none .curve{display:none}
 /* 変更の確認 */
@@ -265,10 +265,12 @@ function gist(p,o){             // 切り替えると何が変わるか。一番
   return`${a/2}${b>a?'〜'+b/2:''}k${more?'ほか':''}<br>${sgn(d)}度`}
 const p2s=p=>p?gist(p,slots[active]):'　';
 let want=-1,arm=0;   // arm = 使用中への上書きの1回目
+let pick=-1,pickT=0,pickAt=0;const unpick=()=>{clearTimeout(pickT);pick=-1};   // pick = 1回目を押したカーブ
 const unarm=()=>{clearTimeout(arm);arm=0;delete $('save').dataset.h};
 function buttons(){
   const run=live&&live.rpm>0,on=ready&&!!link;
-  $('pre').innerHTML=slots.map((p,i)=>p?`<button data-u="${i}" aria-pressed="${on&&i===active}" class="${busy&&i===want?'wait':''}" ${i===active||busy||!ready||!live||run?'disabled':''}><b>${NAME[i]}</b><span>${busy&&i===want?'切り替え中':i===active?(on?'使用中':'最後に使用'):gist(p,slots[active])}</span></button>`:'').join('');
+  if(!on||!live||run||busy||view!=='cdi')unpick();
+  $('pre').innerHTML=slots.map((p,i)=>p?`<button data-u="${i}"${i===pick?' data-h="1"':''} aria-pressed="${on&&i===active}" class="${busy&&i===want?'wait':''}" ${i===active||busy||!ready||!live||run?'disabled':''}><b>${NAME[i]}</b><span>${busy&&i===want?'切り替え中':i===pick?'もう一度押す':i===active?(on?'使用中':'最後に使用'):gist(p,slots[active])}</span></button>`:'').join('');
   const can=ready&&live&&!run&&!busy;$('save').disabled=!can;$('look').disabled=$('give').disabled=!ready||busy;$('look').parentNode.hidden=!link;for(const k of['re','logC','metC']){$(k).hidden=!!link||conning;$(k).textContent=slots[0]?'つなぎ直す':'CDIにつなぐ'}
   for(const[id,ok]of[['cBle',hasBle&&!framed],['cUsb',hasUsb&&!framed],['cSim',1]])$(id).disabled=conning||!ok;
   $('dst').innerHTML=NAME.map((n,i)=>`<button data-u="${i}" aria-pressed="${i===dst}" ${busy?'disabled':''}><b>${n}</b><span>${i===active?'使用中':p2s(slots[i])}</span></button>`).join('');$('dstS').textContent=`${NAME[dst]}に上書き`;if(!can||dst!==active)unarm();
@@ -309,7 +311,9 @@ function draw(){
 }
 for(const id of['cur','cur2']){const el=$(id);let on=false;const mv=e=>{if(on&&el._i){pos=el._i(e.clientX-el.getBoundingClientRect().left);draw()}};el.onpointerdown=e=>{on=true;try{el.setPointerCapture(e.pointerId)}catch{}mv(e)};el.onpointermove=mv;el.onpointerup=el.onpointercancel=()=>{on=false}}
 $('pre').onclick=async e=>{
-  const b=e.target.closest('button');if(!b||busy||b.disabled)return;const u=want=+b.dataset.u;busy=true;say('');$('pasteS').textContent='';buttons();
+  const b=e.target.closest('button');if(!b||busy||b.disabled)return;const u=+b.dataset.u,now=performance.now();
+  if(pick!==u){unpick();pick=u;pickAt=now;pickT=setTimeout(()=>{unpick();buttons()},3000);buttons();return}if(now-pickAt<400)return;   // メーターのボタンと同じ2回押し
+  unpick();want=u;busy=true;say('');$('pasteS').textContent='';buttons();
   try{const left=2300-(performance.now()-stopAt);if(left>0)await new Promise(r=>setTimeout(r,left));   // CDIは止まって2秒たつまで受け付けない
     await readSlot(u);await ask('S',','+u,2500);const f=await ask('I');if(+f[12]!==u)throw Error('CDIの返事が違う');active=u;pos=null;sweep=true}
   catch(x){if(link)say(`${NAME[u]}に切り替えできませんでした: ${x.message}。今も${NAME[active]}のままです。`)}
