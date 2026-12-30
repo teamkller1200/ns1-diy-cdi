@@ -45,7 +45,7 @@ svg text{font-family:var(--num);font-weight:700}
 .none .top,.none .curve{display:none}
 /* 変更の確認 */
 #vplan .top{min-height:38px;align-items:center}.lb.two{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.lb .s{font-weight:400}
-#dst button{min-height:84px}#dst b{font-size:36px}#dst span{min-height:20px}#dst button[aria-pressed=true]{border:4px solid var(--ink)}#dst button[aria-pressed=true] span{color:var(--ink);font-weight:700}
+#dst button{min-height:84px}#dst b{font-size:36px}#dst span{min-height:35px;line-height:1.25}#save[data-h]{background:var(--red);border-color:var(--red);color:light-dark(#fff,#030304)}.lb small{font-size:14px;font-weight:400;color:var(--sub);margin-left:8px}#dstS{color:var(--ink)}.lb.two>span{white-space:nowrap}#give,#look{font-size:18px;padding:8px 4px}#dst button[aria-pressed=true]{border:4px solid var(--ink)}#dst button[aria-pressed=true] span{color:var(--ink);font-weight:700}
 #chg{margin:8px 0 0;border-top:1px solid var(--line);flex:0 1 auto;min-height:44px;overflow-y:auto}#chg.many{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}#chg.many li{font-size:14px;padding:2px 0}#chg.many b{font-size:17px}#chg li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}#chg b{font-size:21px}#chg .up{color:var(--amber)}#chg .dn{color:var(--blue)}
 .lb{font-weight:700;margin-top:10px}
 .dock{background:var(--bg);border-top:1px solid var(--line);padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom));display:grid;gap:14px}
@@ -53,7 +53,7 @@ svg text{font-family:var(--num);font-weight:700}
 #act{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}#act .msg{grid-column:1/-1;margin:0}#act button{min-height:84px}
 textarea{font:inherit;color:inherit;width:100%;min-height:132px;padding:12px;border:2px solid var(--unlit);border-radius:4px;background:var(--face);resize:none;display:block;margin:12px 0 14px}
 #fb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-weight:400;border:0;border-left:6px solid var(--c);border-radius:0;padding:6px 14px;margin:0 0 12px;line-height:1.4}#fb svg{width:28px;height:28px;flex:none;color:var(--c)}#fb span{flex:1}#fb small{color:var(--sub);font-size:15px}
-#flist li{padding:7px 0;border-bottom:1px solid var(--line);line-height:1.4}#flist.many li{font-size:14px;padding:3px 0}
+#flist li{padding:8px 0;border-bottom:1px solid var(--line);line-height:1.4;font-weight:700}#flist small{display:block;font-size:14px;font-weight:400;color:var(--sub);margin-top:2px}#flist.many li{font-size:14px;padding:3px 0}#flist{flex:0 1 auto!important;min-height:0;overflow-y:auto}@media(max-height:599px){#flist li{font-size:15px;line-height:1.3;padding:4px 0}#flist.many li{font-size:14px;padding:3px 0}}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:14px}#conS{font-size:15px;line-height:1.45}
 .fill{flex:1 1 0;min-height:96px}.push{margin-top:auto}
 /* 背の低い画面（iPhone SEなど）と、キーボードが出ている間 */
@@ -74,11 +74,11 @@ section.p{margin-top:26px}section.p p{min-height:24px}.plot{display:block;width:
 #phone section{background:none;border-radius:0;padding:0;gap:10px}#phone>.msg,#phone>[data-k=run]{order:-2;border-radius:0;outline:0;border-left:6px solid var(--red);background:var(--face)}#phone>[data-k=run]{padding:10px 14px;border-color:var(--amber);margin-bottom:12px}
 #phone button{min-height:72px;min-width:72px;border:2px solid var(--unlit);border-radius:4px;background:var(--face)}#phone button:disabled{opacity:1;color:var(--dim);border-color:var(--line)}#phone button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}#phone button[aria-pressed=true]:disabled{background:var(--unlit);color:var(--bg)}
 #phone button[data-h]{background:var(--red);border-color:var(--red);color:light-dark(#fff,#030304)}
-#phone .two,#phone .seg{gap:14px}#phone .big{font-size:28px;min-height:0;display:block}#phone .big small{display:inline}#phone .n,#phone dd,#phone li b{font-family:var(--num)}#phone .n b{font-size:22px}#phone .st{grid-template:auto auto/72px 1fr 72px;gap:0 14px}#phone .st>button{grid-row:1/3}#phone .st>:first-child{grid-column:2;grid-row:1;text-align:center;font-size:15px;color:var(--sub);align-self:end}#phone .st>output{grid-column:2;grid-row:2;align-self:start;font-size:24px;line-height:1.15}#phone .st>output br{display:none}#phone .st>:nth-child(2){grid-column:1}#phone .st>:nth-child(4){grid-column:3}
+#phone .two,#phone .seg{gap:14px}#phone .big{font-size:28px;min-height:0;display:block}#phone .big small{display:inline}#phone .n,#phone dd,#phone li b{font-family:var(--num)}#phone .n b{font-size:22px}#phone .st{grid-template-columns:72px 1fr 72px;gap:0 14px}#phone .st .ed{padding:2px 4px;border-color:transparent;border-bottom-color:var(--unlit);background:none}#phone .st .ed>span{font-size:15px}#phone .st output{font-size:24px;line-height:1.15}#phone .st output br{display:none}#phone .st input{height:72px;padding:26px 8px 4px;text-align:center;font:700 24px/1 var(--num)}
 #phone section{display:none}#phone[data-p=home] section:nth-of-type(1),#phone[data-p=home] section:nth-of-type(4),#phone[data-p=dim] section:nth-of-type(4),#phone[data-p=trip] section:nth-of-type(1),#phone[data-p=run] section:nth-of-type(2),#phone[data-p=cdi] section:nth-of-type(3),#phone[data-p=set] section:nth-of-type(5){display:grid}
 #phone[data-p=home] section:nth-of-type(1)>:not([data-k=trips]),#phone[data-p=home] section:nth-of-type(4)>:nth-child(n+3),#phone[data-p=dim] section:nth-of-type(4)>:nth-child(-n+2),#phone[data-p=trip] [data-k=fuel],#phone summary{display:none}#phone details>div{margin:0;gap:12px}#phone:not([data-last]) [data-k=odof],#phone:not([data-last]) [data-k=clear]{display:none!important}#phone[data-p=set] [data-k=lock]:empty{display:none}#phone [data-k=msg],#phone [data-k=run]{font-size:15px;line-height:1.4;padding:8px 14px;margin:0 0 10px}#phone dl{gap:2px 16px;font-size:16px}#phone li{padding:7px 0;line-height:1.3}
 #phone[data-p=home] section:nth-of-type(1){margin-bottom:12px}#phone .trs{gap:12px}#phone .tr{padding:2px 0}#phone .tr b{font-size:22px}#phone .tr small{margin-left:2px}
-#menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:14px}#menu button{grid-column:span 2;padding:4px 2px;line-height:1.3}#menu button:nth-child(n+4){grid-column:span 3}#menu small,#mbar small{display:block;font-size:14px;font-weight:400;color:var(--sub)}#mbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:auto;padding-top:10px}#mbar button{line-height:1.3}#phone li,#phone .pk{grid-template-columns:1fr auto 84px;border-top:1px solid var(--line);min-height:87px}#phone .pk{margin-bottom:-10px;padding:7px 0;gap:12px}#phone li button,#phone .pk button{padding:4px}#phone li b,#phone .pk b{font-size:28px;font-family:var(--num)}#phone input{border-radius:4px;border-color:var(--unlit);background:var(--face)}
+#menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:14px}#menu button{grid-column:span 2;padding:4px 2px;line-height:1.3}#menu button:nth-child(n+4){grid-column:span 3}#menu small,#mbar small{display:block;font-size:14px;font-weight:400;color:var(--sub)}#menu button{position:relative;background:none}#menu button::after{content:"";position:absolute;right:9px;top:50%;width:7px;height:7px;margin-top:-4px;border:solid var(--sub);border-width:2px 2px 0 0;transform:rotate(45deg)}#menu button:nth-child(-n+3)::after{top:19px;right:8px}#mbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:auto;padding-top:10px}#mbar button{line-height:1.3}#phone li,#phone .pk{grid-template-columns:1fr auto 84px;border-top:1px solid var(--line);min-height:87px}#phone .pk{margin-bottom:-10px;padding:7px 0;gap:12px}#phone li button,#phone .pk button{padding:4px}#phone li b,#phone .pk b{font-size:28px;font-family:var(--num)}#phone input{border-radius:4px;border-color:var(--unlit);background:var(--face)}
 </style></head><body>
 <header><h1 hidden>NS-1 CDI調整</h1><button id="conn"><i id="lamp"></i><span><b id="cn">接続中…</b><small id="cs"></small></span><span id="ch">変更</span></button></header>
 <main id="vcon" hidden><h2 id="conT">CDIにつなぐ</h2><p id="conS" class="msg" data-c="a" role="status" style="margin:12px 0 0" hidden></p>
@@ -88,14 +88,14 @@ section.p{margin-top:26px}section.p p{min-height:24px}.plot{display:block;width:
 <div class="top"><h2 id="title">カーブ</h2><p class="read" id="read"></p></div><svg id="cur" class="curve" role="img" aria-label="点火カーブ"></svg>
 <div id="pre" class="abc"></div>
 <p class="s" id="note" role="status"></p>
-<p id="pasteS" role="status"></p><button id="look" class="big">コピーした変更を貼る</button>
+<p id="pasteS" role="status"></p><div class="pair"><button id="give" class="big">カーブをコピー<small>Claudeに渡す</small></button><button id="look" class="big">変更を貼る<small>Claudeの返事から</small></button></div>
 </main>
 <main id="vflt" hidden><h2>CDIの異常</h2><ul id="flist" style="margin:8px 0 12px"></ul><div class="pair push"><button id="fback" class="big">戻る</button><button id="fcon" class="big">相手を変える</button></div></main>
 <main id="vput" hidden><h2>変更を貼る</h2><p class="s">このブラウザではボタンから読めないので、下の欄に貼ってください。貼ると、そのまま確認に進みます。</p>
 <textarea id="paste" class="fill" style="max-height:260px" aria-label="変更を貼る欄" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="NS1-CURVE A&#10;5000-6000 +0.5"></textarea><p id="putS" class="msg" data-c="a" role="alert" hidden></p>
-<div class="pair push" style="grid-auto-columns:auto;grid-template-columns:1fr 2.2fr"><button id="back2" class="big">やめる</button><button id="look2" class="big go">今のカーブと重ねて見る</button></div></main>
+<div class="pair push" style="grid-auto-columns:auto;grid-template-columns:1fr 2.2fr"><button id="back2" class="big">やめる</button><button id="look2" class="big go">重ねて見る</button></div></main>
 <main id="vplan" hidden><div class="top"><h2 id="planT"></h2><p class="read" id="read2"></p></div><p class="s" id="planL"></p><svg id="cur2" class="curve" role="img" aria-label="今のカーブと新しいカーブ"></svg>
-<ul id="chg"></ul><p class="lb two"><span>保存先</span><span class="s" id="dstS"></span></p><div id="dst" class="abc"></div></main>
+<ul id="chg"></ul><p class="lb two"><span>保存先<small id="dstN"></small></span><span class="s" id="dstS"></span></p><div id="dst" class="abc"></div></main>
 <main id="vlog" hidden><h2>走行ログ</h2><p id="logS" role="status" style="margin:6px 0 14px"></p><button id="logC" class="big go" hidden>CDIにつなぐ</button><div id="rides" class="col"></div><button id="more" class="big" style="margin-top:14px" hidden>もっと前を見る</button></main>
 <main id="vride" hidden><div class="bar"><button data-back>戻る</button><h2 id="rT"></h2></div>
 <div id="rL"><p id="rP" role="status"></p><progress id="rB" max="1" value="0"></progress></div>
@@ -139,7 +139,7 @@ function ask(cmd,rest='',ms=1200,tries=3,sink=null){       // 返事が来るま
     for(let k=0;k<tries;k++){
       const id=String(rid=rid%65000+1), l=link;if(sink){sink.length=0;dump.set(id,sink)} if(!l)throw Error('CDIにつながっていない');
       const p=new Promise(r=>{wait.set(id,r);setTimeout(()=>{if(wait.delete(id))r(null)},ms)});
-      await l.send(frame(cmd+','+id+rest)); const f=await p;if(sink)dump.delete(id); if(f){if(f[0]==='E'){const e=Error(ERR[f[2]]||'理由'+f[2]);e.code=+f[2];e.at=+f[3];throw e}return f}
+      await l.send(frame(cmd+','+id+rest)); const f=await p;if(sink)dump.delete(id); if(f){if(f[0]==='E'){const k=+f[2],e=Error((ERR[k]||'理由'+k)+(cmd==='W'&&(k===3||k===4)?`（${(f[3]*STEP).toLocaleString()}回転の所）`:''));e.code=k;throw e}return f}
     } throw Error('CDIから返事がない');
   };
   const r=chain.then(run);chain=r.catch(()=>{});return r;
@@ -152,6 +152,7 @@ async function readAll(){
 }
 
 // ---- つなぐ相手 ----
+let held=null;   // 切れた時に取っておく、貼った変更
 let sim=null;
 const inOrder=f=>{let q=Promise.resolve();return t=>{const r=q.then(()=>f(t));q=r.catch(()=>{});return r}};   // カーブ・ログ・メーターの行が途中で混ざらないように1つずつ送る
 async function simLink(){
@@ -194,8 +195,8 @@ async function usbLink(){
 let step='',gone='';const stage=t=>{step=t;strip()};   // gone = 切れた時の知らせ。ログとメーターの画面にも出す
 function lost(){
   ready=false;hasLog=hasMeter=false;link=null;live=null;was='';fbits=0;
-  const m=busy?'書いている途中で切れました。つなぎ直して、カーブを確かめてください。':plan?'貼った変更は、まだ保存していません。':'';
-  if(!busy)plan=null;gone='接続が切れました。CDIは保存済みのカーブで点火を続けます。';say(gone+(m?'\n'+m:''));
+  const m=busy?'書いている途中で切れました。つなぎ直して、カーブを確かめてください。':plan||held?'貼った変更は、まだ保存していません。つなぎ直すと、確認の画面に戻ります。':'';
+  if(busy)held=null;else if(plan)held={...plan,kind,base:hash(slots[plan.src])};if(!busy)plan=null;gone='接続が切れました。CDIは保存済みのカーブで点火を続けます。';say(gone+(m?'\n'+m:''));
   // 見ていた画面のまま、そこに知らせと「つなぎ直す」を出す。読み終わった走行は、そのまま見られる。読んでいる途中なら一覧へ
   const ok=v=>v==='log'||v==='met'||v==='ride'&&cur?v:v==='ride'?'log':'cdi';
   if(view==='con')from=ok(from);else{const v=ok(under(view));if(v!==view)show(v);if(v==='log')listRides(true);else if(v==='met')metView()}strip();draw();
@@ -204,7 +205,7 @@ async function connect(k,again){
   if(busy||conning)return;const old=link,kin=kind,ot=tok;conning=true;conErr('');
   try{stage('相手を選んでください');buttons();const l=await(k==='ble'?bleLink(again?lastBle:null):k==='usb'?usbLink():simLink());
     ready=false;stage('カーブを読んでいます');if(old&&old!==l&&!(l.dev&&old.dev===l.dev)&&old!==null&&link===old)old.close();link=l;kind=k;buf='';live=null;was='';hasMeter=false;if(k==='sim')tok=null;
-    await readAll();if(k==='sim')await seed();hasLog=await ask('LI',','+Math.floor(Date.now()/1000)).then(()=>true,()=>false);ready=true;conning=false;say('');fault(0);$('pasteS').textContent='';sweep=true;gone='';if(view==='con')go(from);else refresh()
+    await readAll();if(k==='sim')await seed();hasLog=await ask('LI',','+Math.floor(Date.now()/1000)).then(()=>true,()=>false);ready=true;conning=false;say('');fault(0);$('pasteS').textContent='';sweep=true;gone='';if(view==='con')go(from);else refresh();unhold()
   }catch(e){conning=false;if(link===old&&old){tok=ot;if(old.dev&&!old.dev.gatt.connected)lost()}
     if(e.name==='NotFoundError'&&!again){strip();buttons();return}                    // 選ばずに閉じただけ。前の接続はそのまま
     if(link&&!ready){const l=link;link=null;live=null;kind=kin;try{l.close()}catch{}}
@@ -223,14 +224,16 @@ function conErr(t){$('conS').textContent=t;$('conS').hidden=!t}
 const HOTF=16|128|256|1024;   // 点火か充電が止まっている異常
 const PLUG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.5 0h3v3h-3zM9.3 3.8h5.4l1 5.2H8.300zM6 9.900h12v4H6zM8.700 14.800h6.600v4.200H8.700z"/><path d="M12 19v1.600M9.500 19v4H13" fill="none" stroke="currentColor" stroke-width="1.600"/></svg>';
 let sayMsg='',fbits=0;
-const FS={1:'信号切れ',2:'ノイズ',4:'保存データの破損',8:'カーブの破損',16:'電圧不足で点火停止',32:'再起動',64:'点火の遅れ',128:'過電圧で昇圧停止',256:'停止入力',512:'D7のパルスなし',1024:'SCRが切れない'};
+const FS={1:'信号切れ',2:'ノイズ',4:'保存データの破損',8:'カーブの破損',16:'電圧不足で点火停止',32:'再起動',64:'点火の遅れ',128:'過電圧で昇圧停止',256:'停止入力',512:'D7のパルスなし',1024:'サイリスタが切れない'};
+// 異常の詳細に出す、確かめる所。元は core.h の異常の説明と、README、約束事
+const FIX={1:'ピックアップの線の断線、コネクターのゆるみ。',2:'ピックアップの線と点火の線の近さ、アースのゆるみ。',4:'A/B/Cが思った中身か。違ったら書き直す。',8:'電源を入れ直して、カーブを確かめる。',16:'電池と12Vの配線。電圧が戻れば自動で直ります。',32:'電源とアースの接触。',64:'ログの「異常」で、出た回転数を見る。',128:'電源を切り、A0の分圧抵抗と配線を見る。高圧が残るので触らない。電源を入れ直すまで昇圧しません。',256:'停止スイッチと配線。入力が切れれば自動で直ります。',512:'D7側のピックアップの配線と、向き。',1024:'電源を切り、サイリスタまわりの配線を見る。高圧が残るので触らない。'};
 function say(t){sayMsg=t;alerts()}
 const fkeys=()=>Object.keys(FAULT).filter(k=>fbits&k).sort((a,b)=>!!(b&HOTF)-!!(a&HOTF)||a-b);   // 点火が止まる異常を先に
 function fault(f){if(f!==fbits){fbits=f;alerts();strip()}}
 function alerts(){                // 異常が1つなら文で、2つ以上なら短い名前で。押すと全部の文を出す
   const k=fkeys(),b=$('fb');b.hidden=!k.length;b.dataset.c=fbits&HOTF?'r':'a';
   b.innerHTML=!k.length?'':PLUG+`<span>${k.length<2?FAULT[k[0]]:k.slice(0,3).map(q=>FS[q]).join('、')+(k.length>3?`、ほか${k.length-3}つ`:'')}</span><small>詳細</small>`;
-  $('flist').innerHTML=k.length?k.map(q=>`<li>${FAULT[q]}</li>`).join(''):'<li>今は、異常はありません。</li>';$('flist').classList.toggle('many',k.length>5);
+  $('flist').innerHTML=k.length?k.map(q=>`<li>${FAULT[q]}${k.length>5?'':`<small>${FIX[q]}</small>`}</li>`).join(''):'<li>今は、異常はありません。</li>';$('flist').classList.toggle('many',k.length>5);
   $('alert').hidden=!sayMsg;$('alert').textContent=sayMsg;told()}
 const told=()=>$('vcdi').classList.toggle('told',!!(fbits||sayMsg||$('pasteS').textContent));
 $('fb').onclick=()=>toFlt();$('fback').onclick=()=>goBack();$('fcon').onclick=()=>toCon();
@@ -260,15 +263,17 @@ function gist(p,o){             // 切り替えると何が変わるか。一番
   let m=0;p.forEach((v,i)=>{if(Math.abs(v-o[i])>Math.abs(p[m]-o[m]))m=i});const d=p[m]-o[m];if(!d)return NAME[active]+'と同じ';
   let a=m,b=m;const same=i=>i>=0&&i<N&&(p[i]-o[i])*d>0;while(same(a-1))a--;while(same(b+1))b++;const more=p.some((v,i)=>v!==o[i]&&(i<a||i>b));
   return`${a/2}${b>a?'〜'+b/2:''}千${more?'ほか':''}<br>${sgn(d)}度`}
-let want=-1;
+const p2s=p=>p?gist(p,slots[active]):'　';
+let want=-1,did=0,arm=0;   // did = 切り替えた知らせを消すタイマー、arm = 使用中への上書きの1回目
+const unarm=()=>{clearTimeout(arm);arm=0;delete $('save').dataset.h};
 function buttons(){
   const run=live&&live.rpm>0,on=ready&&!!link;
   $('pre').innerHTML=slots.map((p,i)=>p?`<button data-u="${i}" aria-pressed="${on&&i===active}" class="${busy&&i===want?'wait':''}" ${i===active||busy||!ready||!live||run?'disabled':''}><b>${NAME[i]}</b><span>${busy&&i===want?'切り替え中':i===active?(on?'使用中':'最後に使用'):gist(p,slots[active])}</span></button>`:'').join('');
-  const can=ready&&live&&!run&&!busy;$('save').disabled=!can;$('look').disabled=!ready||busy;$('look').hidden=!link;for(const k of['re','logC','metC']){$(k).hidden=!!link||conning;$(k).textContent=slots[0]?'つなぎ直す':'CDIにつなぐ'}
+  const can=ready&&live&&!run&&!busy;$('save').disabled=!can;$('look').disabled=$('give').disabled=!ready||busy;$('look').parentNode.hidden=!link;for(const k of['re','logC','metC']){$(k).hidden=!!link||conning;$(k).textContent=slots[0]?'つなぎ直す':'CDIにつなぐ'}
   for(const[id,ok]of[['cBle',hasBle&&!framed],['cUsb',hasUsb&&!framed],['cSim',1]])$(id).disabled=conning||!ok;
-  $('dst').innerHTML=NAME.map((n,i)=>`<button data-u="${i}" aria-pressed="${i===dst}" ${busy?'disabled':''}><b>${n}</b><span>${i===dst?'ここに保存':i===active?'使用中':'　'}</span></button>`).join('');$('dstS').textContent=`${NAME[dst]}の今の中身は消えます。`;
-  $('cancel').disabled=busy;$('save').textContent=busy?'CDIに書いています…':run?'エンジンを止めると保存できます':!live?'CDIの返事を待っています':NAME[dst]+'に保存して使う';
-  $('note').textContent=!link?'つなぎ直すと選べます。':run?'エンジンを止めると切り替えられます。':on?(kind==='sim'?'見本の値です。':'')+`小さい数字は、今の${NAME[active]}との差です。`:'';$('note').hidden=!slots[0]||!!$('pasteS').textContent;told();
+  $('dst').innerHTML=NAME.map((n,i)=>`<button data-u="${i}" aria-pressed="${i===dst}" ${busy?'disabled':''}><b>${n}</b><span>${i===active?'使用中':p2s(slots[i])}</span></button>`).join('');$('dstS').textContent=`${NAME[dst]}の中身は消えます。`;$('dstN').textContent=`数字は${NAME[active]}との差`;if(!can||dst!==active)unarm();
+  $('cancel').disabled=busy;$('save').textContent=busy?'CDIに書いています…':run?'エンジンを止めると保存できます':!live?'CDIの返事を待っています':arm?'もう一度押すと上書き':dst===active?`使用中の${NAME[dst]}に上書き`:NAME[dst]+'に保存して使う';
+  $('note').textContent=!link?'つなぎ直すと選べます。':run?'エンジンを止めると切り替えられます。':did&&on?`${NAME[active]}に切り替えました。`:on?(kind==='sim'?'見本の値です。':'')+`小さい数字は、今の${NAME[active]}との差です。`:'';$('note').hidden=!slots[0]||!!$('pasteS').textContent;told();
 }
 // カーブの図。メーターと同じで、エンジンが回っている間は、0から今の回転数までが光る
 function plot(el,q,o,at,rest,dark){
@@ -279,7 +284,8 @@ function plot(el,q,o,at,rest,dark){
   for(let i=0;i<N;i+=2){const M=i%10===0;h+=S('line',{x1:X(i),x2:X(i),y1:H-B,y2:H-B+(M?9:5),stroke:lit(i)?'var(--ink)':'var(--unlit)','stroke-width':M?3:1.5})+(M?S('text',{x:X(i),y:H-3,'text-anchor':'middle','font-size':18,fill:lit(i)?'var(--ink)':'var(--unlit)'},i/2):'')}
   h+=S('text',{x:X(25),y:H-5,'text-anchor':'middle','font-size':13,fill:'var(--sub)'},'千回転');
   const D=p=>'M'+p.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('L'),P=(p,c,sw,x={})=>S('path',{d:D(p),fill:'none',stroke:c,'stroke-width':sw,'stroke-linejoin':'round','stroke-linecap':'round',...x});
-  for(const r of rest)h+=P(r,'var(--unlit)',2);
+  let tags=[];for(const r of rest)h+=P(r,'var(--dim)',2);
+  if(H>=130)for(const r of rest){let m=0;r.forEach((v,i)=>{if(Math.abs(v-q[i])>Math.abs(r[m]-q[m]))m=i});const e=r[m]-q[m];if(!e)continue;let z=m;while(r[z+1]-q[z+1]===e)z++;const f=(m+z)/2,k=Math.round(f),up=e>0;let x=X(f);const y=up?Y(r[k])-6:Y(r[k])+18;while(tags.some(t=>Math.abs(t[0]-x)<16&&Math.abs(t[1]-y)<16))x+=18;tags.push([x,y]);h+=S('text',{x,y,'text-anchor':'middle','font-size':16,fill:'var(--sub)'},NAME[slots.indexOf(r)])}   // 今のカーブと一番違う所に、B、Cと書く
   if(o)for(let i=0;i<N-1;i++){const a=q[i]-o[i],b=q[i+1]-o[i+1];if(a||b)h+=S('path',{d:`M${X(i)} ${Y(o[i])}L${X(i+1)} ${Y(o[i+1])}L${X(i+1)} ${Y(q[i+1])}L${X(i)} ${Y(q[i])}Z`,fill:a+b>0?'var(--amber)':'var(--blue)','fill-opacity':.8})}
   
   const sw=sweep&&!o&&!run;if(sweep&&!o)sweep=false;
@@ -305,7 +311,7 @@ for(const id of['cur','cur2']){const el=$(id);let on=false;const mv=e=>{if(on&&e
 $('pre').onclick=async e=>{
   const b=e.target.closest('button');if(!b||busy||b.disabled)return;const u=want=+b.dataset.u;busy=true;say('');$('pasteS').textContent='';buttons();
   try{const left=2300-(performance.now()-stopAt);if(left>0)await new Promise(r=>setTimeout(r,left));   // CDIは止まって2秒たつまで受け付けない
-    await readSlot(u);await ask('S',','+u,2500);const f=await ask('I');if(+f[12]!==u)throw Error('CDIの返事が違う');active=u;pos=null;sweep=true}
+    await readSlot(u);await ask('S',','+u,2500);const f=await ask('I');if(+f[12]!==u)throw Error('CDIの返事が違う');active=u;pos=null;sweep=true;clearTimeout(did);did=setTimeout(()=>{did=0;buttons()},4000)}
   catch(x){if(link)say(`${NAME[u]}に切り替えできませんでした: ${x.message}。今も${NAME[active]}のままです。`)}
   busy=false;want=-1;draw();
 };
@@ -327,21 +333,31 @@ function check(x){x.p.forEach((v,i)=>{if(v<info.min||v>info.max)throw Error(`${i
 $('look').onclick=async()=>{
   if(!ready||busy)return;$('pasteS').textContent='';say('');buttons();let t;try{t=await navigator.clipboard.readText()}catch{put('');show('put');$('paste').focus();return}
   look(t,m=>{$('pasteS').dataset.c='a';$('pasteS').textContent=m;buttons()})};
+// 今のカーブを、Claudeに貼る文にする。返事の形の例は、この文をそのまま貼り返しても変更と読まれない書き方にする
+$('give').onclick=async()=>{const p=slots[active];if(!p||busy)return;const n=NAME[active],t=`NS-1のCDIのカーブ${n}（使用中${kind==='sim'?'、見本の値':''}）。回転数と、点火時期（上死点前の度）\n${p.map((v,i)=>i*STEP+': '+deg(v)).join('\n')}\n\n変更は、次の2行の形で返してください。変える所ごとに2行目を足す。500回転きざみ、1点±1.0度まで。\n1行目: NS1-CURVE ${n} base=${hash(p)}\n2行目の例: 5000-6000 +0.5\n`;
+  let ok=true;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{ok=false}a.remove()}
+  $('pasteS').dataset.c=ok?'g':'a';$('pasteS').textContent=ok?`カーブ${n}をコピーしました。Claudeとの会話に貼ってください。`:'このブラウザではコピーできませんでした。';buttons();const m=$('pasteS').textContent;if(ok)setTimeout(()=>{if($('pasteS').textContent===m){$('pasteS').textContent='';buttons()}},4000)};
 const put=m=>{$('putS').textContent=m;$('putS').hidden=!m};
 $('look2').onclick=()=>look($('paste').value,put);$('back2').onclick=()=>{$('paste').value='';show('cdi')};
 $('paste').addEventListener('paste',()=>setTimeout(()=>look($('paste').value,put),0));      // 欄に貼った時は、もう1回押さなくても重ねて見せる
-$('dst').onclick=e=>{const b=e.target.closest('button');if(b&&!busy){dst=+b.dataset.u;buttons()}};
+$('dst').onclick=e=>{const b=e.target.closest('button');if(b&&!busy){unarm();dst=+b.dataset.u;buttons()}};
 function look(t,ng){if(!ready||busy||plan)return;if(!t.trim()){ng('まだ何もコピーされていません。Claudeの返事にある「NS1-CURVE」の囲みをコピーしてください。');return}
   try{plan=parse(t)}catch(e){ng(e.message+'。');return}
-  put('');$('paste').blur();pos=null;const o=slots[plan.src];
+  put('');$('paste').blur();openPlan()}
+// 切れる前に貼った変更があれば、確認の画面に戻す。その間にカーブが変わっていたら、使わない
+function unhold(){if(!held||!ready||view!=='cdi')return;const x=held;held=null;if(x.kind!==kind||hash(slots[x.src])!==x.base){$('pasteS').dataset.c='a';$('pasteS').textContent='CDIのカーブが前と違うので、貼った変更は取り消しました。もう一度貼ってください。';buttons();return}plan=x;openPlan()}
+function openPlan(){pos=null;unarm();const o=slots[plan.src];
   const G=T(plan.p,o),many=!plan.all&&G.length>2;$('chg').className=many?'many':'';
   $('chg').innerHTML=plan.all?'<li>31点を全部入れ替えます。1.0度の制限は外れています。</li>':G.map(q=>`<li><span>${many?rr(q.a,q.b).replace('回転',''):rr(q.a,q.b)}</span> <b class="num ${q.d>0?'up':'dn'}">${sgn(q.d)}度</b></li>`).join('');
   dst=[1,2,0].map(k=>(plan.src+k)%3).find(i=>i!==active&&i!==plan.src);
   planErr('');show('plan')}
+let armAt=0;
 function planErr(t){$('planS').textContent=t;$('planS').hidden=!t}
-$('cancel').onclick=()=>{plan=null;pos=null;show('cdi')};
+$('cancel').onclick=()=>{unarm();plan=null;pos=null;show('cdi')};
 $('save').onclick=async()=>{
-  if(!plan||busy)return;const x=plan,d=dst,o=hash(slots[x.src]);busy=true;planErr('');say('');buttons();let ok=false;
+  if(!plan||busy)return;const now=performance.now();
+  if(dst===active){if(!arm){armAt=now;arm=setTimeout(()=>{unarm();buttons()},3000);$('save').dataset.h=1;buttons();return}if(now-armAt<400)return}unarm();   // 使用中への上書きだけ、メーターのボタンと同じ2回押し
+  const x=plan,d=dst,o=hash(slots[x.src]);busy=true;planErr('');say('');buttons();let ok=false;
   try{const left=2300-(performance.now()-stopAt);if(left>0)await new Promise(r=>setTimeout(r,left));
     if(hash(await readSlot(x.src))!==o)throw Error('CDIの中のカーブが変わっていました。もう一度重ねて見てください');
     if((await ask('W',','+d+','+x.p.join(',')))[2]!==hash(x.p))throw Error('送った中身が途中で変わりました');
@@ -371,7 +387,7 @@ function show(v){
   $('v'+v).scrollTop=0;draw()}
 // キーボードが出ている間は、見えている高さに合わせる
 if(window.visualViewport)visualViewport.onresize=()=>{const h=visualViewport.height,k=view==='put'&&innerHeight-h>120;document.body.classList.toggle('kb',k);document.body.style.height=k?h+'px':'';if(k)window.scrollTo(0,0)};
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;show(v);if(v==='log')listRides(true);else if(v==='met')openMeter()};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;show(v);if(v==='cdi')unhold();else if(v==='log')listRides(true);else if(v==='met')openMeter()};
 document.querySelector('[data-back]').onclick=()=>link?show('log'):go('log');
 let metAt=0;
 const PANE={dim:'明るさ',trip:'距離',run:'記録',cdi:'CDIの状態',set:'設定'};let pane='home',pg=0;
@@ -434,7 +450,7 @@ function decode(v){
       a+=n+3}}
   return o
 }
-const FN=[[1,'走行中に信号切れ'],[2,'ノイズを拾った'],[4,'保存データの破損'],[8,'カーブの破損'],[16,'電圧不足'],[32,'電源が切れずに再起動'],[64,'割り込みの遅れ'],[128,'コンデンサの過電圧'],[256,'停止入力'],[512,'D7のパルスなし'],[1024,'SCRが切れず充電できない']];
+const FN=[[1,'走行中に信号切れ'],[2,'ノイズを拾った'],[4,'保存データの破損'],[8,'カーブの破損'],[16,'電圧不足'],[32,'電源が切れずに再起動'],[64,'割り込みの遅れ'],[128,'コンデンサの過電圧'],[256,'停止入力'],[512,'D7のパルスなし'],[1024,'サイリスタが切れず充電できない']];
 const mm=(a,f)=>a.reduce((x,y)=>f(x,y));
 function bins(d){const B={};let j=0;for(let i=1;i<d.t.length;i++){const dt=d.t[i]-d.t[i-1];if(dt>0&&dt<.5&&d.rpm[i]>0){const k=Math.floor(d.rpm[i]/500),b=B[k]??=[0,0,0,9999,0,0,[]];b[0]+=dt;b[1]+=d.adv[i];b[2]++;b[3]=Math.min(b[3],d.cap[i]);b[4]+=Math.max(0,d.miss[i]-d.miss[i-1]);b[5]+=Math.max(0,d.noise[i]-d.noise[i-1]);while(d.t[j]<d.t[i]-.3)j++;const w=d.t[i]-d.t[j];if(w>.15&&d.rpm[j]>0)b[6].push((d.rpm[i]-d.rpm[j])/w)}}return B}
 function events(d){const o=[];let pf=0;d.fault.forEach((f,i)=>{for(const[m,n]of FN)if(f&m&&!(pf&m))o.push([d.t[i],d.rpm[i],n]);pf=f});return o}
