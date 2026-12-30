@@ -10,7 +10,7 @@
 import base64, csv, math, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ns1_curve as nc
-FAULT = [(1, '走行中に信号切れ'), (2, 'ノイズを拾った'), (4, '保存データの破損'), (8, 'カーブの破損'), (16, '電圧不足'), (32, '電源が切れずに再起動'), (64, '割り込みの遅れ'), (128, 'コンデンサの過電圧'), (256, '停止入力'), (512, 'D7のパルスなし'), (1024, 'SCRが切れず充電できない')]
+FAULT = [(1, '走行中に信号切れ'), (2, 'ノイズを拾った'), (4, '保存データの破損'), (8, 'カーブの破損'), (16, '電圧不足'), (32, '電源が切れずに再起動'), (64, '割り込みの遅れ'), (128, 'コンデンサの過電圧'), (256, '停止入力'), (512, 'D7のパルスなし'), (1024, 'サイリスタが切れず充電できない')]
 COL = ['t_s', 'rpm', 'adv_deg', 'curve', 'state', 'fault', 'bat_v', 'cap_v', 'miss', 'noise', 'speed_kmh', 'odo_km']
 g = lambda b, i, n: int.from_bytes(b[i:i + n], 'little')
 
