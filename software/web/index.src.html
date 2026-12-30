@@ -429,7 +429,7 @@ if(window.visualViewport)visualViewport.onresize=()=>{const h=visualViewport.hei
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(v===view){if(v==='met'&&pane!=='home')goPane('home');return}show(v);if(v==='cdi')unhold();else if(v==='log')listRides(true);else if(v==='met')openMeter()};
 document.querySelector('[data-back]').onclick=()=>link?show('log'):go('log');
 let metAt=0;
-const PANE={dim:'明るさ',trip:'距離',run:'記録',cdi:'CDIの状態',set:'設定'};let pane='home',pg=0;
+const PANE={dim:'明るさ',trip:'距離',run:'記録',cdi:'CDIの状態',set:'設定'};let pane='home',pg=0,touched=-1,perWas=0;
 function openMeter(keep){       // keep = 見ていた中の画面のまま
   phone=phone||NS1Phone($('phone'),t=>link?link.send(t):Promise.reject(Error('つながっていない')));$('phone').querySelector('details').open=true;
   $('menu').innerHTML=Object.entries(PANE).map(([k,n])=>`<button data-p="${k}">${n}<small></small></button>`).join('');
@@ -441,16 +441,18 @@ function metView(){             // メーターがいない時は、使えない
   $('metS').hidden=ok;$('metS').textContent=conning&&!link?'つながるのを待っています。':!link?gone||'':performance.now()-metAt<4000?'メーターを探しています…':kind==='usb'&&!hasLog?'メーターは、XIAOにつながっている時だけ使えます。':'メーターから返事がありません。電源と、CDIとの線を確かめてください。';
   if(ok){const q=k=>$('phone').querySelector(`[data-k=${k}]`),t=k=>q(k).textContent,S={dim:q('dim').querySelector('[aria-pressed=true]')?.textContent,trip:t('odo')+' km',run:q('list').querySelector('.best b')?.textContent||'記録なし',cdi:live?(live.fault&~(32|256)?'異常あり':live.fault&256?'停止入力中':live.rpm>0?'運転中':'停止'):'--',set:''};for(const b of $('menu').children){const v=S[b.dataset.p]||'',e=b.lastChild;if(e.textContent!==v)e.textContent=v}pages()}
 }
-function goPane(p){pane=p;pg=0;$('phone').dataset.p=p;$('vmet').scrollTop=0;metView()}
+function goPane(p){pane=p;pg=0;touched=-1;$('phone').dataset.p=p;$('vmet').scrollTop=0;metView()}
+// touched = 設定で最後に触った欄（オドは最後）。注意の文が出て1ページに入る数が変わっても、その欄のページにとどまる
+for(const t of['focusin','click'])$('phone').addEventListener(t,e=>{if(pane!=='set')return;const r=e.target.closest('.st');if(r)touched=[...r.parentNode.children].indexOf(r);else if(e.target.closest('[data-k=odof]'))touched=1e3},true);
 function pages(){               // 記録（最高回転と0-100）と設定は、入る数だけ出して「前へ」「次へ」でめくる
   const ph=$('phone');if(document.activeElement&&ph.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
   const isRun=pane==='run',isSet=pane==='set',n=isRun?ph.querySelectorAll('[data-k=list] li').length+1:isSet?ph.querySelectorAll('[data-k=set] .st').length:0,clr=ph.querySelector('[data-k=clear]'),tail=isSet?2:isRun&&!clr.hidden?1:0;let per=n||1;   // tail = 最後のページに置く物（オド合わせ、全部消す）が、何個分の高さか
   if(isRun||isSet){const m=$('vmet'),free=m.clientHeight-parseFloat(getComputedStyle(m).paddingTop)*2-$('mbar').offsetHeight-(isSet?$('metT').offsetHeight+10:0)-[...ph.children].filter(e=>e.matches('.msg,[data-k=run]')).reduce((a,e)=>a+(e.hidden?0:e.offsetHeight+10),0)-(isRun?24+10+ph.querySelector('[data-k=runs]').offsetHeight+10:0);per=Math.max(1,Math.floor((free+(isSet?12:0))/(isSet?88:87)))}
-  const last=Math.max(1,Math.ceil(n/per)+((n%per||per)+tail>per&&n?1:0));pg=Math.max(0,Math.min(pg,last-1));
+  const last=Math.max(1,Math.ceil(n/per)+((n%per||per)+tail>per&&n?1:0));if(isSet&&touched>=0&&per!==perWas)pg=touched>=n?last-1:Math.floor(touched/per);perWas=per;pg=Math.max(0,Math.min(pg,last-1));
   const a=pg*per+1,z=a+per-1,sel=isRun?'#phone [data-k=list] li':'#phone [data-k=set] .st',o=isRun?1:0;const css=isRun||isSet?`${sel}:nth-child(-n+${Math.max(0,a-1-o)}),${sel}:nth-child(n+${z+1-o})${isRun&&pg?',#phone .pk':''}{display:none}`:'';if($('mpg').textContent!==css)$('mpg').textContent=css;
   pg===last-1?ph.dataset.last='1':delete ph.dataset.last;
   $('mp').hidden=$('mn').hidden=last<2||!(isRun||isSet);$('mp').disabled=!pg;$('mn').disabled=pg>=last-1;const t=`次へ<small>${pg+1}/${last}</small>`;if($('mn').innerHTML!==t)$('mn').innerHTML=t}
-$('menu').onclick=e=>{const b=e.target.closest('button');if(b)goPane(b.dataset.p)};$('mb').onclick=()=>goPane('home');$('mp').onclick=()=>{pg--;pages()};$('mn').onclick=()=>{pg++;pages()};
+$('menu').onclick=e=>{const b=e.target.closest('button');if(b)goPane(b.dataset.p)};$('mb').onclick=()=>goPane('home');$('mp').onclick=()=>{touched=-1;pg--;pages()};$('mn').onclick=()=>{touched=-1;pg++;pages()};
 setInterval(()=>{if(view==='met'&&phone){const was=$('phone').hidden;metView();if(was&&!$('phone').hidden)phone.open()}},300);
 // ---- 走行ログ（形は LOG_FORMAT.md） ----
 let rides=[],cur=null,listTok=0,listing=false;const p2=n=>String(n).padStart(2,'0'),hms=s=>`${Math.floor(s/60)}分${p2(Math.floor(s)%60)}秒`,r1=(x,d=1)=>(Math.floor(x*10**d+.5)/10**d).toFixed(d);
