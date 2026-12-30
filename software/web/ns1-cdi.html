@@ -88,7 +88,7 @@ section.p{margin-top:26px}section.p p{min-height:24px}.plot{display:block;width:
 <div class="top"><h2 id="title">カーブ</h2><p class="read" id="read"></p></div><svg id="cur" class="curve" role="img" aria-label="点火カーブ"></svg>
 <div id="pre" class="abc"></div>
 <p class="s" id="note" role="status"></p>
-<p id="pasteS" role="status"></p><div class="pair"><button id="give" class="big">カーブをコピー<small>Claudeに渡す</small></button><button id="look" class="big">変更を貼る<small>Claudeの返事から</small></button></div>
+<p id="pasteS" role="status"></p><div class="pair"><button id="give" class="big">カーブをコピー</button><button id="look" class="big">変更を貼る</button></div>
 </main>
 <main id="vflt" hidden><h2>CDIの異常</h2><ul id="flist" style="margin:8px 0 12px"></ul><div class="pair push"><button id="fback" class="big">戻る</button><button id="fcon" class="big">相手を変える</button></div></main>
 <main id="vput" hidden><h2>変更を貼る</h2><p class="s">このブラウザではボタンから読めないので、下の欄に貼ってください。貼ると、そのまま確認に進みます。</p>
@@ -262,7 +262,7 @@ const T=(p,o)=>{const g=[];p.forEach((v,i)=>{const d=v-o[i],l=g[g.length-1];if(d
 function gist(p,o){             // 切り替えると何が変わるか。一番大きく動く所の、同じ向きの続き
   let m=0;p.forEach((v,i)=>{if(Math.abs(v-o[i])>Math.abs(p[m]-o[m]))m=i});const d=p[m]-o[m];if(!d)return NAME[active]+'と同じ';
   let a=m,b=m;const same=i=>i>=0&&i<N&&(p[i]-o[i])*d>0;while(same(a-1))a--;while(same(b+1))b++;const more=p.some((v,i)=>v!==o[i]&&(i<a||i>b));
-  return`${a/2}${b>a?'〜'+b/2:''}千${more?'ほか':''}<br>${sgn(d)}度`}
+  return`${a/2}${b>a?'〜'+b/2:''}k${more?'ほか':''}<br>${sgn(d)}度`}
 const p2s=p=>p?gist(p,slots[active]):'　';
 let want=-1,did=0,arm=0;   // did = 切り替えた知らせを消すタイマー、arm = 使用中への上書きの1回目
 const unarm=()=>{clearTimeout(arm);arm=0;delete $('save').dataset.h};
