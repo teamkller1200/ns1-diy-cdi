@@ -24,7 +24,7 @@ background:var(--bg);color:var(--ink);font:18px/1.45 "Hiragino Sans","Noto Sans 
 .ph summary::after{content:"開く";margin-left:auto;color:var(--sub);font-weight:400;font-size:15px}.ph details[open] summary::after{content:"閉じる"}
 .ph .st{display:grid;grid-template-columns:64px 1fr 64px;gap:8px;align-items:center}.ph .st .ed{display:grid;align-content:center;justify-items:center;line-height:1.2}.ph .st .ed>span{font-size:15px;font-weight:400;color:var(--sub)}.ph .st form{margin:0;position:relative}.ph .st form>span{position:absolute;inset:6px 0 auto;text-align:center;font-size:14px;line-height:1.3;color:var(--sub);pointer-events:none}.ph .st input{text-align:center;padding-top:26px}
 .ph input{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:14px;min-height:64px;padding:8px 12px;width:100%}
-.ph .tr{display:grid;justify-items:center;align-content:center;gap:1px;padding:4px 6px;line-height:1.2}.ph .tr span,.ph .tr i{font-size:14px;font-style:normal;font-weight:400;color:var(--sub)}.ph .tr b{font-size:24px;line-height:1.1;white-space:nowrap}.ph .tr small{font-size:14px;margin-left:3px}.ph .tr i{font-weight:700;color:inherit}.ph .trs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}.ph .trs .tr{padding:4px 1px}.ph .trs .tr i{white-space:nowrap;letter-spacing:-.03em}.ph button[data-h],.ph button[data-h]:active{background:var(--red);border-color:var(--red);color:light-dark(#fff,#1b0502)}.ph .tr[data-h] span{color:inherit}
+.ph .tr{display:grid;justify-items:center;align-content:center;gap:1px;padding:4px 6px;line-height:1.2}.ph .tr span,.ph .tr i{font-size:14px;font-style:normal;font-weight:400;color:var(--sub)}.ph .tr b{font-size:24px;line-height:1.1;white-space:nowrap}.ph .tr small{font-size:14px;margin-left:3px}.ph .tr i{font-weight:700;color:inherit}.ph .trs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}.ph .trs .tr{padding:4px 1px}.ph .trs .tr i{white-space:nowrap;letter-spacing:-.03em}.ph button[data-h],.ph button[data-h]:active{background:var(--red);border-color:var(--red);color:light-dark(#fff,#1b0502)}.ph .tr[data-h] span{color:inherit;font-weight:700}.ph .tr i:empty{display:none}
 .ph .msg{padding:12px 14px;border-radius:14px;background:var(--sel);outline:2px solid var(--red)}
 @media(max-width:480px){.ph .big{font-size:28px}}`;
 const FAULT={128:'コンデンサの電圧が高すぎて昇圧を止めた',1024:'サイリスタが切れず充電できない',1:'走行中にピックアップの信号が切れた',16:'12Vが低いので点火を止めている',8:'使用中のカーブが壊れて見本に替わった',4:'保存データが壊れていた',64:'割り込みが遅れて点火を1回やめた',2:'点火の基準がノイズで乱れた',512:'後から来るパルス(D7)が来ていない',256:'停止入力が入っている',32:'電源が切れずに再起動した'};
@@ -37,7 +37,7 @@ root.innerHTML=`<style>${css}</style>
 <div class="msg" role="alert" data-k="msg" hidden></div>
 <p data-k="run" hidden>走行中なので、変えられるのは表示と明るさだけです。</p>
 <section><div data-k="odob"><p class="s">オド</p><p class="n big"><span data-k="odo">--</span><small> km</small></p></div>
-<div class="trs" data-k="trips"><button class="tr" data-k="ta"><span>トリップA</span><b class="n"><em data-k="trip" style="font-style:normal">--</em><small>km</small></b><i>0に戻す</i></button><button class="tr" data-k="tb" hidden><span>トリップB</span><b class="n"><em data-k="tripb" style="font-style:normal">--</em><small>km</small></b><i>0に戻す</i></button><button class="tr" data-k="fuel"><span>給油まで</span><b class="n"><em data-k="left" style="font-style:normal">--</em><small>km</small></b><i>満タンに戻す</i></button></div>
+<div class="trs" data-k="trips"><button class="tr" data-k="ta" data-r="0に戻す" aria-description="2回押すと0に戻す"><span>トリップA</span><b class="n"><em data-k="trip" style="font-style:normal">--</em><small>km</small></b><i></i></button><button class="tr" data-k="tb" data-r="0に戻す" aria-description="2回押すと0に戻す" hidden><span>トリップB</span><b class="n"><em data-k="tripb" style="font-style:normal">--</em><small>km</small></b><i></i></button><button class="tr" data-k="fuel" data-r="満タンに戻す" aria-description="2回押すと満タンに戻す"><span>給油まで</span><b class="n"><em data-k="left" style="font-style:normal">--</em><small>km</small></b><i></i></button></div>
 <div class="two" data-k="tinfo"><div><p class="s">Aの平均速度と走行時間</p><p class="n"><b data-k="avg">--</b> km/h<br><b data-k="tm">--</b></p></div><div data-k="tib" hidden><p class="s">Bの平均速度と走行時間</p><p class="n"><b data-k="avgb">--</b> km/h<br><b data-k="tmb">--</b></p></div></div></section>
 <section><h2>記録</h2><p data-k="runs" role="status">--</p><div class="pk" data-k="pk"><span>最高回転</span><b class="n" data-k="peak">--</b><button data-k="preset" aria-label="最高回転を消す">消す</button></div><ol data-k="list"></ol><button data-k="clear" hidden>記録を全部消す</button></section>
 <section><h2>CDI</h2><p data-k="cst" class="s">CDIの報告を待っています。</p><dl data-k="cdi" hidden></dl></section>
@@ -106,8 +106,9 @@ function draw(){
 // 消す、0に戻すボタンは全部これ: 1回目で赤い「もう一度押す」に変わり、3秒以内の2回目で動く。触れた弾みの二度押し（0.4秒以内）は数えない。ほかのボタンを押すと、先の方は取り消し
 let disarm=()=>{};
 // chk: 1回目に押した時の検査。falseなら何もしない。undo: 取り消した時の後始末
-function twice(b,fn,fin='',chk=()=>true,undo=()=>{}){const t=b.querySelector('i')||b,lab=t.textContent;let h=0,at=0,done=0;
-  const name=()=>{t.textContent=h?'もう一度押す':done?fin:lab},off=()=>{clearTimeout(h);h=0;delete b.dataset.h;name();undo()};
+function twice(b,fn,fin='',chk=()=>true,undo=()=>{}){const t=b.querySelector('i')||b,lab=t.textContent,r=b.dataset.r,c=r&&b.querySelector('span'),cap=c&&c.textContent;   // data-r = ふだんは出さず、1回目に押した時だけ名前の所に出す、することの名前
+  let h=0,at=0,done=0;
+  const name=()=>{t.textContent=h?'もう一度押す':done?fin:lab;if(c)c.textContent=h?r:cap},off=()=>{clearTimeout(h);h=0;delete b.dataset.h;name();undo()};
   b.onclick=()=>{const now=performance.now();if(!h){if(chk()===false)return;disarm();disarm=off;at=now;done=0;b.dataset.h=1;h=setTimeout(off,3000);name();return}if(now-at<400)return;
     off();act(async()=>{await fn();if(!fin)return;done=1;name();setTimeout(()=>{done=0;name()},2000)})}}
 twice($('ta'),()=>ask('MT'),'戻しました');twice($('tb'),()=>ask('MT',1),'戻しました');twice($('fuel'),()=>ask('MF'),'戻しました');
